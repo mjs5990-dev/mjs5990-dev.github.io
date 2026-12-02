@@ -50,6 +50,12 @@ CATEGORIES = [
         "desc": "국내외 주요 지수, 금리, 유가, 환율을 마감 수치와 함께 정리합니다. 지표 발표 일정과 다음 이벤트를 함께 기록합니다.",
     },
     {
+        "key": "intraday",
+        "name": "장중 시황",
+        "short": "장중 수급·특징주·테마 흐름",
+        "desc": "개장 전 점검과 장중 수급·특징주·테마 흐름을 시간대별로 정리합니다. 상한가·급등 종목의 가격 구조와 거래대금, 오늘 확인할 지표를 함께 기록합니다.",
+    },
+    {
         "key": "stock",
         "name": "종목 리서치",
         "short": "사업 구조·실적·수주 공시 정리",
@@ -114,6 +120,7 @@ def fmt_date_short(iso):
 # ---------------------------------------------------------------------------
 
 BLOCK_PREFIX = ("#", "|", ">", "```")
+REL_IMAGE = "{{rel}}"
 
 
 def _is_block_start(lines, i):
@@ -121,6 +128,8 @@ def _is_block_start(lines, i):
     if not s:
         return True
     if s.startswith(BLOCK_PREFIX):
+        return True
+    if s.startswith("!["):
         return True
     if re.match(r"^(-{3,}|\*{3,})$", s):
         return True
@@ -134,6 +143,11 @@ def _is_block_start(lines, i):
 def inline(text):
     """이미 escape 된 텍스트에 인라인 서식을 적용한다."""
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(
+        r"!\[([^\]]*)\]\(([^)\s]+)\)",
+        r'<img src="\2" alt="\1" loading="lazy">',
+        text,
+    )
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
     text = re.sub(
@@ -185,6 +199,22 @@ def md_to_html(md):
                 i += 1
             i += 1
             out.append("<pre><code>%s</code></pre>" % "\n".join(buf))
+            continue
+
+        # 이미지 (한 줄짜리 ![설명](경로) → 캡션 포함 figure)
+        m = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)$", s)
+        if m:
+            alt = esc(m.group(1).strip())
+            src = esc(m.group(2))
+            if not src.startswith(("http://", "https://", "/")):
+                src = REL_IMAGE + src.lstrip("./")
+            caption = "<figcaption>%s</figcaption>" % inline(alt) if alt else ""
+            out.append(
+                '<figure class="post-figure"><a class="post-figure-link" href="%s" '
+                'target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy"></a>%s</figure>'
+                % (src, src, alt, caption)
+            )
+            i += 1
             continue
 
         # 제목
@@ -603,7 +633,7 @@ def build_posts(posts):
       </div>
     </header>
     <div class="post-body">
-{post["body_html"]}
+{post["body_html"].replace(REL_IMAGE, "../")}
     </div>
     <div class="post-disclaimer">
       <h2>투자 유의사항</h2>
@@ -643,7 +673,7 @@ def build_pages(pages):
       <div class="post-meta"><span>최종 정리 {fmt_date(page["updated"] or page["date"])}</span></div>
     </header>
     <div class="post-body">
-{page["body_html"]}
+{page["body_html"].replace(REL_IMAGE, "")}
     </div>
    </div>
    {toc}
