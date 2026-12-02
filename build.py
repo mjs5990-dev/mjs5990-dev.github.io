@@ -548,12 +548,23 @@ def build_category(posts, cat):
     )
 
 
+def toc_html(body_html):
+    """본문 h2 제목으로 목차를 만든다. 3개 미만이면 목차를 생략한다."""
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
+    heads = [(hid, strip_tags(text)) for hid, text in heads if hid != "투자-유의사항"]
+    if len(heads) < 3:
+        return ""
+    items = "".join('<li><a href="#%s">%s</a></li>' % (hid, esc(text)) for hid, text in heads)
+    return '<aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol>%s</ol></aside>' % items
+
+
 def build_posts(posts):
     files = []
     for idx, post in enumerate(posts):
         cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
         older = posts[idx + 1] if idx + 1 < len(posts) else None
         newer = posts[idx - 1] if idx - 1 >= 0 else None
+        toc = toc_html(post["body_html"])
 
         nav = []
         if newer:
@@ -573,9 +584,9 @@ def build_posts(posts):
             if post["updated"]
             else ""
         )
-
         body = f"""<article class="post">
-  <div class="wrap post-wrap">
+  <div class="wrap post-layout">
+   <div class="post-main">
     <header class="post-head">
       <p class="crumb"><a href="../index.html">홈</a> <span aria-hidden="true">/</span> <a href="../category/{cat["key"]}.html">{cat["name"]}</a></p>
       <span class="tag tag-{cat["key"]}">{cat["name"]}</span>
@@ -597,6 +608,8 @@ def build_posts(posts):
     </div>
     {nav_html_block}
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
+   </div>
+   {toc}
   </div>
 </article>"""
         html_doc = page_html(
@@ -616,8 +629,10 @@ def build_posts(posts):
 def build_pages(pages):
     files = []
     for page in pages:
+        toc = toc_html(page["body_html"])
         body = f"""<article class="post">
-  <div class="wrap post-wrap">
+  <div class="wrap post-layout">
+   <div class="post-main">
     <header class="post-head">
       <p class="crumb"><a href="index.html">홈</a> <span aria-hidden="true">/</span> {esc(page["title"])}</p>
       <h1>{esc(page["title"])}</h1>
@@ -627,6 +642,8 @@ def build_pages(pages):
     <div class="post-body">
 {page["body_html"]}
     </div>
+   </div>
+   {toc}
   </div>
 </article>"""
         files.append(
