@@ -1,0 +1,758 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+종목노트 정적 사이트 빌더
+
+content/*.md  ->  index.html, posts/*.html, category/*.html,
+                  about.html, privacy.html, 404.html, sitemap.xml,
+                  robots.txt, feed.xml
+
+외부 라이브러리 없이 파이썬 표준 라이브러리만 사용합니다.
+사용법:  python3 build.py
+"""
+
+import html
+import os
+import re
+import shutil
+import unicodedata
+from datetime import date, datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CONTENT_DIR = os.path.join(ROOT, "content")
+STATIC_DIR = os.path.join(ROOT, "static")
+
+SITE = {
+    "name": "종목노트",
+    "latin": "JONGMOK NOTE",
+    "tagline": "공시와 공개 데이터로 시장을 정리하는 리서치 아카이브",
+    "description": (
+        "종목노트는 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 "
+        "남기는 주식 리서치 아카이브입니다. 정보 제공 목적의 기록이며 투자 권유나 자문이 아닙니다."
+    ),
+    "base_url": "https://mjs5990-dev.github.io",
+    "editor": "종목노트 편집실",
+    "repo": "https://github.com/mjs5990-dev/mjs5990-dev.github.io",
+    "since": "2026",
+}
+
+DISCLAIMER = (
+    "본 사이트(종목노트)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 "
+    "리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. "
+    "투자의 최종 판단과 책임은 투자자 본인에게 있습니다."
+)
+
+CATEGORIES = [
+    {
+        "key": "market",
+        "name": "시장 동향",
+        "short": "증시·금리·유가·환율 흐름 정리",
+        "desc": "국내외 주요 지수, 금리, 유가, 환율을 마감 수치와 함께 정리합니다. 지표 발표 일정과 다음 이벤트를 함께 기록합니다.",
+    },
+    {
+        "key": "stock",
+        "name": "종목 리서치",
+        "short": "사업 구조·실적·수주 공시 정리",
+        "desc": "상장사의 사업 구조와 분기 실적, 수주·계약 공시 등 공개된 자료를 같은 기준으로 정리합니다.",
+    },
+    {
+        "key": "macro",
+        "name": "산업·매크로",
+        "short": "산업 데이터와 거시 지표",
+        "desc": "산업별 수출입·생산 데이터와 주요 거시 지표를 공개 통계 기준으로 정리합니다.",
+    },
+]
+CAT_BY_KEY = {c["key"]: c for c in CATEGORIES}
+
+MONTHS = None
+
+
+# ---------------------------------------------------------------------------
+# 작은 유틸
+# ---------------------------------------------------------------------------
+
+def read(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def esc(text):
+    return html.escape(text, quote=False)
+
+
+def strip_tags(text):
+    return re.sub(r"<[^>]+>", "", text)
+
+
+def slugify(text):
+    text = unicodedata.normalize("NFKC", text).lower()
+    text = re.sub(r"[^0-9a-z가-힣\- ]", "", text)
+    text = re.sub(r"\s+", "-", text.strip())
+    return text or "section"
+
+
+def fmt_date(iso):
+    d = datetime.strptime(iso, "%Y-%m-%d").date()
+    return "%d년 %d월 %d일" % (d.year, d.month, d.day)
+
+
+def fmt_date_short(iso):
+    d = datetime.strptime(iso, "%Y-%m-%d").date()
+    return "%d.%02d.%02d" % (d.year, d.month, d.day)
+
+
+# ---------------------------------------------------------------------------
+# 최소 마크다운 변환기
+#   지원: 제목(#~####), 문단, 굵게/기울임/인라인코드/링크, 목록, 인용,
+#         표(| ... |), 구분선, 코드블록
+# ---------------------------------------------------------------------------
+
+BLOCK_PREFIX = ("#", "|", ">", "```")
+
+
+def _is_block_start(lines, i):
+    s = lines[i].strip()
+    if not s:
+        return True
+    if s.startswith(BLOCK_PREFIX):
+        return True
+    if re.match(r"^(-{3,}|\*{3,})$", s):
+        return True
+    if re.match(r"^[-*]\s", s):
+        return True
+    if re.match(r"^\d+\.\s", s):
+        return True
+    return False
+
+
+def inline(text):
+    """이미 escape 된 텍스트에 인라인 서식을 적용한다."""
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)\s]+)\)",
+        r'<a href="\2" target="_blank" rel="noopener">\1</a>',
+        text,
+    )
+    return text
+
+
+def _parse_table(lines, i):
+    header = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+    i += 2
+    rows = []
+    while i < len(lines) and lines[i].strip().startswith("|"):
+        rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+        i += 1
+
+    parts = ['<div class="table-wrap"><table>', "<thead><tr>"]
+    for cell in header:
+        parts.append("<th>%s</th>" % inline(esc(cell)))
+    parts.append("</tr></thead><tbody>")
+    for row in rows:
+        parts.append("<tr>")
+        for cell in row:
+            parts.append("<td>%s</td>" % inline(esc(cell)))
+        parts.append("</tr>")
+    parts.append("</tbody></table></div>")
+    return "".join(parts), i
+
+
+def md_to_html(md):
+    lines = md.split("\n")
+    out = []
+    i, n = 0, len(lines)
+    while i < n:
+        raw = lines[i]
+        s = raw.strip()
+        if not s:
+            i += 1
+            continue
+
+        # 코드블록
+        if s.startswith("```"):
+            i += 1
+            buf = []
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(esc(lines[i]))
+                i += 1
+            i += 1
+            out.append("<pre><code>%s</code></pre>" % "\n".join(buf))
+            continue
+
+        # 제목
+        m = re.match(r"^(#{1,6})\s+(.*)$", s)
+        if m:
+            level = len(m.group(1))
+            text = inline(esc(m.group(2).strip()))
+            out.append('<h%d id="%s">%s</h%d>' % (level, slugify(strip_tags(text)), text, level))
+            i += 1
+            continue
+
+        # 구분선
+        if re.match(r"^(-{3,}|\*{3,})$", s):
+            out.append("<hr>")
+            i += 1
+            continue
+
+        # 표
+        if s.startswith("|") and i + 1 < n and re.match(r"^\|?[\s:\-\|]+\|?$", lines[i + 1].strip()):
+            table, i = _parse_table(lines, i)
+            out.append(table)
+            continue
+
+        # 인용
+        if s.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(inline(esc(lines[i].strip().lstrip(">").strip())))
+                i += 1
+            out.append("<blockquote><p>%s</p></blockquote>" % " ".join(buf))
+            continue
+
+        # 목록
+        if re.match(r"^[-*]\s+", s):
+            items = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                items.append("<li>%s</li>" % inline(esc(re.sub(r"^[-*]\s+", "", lines[i].strip()))))
+                i += 1
+            out.append("<ul>%s</ul>" % "".join(items))
+            continue
+
+        if re.match(r"^\d+\.\s+", s):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                items.append("<li>%s</li>" % inline(esc(re.sub(r"^\d+\.\s+", "", lines[i].strip()))))
+                i += 1
+            out.append("<ol>%s</ol>" % "".join(items))
+            continue
+
+        # 문단
+        buf = []
+        while i < n and not _is_block_start(lines, i):
+            buf.append(lines[i].strip())
+            i += 1
+        if not buf:
+            buf = [s]
+            i += 1
+        para = " ".join(buf)
+        cls = ' class="table-caption"' if re.match(r"^(표|그림)\s*\d*[.:)]", para) else ""
+        out.append("<p%s>%s</p>" % (cls, inline(esc(para))))
+
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# 콘텐츠 로딩
+# ---------------------------------------------------------------------------
+
+def parse_front_matter(text):
+    meta = {}
+    body = text
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
+    if m:
+        for line in m.group(1).split("\n"):
+            if ":" not in line:
+                continue
+            key, value = line.split(":", 1)
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            meta[key.strip()] = value
+        body = text[m.end():]
+    return meta, body.strip()
+
+
+def load_content():
+    posts, pages = [], []
+    paths = []
+    for base, _dirs, names in os.walk(CONTENT_DIR):
+        for name in names:
+            if name.endswith(".md"):
+                paths.append(os.path.join(base, name))
+    for path in sorted(paths):
+        name = os.path.basename(path)
+        meta, body = parse_front_matter(read(path))
+        slug = meta.get("slug") or name[:-3]
+        item = {
+            "slug": slug,
+            "title": meta.get("title", slug),
+            "date": meta.get("date", "2026-01-01"),
+            "updated": meta.get("updated", ""),
+            "category": meta.get("category", "market"),
+            "summary": meta.get("summary", ""),
+            "lede": meta.get("lede", ""),
+            "kind": meta.get("type", "post"),
+            "body_html": md_to_html(body),
+            "body_text": strip_tags(md_to_html(body)),
+        }
+        if item["kind"] == "page":
+            pages.append(item)
+        else:
+            posts.append(item)
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts, pages
+
+
+def reading_time(text):
+    chars = len(re.sub(r"\s", "", text))
+    return max(1, round(chars / 550))
+
+
+# ---------------------------------------------------------------------------
+# HTML 조각
+# ---------------------------------------------------------------------------
+
+LOGO_SVG = (
+    '<svg class="mark" viewBox="0 0 32 32" role="img" aria-label="종목노트 로고">'
+    '<rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+    '<path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+    "</svg>"
+)
+
+
+def nav_html(rel, active=""):
+    items = [("index.html", "홈", "home")]
+    for cat in CATEGORIES:
+        items.append(("category/%s.html" % cat["key"], cat["name"], cat["key"]))
+    items.append(("about.html", "소개", "about"))
+    out = []
+    for href, label, key in items:
+        cls = ' class="is-active"' if key == active else ""
+        out.append('<a href="%s%s"%s>%s</a>' % (rel, href, cls, label))
+    return "".join(out)
+
+
+def header_html(rel, active=""):
+    return f"""<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{rel}index.html" aria-label="종목노트 홈">
+      {LOGO_SVG}
+      <span class="brand-text">
+        <strong>종목노트</strong>
+        <span class="brand-latin">JONGMOK NOTE</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">{nav_html(rel, active)}</nav>
+  </div>
+</header>"""
+
+
+def footer_html(rel):
+    cat_links = "".join(
+        '<a href="%scategory/%s.html">%s</a>' % (rel, c["key"], c["name"]) for c in CATEGORIES
+    )
+    return f"""<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <span class="footer-name">종목노트</span>
+      <p>{esc(SITE["tagline"])}</p>
+      <p class="footer-meta">공시·뉴스·공개 데이터 기반 · 발행 {SITE["since"]}~</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>섹션</h3>
+        {cat_links}
+      </div>
+      <div>
+        <h3>사이트</h3>
+        <a href="{rel}about.html">사이트 소개</a>
+        <a href="{rel}privacy.html">개인정보처리방침</a>
+        <a href="{rel}feed.xml">RSS</a>
+        <a href="{SITE["repo"]}/issues" target="_blank" rel="noopener">정정 요청</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-note">
+    <p class="disclaimer">{esc(DISCLAIMER)}</p>
+    <p class="copyright">© {SITE["since"]} {esc(SITE["name"])}. 자체 제작 정적 사이트 · GitHub Pages.</p>
+  </div>
+</footer>"""
+
+
+def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website"):
+    full_title = title if title.startswith(SITE["name"]) else "%s | %s" % (title, SITE["name"])
+    canonical_url = (SITE["base_url"] + "/" + canonical) if canonical else SITE["base_url"] + "/"
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="author" content="{esc(SITE["editor"])}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{canonical_url}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{esc(SITE["name"])}">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{canonical_url}">
+<meta name="theme-color" content="#0e2a47">
+<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{rel}static/style.css">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE["name"])}" href="{rel}feed.xml">
+{extra_head}</head>
+<body class="{body_class}">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+{header_html(rel, active)}
+<main id="main">
+{body}
+</main>
+{footer_html(rel)}
+</body>
+</html>
+"""
+
+
+def post_card(post, rel):
+    cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
+    return f"""<article class="card">
+  <a class="card-link" href="{rel}posts/{post["slug"]}.html">
+    <div class="card-meta">
+      <span class="tag tag-{cat["key"]}">{cat["name"]}</span>
+      <time datetime="{post["date"]}">{fmt_date_short(post["date"])}</time>
+      <span class="dot">·</span>
+      <span>약 {reading_time(post["body_text"])}분</span>
+    </div>
+    <h2>{esc(post["title"])}</h2>
+    <p class="card-summary">{esc(post["summary"])}</p>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </a>
+</article>"""
+
+
+# ---------------------------------------------------------------------------
+# 페이지 생성
+# ---------------------------------------------------------------------------
+
+SNAPSHOT = [
+    ("코스피", "5,348.86", "+1.22%", "up", "5거래일 연속 상승"),
+    ("코스닥", "732.20", "+0.07%", "up", "보합권 강세"),
+    ("원/달러", "1,326.2", "−0.1원", "flat", "15:30 종가"),
+    ("미 10년물", "5.08%", "+2.4bp", "up", "11/19 이후 최고"),
+    ("WTI", "$86.99", "+0.67%", "up", "1월물 종가"),
+    ("브렌트", "$95.33", "+0.57%", "up", "2월물 종가"),
+]
+
+
+def build_index(posts):
+    cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
+    snap = "".join(
+        f"""<div class="snap">
+        <span class="snap-name">{esc(name)}</span>
+        <span class="snap-value">{esc(value)}</span>
+        <span class="snap-chg {chg_cls}">{esc(chg)}</span>
+        <span class="snap-note">{esc(note)}</span>
+      </div>"""
+        for name, value, chg, chg_cls, note in SNAPSHOT
+    )
+    chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
+        '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
+    )
+    body = f"""<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MARKET ARCHIVE · 공개 데이터 기준</p>
+    <h1>시장의 숫자를, 같은 기준으로.</h1>
+    <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
+    <p class="hero-note">최근 갱신 {fmt_date_short(posts[0]["date"]) if posts else "-"} · 발행 글 {len(posts)}편</p>
+  </div>
+</section>
+
+<section class="snapshot" aria-labelledby="snap-title">
+  <div class="wrap">
+    <div class="snapshot-head">
+      <h2 id="snap-title">마지막 거래일 스냅샷</h2>
+      <p>2026년 12월 2일(수) 마감 기준 · 국내는 15:30 종가, 해외는 직전 세션 종가</p>
+    </div>
+    <div class="snap-grid">{snap}</div>
+    <p class="snapshot-foot">수치는 발행 시점에 공개된 자료를 그대로 옮겼습니다. 실시간 시세가 아니므로 이후 변동은 반영되지 않습니다.</p>
+  </div>
+</section>
+
+<section class="listing">
+  <div class="wrap listing-grid">
+    <div class="listing-main">
+      <div class="listing-head">
+        <h2>최근 리서치 노트</h2>
+        <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
+      </div>
+      {cards}
+    </div>
+    <aside class="listing-aside">
+      <div class="aside-box">
+        <h3>이 사이트가 하는 일</h3>
+        <p>지수·금리·유가·환율 같은 시장 지표와 상장사의 분기 실적, 수주·계약 공시를 한 형식으로 정리합니다. 모든 수치는 발표 기관과 발표 시점을 함께 남깁니다.</p>
+        <a class="text-link" href="about.html">편집 원칙 보기 →</a>
+      </div>
+      <div class="aside-box">
+        <h3>섹션</h3>
+        <ul class="aside-list">
+          {"".join('<li><a href="category/%s.html"><strong>%s</strong><span>%s</span></a></li>' % (c["key"], c["name"], c["short"]) for c in CATEGORIES)}
+        </ul>
+      </div>
+      <div class="aside-box aside-quiet">
+        <h3>읽기 전에</h3>
+        <p>이 사이트의 글은 정보 정리이며 투자 권유가 아닙니다. 수치의 원문은 각 글의 출처 목록에서 확인할 수 있습니다.</p>
+      </div>
+    </aside>
+  </div>
+</section>"""
+    return page_html(
+        "종목노트 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브",
+        SITE["description"],
+        body,
+        "",
+        "home",
+        "",
+        body_class="page-home",
+    )
+
+
+def build_category(posts, cat):
+    cat_posts = [p for p in posts if p["category"] == cat["key"]]
+    cards = "\n".join(post_card(p, "../") for p in cat_posts) or '<p class="empty">아직 이 섹션에 발행된 글이 없습니다.</p>'
+    chips = '<a class="chip" href="../index.html">전체</a>' + "".join(
+        '<a class="chip%s" href="%s.html">%s</a>'
+        % (" is-on" if c["key"] == cat["key"] else "", c["key"], c["name"])
+        for c in CATEGORIES
+    )
+    body = f"""<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html">홈</a> <span aria-hidden="true">/</span> {cat["name"]}</p>
+    <h1>{cat["name"]}</h1>
+    <p class="lede">{cat["desc"]}</p>
+    <p class="count">글 {len(cat_posts)}편</p>
+  </div>
+</section>
+<section class="listing">
+  <div class="wrap listing-narrow">
+    <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
+    {cards}
+  </div>
+</section>"""
+    return page_html(
+        cat["name"],
+        cat["desc"],
+        body,
+        "../",
+        cat["key"],
+        "category/%s.html" % cat["key"],
+    )
+
+
+def build_posts(posts):
+    files = []
+    for idx, post in enumerate(posts):
+        cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
+        older = posts[idx + 1] if idx + 1 < len(posts) else None
+        newer = posts[idx - 1] if idx - 1 >= 0 else None
+
+        nav = []
+        if newer:
+            nav.append(
+                '<a class="postnav-item" href="%s.html"><span>다음 글</span><strong>%s</strong></a>'
+                % (newer["slug"], esc(newer["title"]))
+            )
+        if older:
+            nav.append(
+                '<a class="postnav-item is-prev" href="%s.html"><span>이전 글</span><strong>%s</strong></a>'
+                % (older["slug"], esc(older["title"]))
+            )
+        nav_html_block = '<nav class="postnav" aria-label="글 이동">%s</nav>' % "".join(nav) if nav else ""
+
+        updated = (
+            '<span class="dot">·</span><span>수정 %s</span>' % fmt_date_short(post["updated"])
+            if post["updated"]
+            else ""
+        )
+
+        body = f"""<article class="post">
+  <div class="wrap post-wrap">
+    <header class="post-head">
+      <p class="crumb"><a href="../index.html">홈</a> <span aria-hidden="true">/</span> <a href="../category/{cat["key"]}.html">{cat["name"]}</a></p>
+      <span class="tag tag-{cat["key"]}">{cat["name"]}</span>
+      <h1>{esc(post["title"])}</h1>
+      <p class="post-lede">{esc(post["lede"] or post["summary"])}</p>
+      <div class="post-meta">
+        <time datetime="{post["date"]}">{fmt_date(post["date"])}</time>
+        <span class="dot">·</span><span>약 {reading_time(post["body_text"])}분</span>
+        <span class="dot">·</span><span>{esc(SITE["editor"])}</span>
+        {updated}
+      </div>
+    </header>
+    <div class="post-body">
+{post["body_html"]}
+    </div>
+    <div class="post-disclaimer">
+      <h2>투자 유의사항</h2>
+      <p>{esc(DISCLAIMER)}</p>
+    </div>
+    {nav_html_block}
+    <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
+  </div>
+</article>"""
+        html_doc = page_html(
+            post["title"],
+            post["summary"] or post["title"],
+            body,
+            "../",
+            cat["key"],
+            "posts/%s.html" % post["slug"],
+            body_class="page-post",
+            og_type="article",
+        )
+        files.append(("posts/%s.html" % post["slug"], html_doc))
+    return files
+
+
+def build_pages(pages):
+    files = []
+    for page in pages:
+        body = f"""<article class="post">
+  <div class="wrap post-wrap">
+    <header class="post-head">
+      <p class="crumb"><a href="index.html">홈</a> <span aria-hidden="true">/</span> {esc(page["title"])}</p>
+      <h1>{esc(page["title"])}</h1>
+      <p class="post-lede">{esc(page["lede"] or page["summary"])}</p>
+      <div class="post-meta"><span>최종 정리 {fmt_date(page["updated"] or page["date"])}</span></div>
+    </header>
+    <div class="post-body">
+{page["body_html"]}
+    </div>
+  </div>
+</article>"""
+        files.append(
+            (
+                "%s.html" % page["slug"],
+                page_html(page["title"], page["summary"] or page["title"], body, "", "", "%s.html" % page["slug"]),
+            )
+        )
+    return files
+
+
+def build_sitemap(posts, pages):
+    today = date.today().isoformat()
+    urls = [("", today, "1.0"), ("about.html", today, "0.6"), ("privacy.html", today, "0.4")]
+    for cat in CATEGORIES:
+        urls.append(("category/%s.html" % cat["key"], today, "0.7"))
+    for p in posts:
+        urls.append(("posts/%s.html" % p["slug"], p["updated"] or p["date"], "0.8"))
+    for p in pages:
+        if p["slug"] in ("about", "privacy"):
+            continue
+        urls.append(("%s.html" % p["slug"], p["updated"] or p["date"], "0.5"))
+
+    items = []
+    for path, lastmod, prio in urls:
+        loc = SITE["base_url"] + ("/" + path if path else "/")
+        items.append(
+            "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n  </url>"
+            % (loc, lastmod, prio)
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(items)
+        + "\n</urlset>\n"
+    )
+
+
+def build_robots():
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        "Sitemap: %s/sitemap.xml\n" % SITE["base_url"]
+    )
+
+
+def build_feed(posts):
+    entries = []
+    for p in posts[:20]:
+        url = "%s/posts/%s.html" % (SITE["base_url"], p["slug"])
+        entries.append(
+            "  <item>\n"
+            "    <title>%s</title>\n"
+            "    <link>%s</link>\n"
+            "    <guid isPermaLink=\"true\">%s</guid>\n"
+            "    <pubDate>%s</pubDate>\n"
+            "    <description>%s</description>\n"
+            "  </item>"
+            % (
+                html.escape(p["title"]),
+                url,
+                url,
+                datetime.strptime(p["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"),
+                html.escape(p["summary"]),
+            )
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n<channel>\n'
+        "  <title>%s</title>\n"
+        "  <link>%s/</link>\n"
+        "  <description>%s</description>\n"
+        "  <language>ko</language>\n"
+        "%s\n"
+        "</channel>\n</rss>\n"
+        % (
+            html.escape(SITE["name"]),
+            SITE["base_url"],
+            html.escape(SITE["description"]),
+            "\n".join(entries),
+        )
+    )
+
+
+def build_404():
+    body = """<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">404</p>
+    <h1>주소를 찾을 수 없습니다</h1>
+    <p class="lede">페이지가 이동되었거나 주소가 바뀌었습니다. 아래에서 다시 찾아보세요.</p>
+    <p class="back-link"><a href="/index.html">← 홈으로</a></p>
+  </div>
+</section>"""
+    return page_html("페이지를 찾을 수 없습니다", "요청한 페이지를 찾을 수 없습니다.", body, "/", "", "404.html")
+
+
+def copy_assets():
+    dst = os.path.join(ROOT, "static", "style.css")
+    if not os.path.exists(dst):
+        raise SystemExit("static/style.css 가 없습니다.")
+    # assets 는 리포지토리에 그대로 두므로 복사하지 않는다.
+
+
+def main():
+    posts, pages = load_content()
+    if not posts:
+        raise SystemExit("content/ 에 글이 없습니다.")
+
+    write(os.path.join(ROOT, "index.html"), build_index(posts))
+    for cat in CATEGORIES:
+        write(os.path.join(ROOT, "category", "%s.html" % cat["key"]), build_category(posts, cat))
+    for path, doc in build_posts(posts):
+        write(os.path.join(ROOT, path), doc)
+    for path, doc in build_pages(pages):
+        write(os.path.join(ROOT, path), doc)
+    write(os.path.join(ROOT, "sitemap.xml"), build_sitemap(posts, pages))
+    write(os.path.join(ROOT, "robots.txt"), build_robots())
+    write(os.path.join(ROOT, "feed.xml"), build_feed(posts))
+    write(os.path.join(ROOT, "404.html"), build_404())
+    write(os.path.join(ROOT, ".nojekyll"), "")
+
+    print("빌드 완료: 글 %d편, 페이지 %d개" % (len(posts), len(pages)))
+    for p in posts:
+        print("  - posts/%s.html  (%s, %s)" % (p["slug"], p["date"], CAT_BY_KEY[p["category"]]["name"]))
+
+
+if __name__ == "__main__":
+    main()
