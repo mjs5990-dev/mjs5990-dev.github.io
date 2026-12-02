@@ -377,6 +377,9 @@ def footer_html(rel):
 </footer>"""
 
 
+SITE["version"] = str(int(os.path.getmtime(os.path.join(STATIC_DIR, "style.css"))))
+
+
 def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website"):
     full_title = title if title.startswith(SITE["name"]) else "%s | %s" % (title, SITE["name"])
     canonical_url = (SITE["base_url"] + "/" + canonical) if canonical else SITE["base_url"] + "/"
@@ -397,7 +400,7 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
 <meta property="og:url" content="{canonical_url}">
 <meta name="theme-color" content="#0e2a47">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{rel}static/style.css">
+<link rel="stylesheet" href="{rel}static/style.css?v={SITE["version"]}">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE["name"])}" href="{rel}feed.xml">
 {extra_head}</head>
 <body class="{body_class}">
