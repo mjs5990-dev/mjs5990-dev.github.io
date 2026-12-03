@@ -16,7 +16,10 @@
   --navy-deep: #091d33;
   --accent: #0f5f6b;
   --accent-soft: #e6f1f1;
-  --up: #b3261e;
+  --red: #dc2626;
+  --red-deep: #b91c1c;
+  --red-soft: #fdeceb;
+  --up: #dc2626;
   --down: #1565a8;
   --gold: #a8814a;
   --cat-market: #26517f;
@@ -128,12 +131,50 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 }
 .hero-note { font-size: 13px; color: var(--ink-faint); margin: 22px 0 0; font-variant-numeric: tabular-nums; }
 
-/* ---------- snapshot strip ---------- */
+/* ---------- snapshot cards ---------- */
 
 .snapshot { background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 34px 0 30px; }
 .snapshot-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-.snapshot-head h2 { font-size: 16px; color: var(--navy); letter-spacing: -0.01em; }
+.snapshot-head h2 { font-size: 19px; color: var(--navy); letter-spacing: -0.02em; }
 .snapshot-head p { margin: 0; font-size: 13px; color: var(--ink-faint); }
+
+.snap-stack { display: flex; flex-direction: column; gap: 16px; }
+
+.snap-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 15px;
+  box-shadow: var(--shadow);
+}
+.snap-card.is-live {
+  border-color: #f0c7c3;
+  background: linear-gradient(180deg, #fffbfa 0%, #ffffff 46%);
+  box-shadow: 0 1px 2px rgba(220, 38, 38, .05), 0 10px 26px rgba(220, 38, 38, .07);
+}
+
+.snap-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.snap-card-title { font-size: 15px; color: var(--navy); letter-spacing: -0.02em; }
+.snap-status {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.snap-status.is-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #fff; background: var(--red);
+}
+.snap-status.is-live .snap-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #fff;
+  animation: snap-pulse 1.8s ease-in-out infinite;
+}
+.snap-status.is-closed { color: var(--ink-soft); background: var(--paper-2); border: 1px solid var(--line); }
+@keyframes snap-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .snap-status.is-live .snap-dot { animation: none; } }
+.snap-asof {
+  margin: 0 0 0 auto; font-size: 12.5px; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.snap-card.is-live .snap-asof { color: var(--red-deep); font-weight: 600; }
 
 .snap-grid {
   display: grid;
@@ -144,6 +185,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   border-radius: var(--radius);
   overflow: hidden;
 }
+.snap-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .snap {
   background: var(--card);
   padding: 14px 16px;
@@ -155,13 +197,49 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 .snap-value {
   font-size: 21px; font-weight: 700; color: var(--navy);
   font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+  min-width: 0; overflow-wrap: anywhere;
 }
+.snap-card.is-live .snap-value.is-key { color: var(--red); font-weight: 800; }
 .snap-chg { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .snap-chg.up { color: var(--up); }
 .snap-chg.down { color: var(--down); }
 .snap-chg.flat { color: var(--ink-soft); }
 .snap-note { font-size: 11.5px; color: var(--ink-faint); }
+
+/* 수급 배지 — 순매수는 빨강, 순매도는 파랑 (국내 증시 관행) */
+.flow { margin-top: 13px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.flow-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.flow-title { font-size: 12.5px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+.flow-asof { font-size: 11.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.flow-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+}
+.flow-item {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--paper);
+}
+.flow-who {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 700; color: var(--ink-soft);
+}
+.flow-tag { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; letter-spacing: .02em; }
+.flow-val {
+  font-size: 18px; font-weight: 800; color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+}
+.flow-sub { font-size: 11px; line-height: 1.45; color: var(--ink-faint); }
+.flow-item.is-buy { border-color: #f5d1cd; background: #fff7f6; }
+.flow-item.is-buy .flow-val { color: var(--red); }
+.flow-item.is-buy .flow-tag { color: var(--red); background: var(--red-soft); }
+.flow-item.is-sell { border-color: #d6e3f1; background: #f4f8fd; }
+.flow-item.is-sell .flow-val { color: var(--down); }
+.flow-item.is-sell .flow-tag { color: var(--down); background: #e6effa; }
+.flow-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-faint); }
+
 .snapshot-foot { margin: 14px 0 0; font-size: 12px; color: var(--ink-faint); }
+.snap-sync { display: block; margin-top: 4px; font-size: 11.5px; color: #98a3ae; }
 
 /* ---------- listing ---------- */
 
@@ -282,6 +360,32 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   letter-spacing: -0.038em;
 }
 .post-lede { font-size: 17.5px; color: var(--ink-soft); margin: 16px 0 0; line-height: 1.68; }
+
+/* 핵심 포인트 박스 (프런트마터 key_points) */
+.key-box {
+  margin: 0 0 30px;
+  padding: 16px 20px 15px;
+  background: #fffaf9;
+  border: 1px solid #f3cdc9;
+  border-left: 4px solid var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, .05);
+}
+.key-box-title {
+  margin: 0 0 8px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .14em; color: var(--red);
+}
+.key-box ul { list-style: none; margin: 0; padding: 0; }
+.key-box li {
+  position: relative; padding-left: 14px;
+  font-size: 15.5px; line-height: 1.62; color: var(--ink);
+}
+.key-box li + li { margin-top: 5px; }
+.key-box li::before {
+  content: ""; position: absolute; left: 1px; top: .66em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--red);
+}
+.key-box li strong { color: var(--red); font-weight: 800; }
 .post-meta {
   display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-soft);
@@ -304,7 +408,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 .post-body ul, .post-body ol { margin: 0; padding-left: 1.35em; }
 .post-body li + li { margin-top: .4em; }
 .post-body li::marker { color: var(--ink-faint); }
-.post-body strong { color: var(--navy); font-weight: 700; }
+.post-body strong { color: var(--red); font-weight: 700; }
 .post-body a { border-bottom: 1px solid rgba(15, 95, 107, .32); }
 .post-body a:hover { text-decoration: none; border-bottom-color: var(--accent); }
 .post-body blockquote {
@@ -358,8 +462,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 .post-disclaimer {
   margin: 44px 0 0; padding: 20px 22px; background: var(--paper-2);
   border: 1px solid var(--line); border-radius: var(--radius);
-}
-.post-disclaimer h2 {
+}.post-disclaimer h2 {
   font-size: 13px !important; letter-spacing: .04em; color: var(--ink-faint) !important;
   margin: 0 0 8px !important; padding: 0 !important;
 }
@@ -413,6 +516,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 
 @media (max-width: 980px) {
   .snap-grid { grid-template-columns: repeat(3, 1fr); }
+  .flow-list { grid-template-columns: repeat(2, 1fr); }
   .listing-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .listing-aside { position: static; flex-direction: row; flex-wrap: wrap; }
   .listing-aside .aside-box { flex: 1 1 260px; }
@@ -431,8 +535,19 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   .hero h1 { font-size: 27px; }
   .lede { font-size: 16px; }
   .snapshot { padding: 24px 0 22px; }
+  .snap-card { padding: 14px 12px 13px; }
+  .snap-card-head { gap: 8px; }
+  .snap-asof { margin-left: 0; width: 100%; }
   .snap-grid { grid-template-columns: repeat(2, 1fr); }
+  .snap-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .snap-grid--3 .snap { padding: 12px 10px; }
   .snap-value { font-size: 18px; }
+  .snap-grid--3 .snap-value { font-size: 16.5px; }
+  .flow-list { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .flow-item { padding: 9px 10px; }
+  .flow-val { font-size: 16px; }
+  .key-box { padding: 14px 16px; margin-bottom: 24px; }
+  .key-box li { font-size: 15px; }
   .listing { padding: 34px 0 56px; }
   .card-link { padding: 18px 18px 16px; }
   .card h2 { font-size: 18.5px; }

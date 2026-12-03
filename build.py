@@ -6,12 +6,14 @@
 content/*.md  ->  index.html, posts/*.html, category/*.html,
                   about.html, privacy.html, 404.html, sitemap.xml,
                   robots.txt, feed.xml
+data/market_snapshot.json -> 메인 상단 시장 스냅샷 카드
 
 외부 라이브러리 없이 파이썬 표준 라이브러리만 사용합니다.
 사용법:  python3 build.py
 """
 
 import html
+import json
 import os
 import re
 import shutil
@@ -21,6 +23,7 @@ from datetime import date, datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT_DIR = os.path.join(ROOT, "content")
 STATIC_DIR = os.path.join(ROOT, "static")
+SNAPSHOT_PATH = os.path.join(ROOT, "data", "market_snapshot.json")
 
 SITE = {
     "name": "수급맥",
@@ -319,6 +322,7 @@ def load_content():
             "category": meta.get("category", "market"),
             "summary": meta.get("summary", ""),
             "lede": meta.get("lede", ""),
+            "key_points": meta.get("key_points", ""),
             "kind": meta.get("type", "post"),
             "body_html": md_to_html(body),
             "body_text": strip_tags(md_to_html(body)),
@@ -334,6 +338,18 @@ def load_content():
 def reading_time(text):
     chars = len(re.sub(r"\s", "", text))
     return max(1, round(chars / 550))
+
+
+def key_points_html(post):
+    """프런트마터 key_points: "가 || 나 || 다" → 본문 상단 빨간 핵심 포인트 박스"""
+    raw = post.get("key_points") or ""
+    items = [t.strip() for t in raw.split("||") if t.strip()]
+    if not items:
+        return ""
+    lis = "".join("<li>%s</li>" % inline(esc(t)) for t in items)
+    return (
+        '<div class="key-box"><p class="key-box-title">핵심 포인트</p><ul>%s</ul></div>' % lis
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -466,27 +482,191 @@ def post_card(post, rel):
 # 페이지 생성
 # ---------------------------------------------------------------------------
 
-SNAPSHOT = [
-    ("코스피", "5,348.86", "+1.22%", "up", "5거래일 연속 상승"),
-    ("코스닥", "732.20", "+0.07%", "up", "보합권 강세"),
-    ("원/달러", "1,326.2", "−0.1원", "flat", "15:30 종가"),
-    ("미 10년물", "5.08%", "+2.4bp", "up", "11/19 이후 최고"),
-    ("WTI", "$86.99", "+0.67%", "up", "1월물 종가"),
-    ("브렌트", "$95.33", "+0.57%", "up", "2월물 종가"),
-]
+# ---------------------------------------------------------------------------
+# 시장 스냅샷 (data/market_snapshot.json)
+#   카드 1: 오늘(장전·장중) 스냅샷 / 카드 2: 직전 거래일 마감 스냅샷
+#   발행할 때 이 JSON만 고치고 python3 build.py 를 실행하면 메인이 갱신된다.
+#   cards[].quotes[] = {name, value, change, dir(up|down|flat), note, key}
+#   cards[].flow    = {market, as_of, items:[{who, value, dir(buy|sell), tag, sub}], note}
+# ---------------------------------------------------------------------------
+
+SNAP_SYNC_SCRIPT = """<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-snap]');
+  if (!nodes.length || !window.fetch) return;
+  var stamp = null;
+  function card(cards, id) {
+    for (var i = 0; i < cards.length; i++) if (cards[i].id === id) return cards[i];
+    return null;
+  }
+  function setText(el, text) {
+    if (typeof text === 'string' && el.textContent !== text) el.textContent = text;
+  }
+  function apply(data) {
+    if (!data || !data.cards || !data.cards.length) return;
+    if (data.updated && data.updated === stamp) return;
+    stamp = data.updated;
+    Array.prototype.forEach.call(nodes, function (el) {
+      var p = el.getAttribute('data-snap').split('|');
+      var c = card(data.cards, p[0]);
+      if (!c) return;
+      var slot = p[1] || '', field = p[2] || '';
+      if (slot === 'as_of' || slot === 'status') { setText(el, c[slot]); return; }
+      var m = /^q(\\d+)$/.exec(slot);
+      if (m) {
+        var q = (c.quotes || [])[+m[1]];
+        if (!q) return;
+        setText(el, q[field]);
+        if (field === 'change') el.className = 'snap-chg ' + (q.dir || 'flat');
+        return;
+      }
+      m = /^f(\\d+)$/.exec(slot);
+      if (m && c.flow) {
+        var it = (c.flow.items || [])[+m[1]];
+        if (!it) return;
+        setText(el, it[field]);
+        var li = el.parentNode;
+        while (li && li.className && li.className.indexOf('flow-item') < 0) li = li.parentNode;
+        if (li && li.className) li.className = 'flow-item is-' + (it.dir || 'flat');
+        return;
+      }
+      if (slot === 'flow' && field === 'as_of' && c.flow) setText(el, c.flow.as_of);
+    });
+    var t = document.querySelector('[data-snap-updated]');
+    if (t && data.updated) setText(t, data.updated + ' KST');
+  }
+  function poll() {
+    fetch('data/market_snapshot.json?t=' + new Date().getTime(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) apply(d); })
+      .catch(function () {});
+  }
+  poll();
+  window.setInterval(poll, 60000);
+})();
+</script>"""
+
+
+def load_snapshot():
+    if not os.path.exists(SNAPSHOT_PATH):
+        print("경고: data/market_snapshot.json 이 없어 스냅샷을 건너뜁니다.")
+        return None
+    with open(SNAPSHOT_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _snap_card_html(card):
+    cid = card.get("id", "card")
+    kind = card.get("status_kind", "closed")
+    status = card.get("status", "")
+    quotes = card.get("quotes") or []
+    q_html = ""
+    for i, q in enumerate(quotes):
+        key_cls = " is-key" if q.get("key") else ""
+        q_html += (
+            '<div class="snap">'
+            '<span class="snap-name">%s</span>'
+            '<span class="snap-value%s" data-snap="%s|q%d|value">%s</span>'
+            '<span class="snap-chg %s" data-snap="%s|q%d|change">%s</span>'
+            '<span class="snap-note" data-snap="%s|q%d|note">%s</span>'
+            "</div>"
+            % (
+                esc(q.get("name", "")),
+                key_cls,
+                cid, i, esc(q.get("value", "")),
+                esc(q.get("dir", "flat")),
+                cid, i, esc(q.get("change", "")),
+                cid, i, esc(q.get("note", "")),
+            )
+        )
+    grid_cls = "snap-grid snap-grid--3" if len(quotes) == 3 else "snap-grid"
+
+    flow = card.get("flow") or {}
+    f_html = ""
+    stat = (
+        '<span class="snap-status is-live"><span class="snap-dot" aria-hidden="true"></span>%s</span>'
+        % esc(status)
+        if kind == "live"
+        else '<span class="snap-status is-closed">%s</span>' % esc(status)
+    )
+    if flow:
+        items = ""
+        for i, it in enumerate(flow.get("items") or []):
+            items += (
+                '<li class="flow-item is-%s">'
+                '<span class="flow-who">%s<span class="flow-tag" data-snap="%s|f%d|tag">%s</span></span>'
+                '<strong class="flow-val" data-snap="%s|f%d|value">%s</strong>'
+                '<span class="flow-sub" data-snap="%s|f%d|sub">%s</span>'
+                "</li>"
+                % (
+                    esc(it.get("dir", "flat")),
+                    esc(it.get("who", "")),
+                    cid, i, esc(it.get("tag", "")),
+                    cid, i, esc(it.get("value", "")),
+                    cid, i, esc(it.get("sub", "")),
+                )
+            )
+        f_html = (
+            '<div class="flow">'
+            '<div class="flow-head"><span class="flow-title">%s 수급</span>'
+            '<span class="flow-asof" data-snap="%s|flow|as_of">%s</span></div>'
+            '<ul class="flow-list">%s</ul>'
+            '<p class="flow-note">%s</p>'
+            "</div>"
+            % (
+                esc(flow.get("market", "코스피")),
+                cid, esc(flow.get("as_of", "")),
+                items,
+                esc(flow.get("note", "")),
+            )
+        )
+
+    return (
+        '<article class="snap-card is-%s">'
+        '<div class="snap-card-head">%s'
+        '<h3 class="snap-card-title">%s</h3>'
+        '<p class="snap-asof" data-snap="%s|as_of">%s</p>'
+        "</div>"
+        '<div class="%s">%s</div>'
+        "%s</article>"
+        % (
+            kind, stat,
+            esc(card.get("title", "")),
+            cid, esc(card.get("as_of", "")),
+            grid_cls, q_html,
+            f_html,
+        )
+    )
+
+
+def snapshot_html(snap):
+    if not snap or not snap.get("cards"):
+        return ""
+    cards = "".join(_snap_card_html(c) for c in snap["cards"])
+    return """<section class="snapshot" aria-labelledby="snap-title">
+  <div class="wrap">
+    <div class="snapshot-head">
+      <h2 id="snap-title">시장 스냅샷</h2>
+      <p>오늘 장중 흐름과 직전 거래일 마감을 위에서부터 함께 봅니다. 모든 수치에 기준 시각을 함께 적었습니다.</p>
+    </div>
+    <div class="snap-stack">%s</div>
+    <p class="snapshot-foot">%s <span class="snap-sync">장중에는 60초마다 스냅샷 파일을 다시 확인해 숫자를 갱신합니다 · 마지막 갱신 <span data-snap-updated>%s KST</span></span></p>
+  </div>
+</section>
+%s""" % (
+        cards,
+        esc(snap.get("footnote", "")),
+        esc(snap.get("updated", "")),
+        SNAP_SYNC_SCRIPT,
+    )
+
+
+SNAP = load_snapshot()
 
 
 def build_index(posts):
     cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
-    snap = "".join(
-        f"""<div class="snap">
-        <span class="snap-name">{esc(name)}</span>
-        <span class="snap-value">{esc(value)}</span>
-        <span class="snap-chg {chg_cls}">{esc(chg)}</span>
-        <span class="snap-note">{esc(note)}</span>
-      </div>"""
-        for name, value, chg, chg_cls, note in SNAPSHOT
-    )
+    snap_section = snapshot_html(SNAP)
     chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
         '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
     )
@@ -499,16 +679,7 @@ def build_index(posts):
   </div>
 </section>
 
-<section class="snapshot" aria-labelledby="snap-title">
-  <div class="wrap">
-    <div class="snapshot-head">
-      <h2 id="snap-title">마지막 거래일 스냅샷</h2>
-      <p>2026년 12월 2일(수) 마감 기준 · 국내는 15:30 종가, 해외는 직전 세션 종가</p>
-    </div>
-    <div class="snap-grid">{snap}</div>
-    <p class="snapshot-foot">수치는 발행 시점에 공개된 자료를 그대로 옮겼습니다. 실시간 시세가 아니므로 이후 변동은 반영되지 않습니다.</p>
-  </div>
-</section>
+{snap_section}
 
 <section class="listing">
   <div class="wrap listing-grid">
@@ -632,6 +803,7 @@ def build_posts(posts):
         {updated}
       </div>
     </header>
+    {key_points_html(post)}
     <div class="post-body">
 {post["body_html"].replace(REL_IMAGE, "../")}
     </div>
