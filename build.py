@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-종목노트 정적 사이트 빌더
+수급맥 정적 사이트 빌더
 
 content/*.md  ->  index.html, posts/*.html, category/*.html,
                   about.html, privacy.html, 404.html, sitemap.xml,
@@ -23,21 +23,21 @@ CONTENT_DIR = os.path.join(ROOT, "content")
 STATIC_DIR = os.path.join(ROOT, "static")
 
 SITE = {
-    "name": "종목노트",
-    "latin": "JONGMOK NOTE",
+    "name": "수급맥",
+    "latin": "SUGEUP MAEK",
     "tagline": "공시와 공개 데이터로 시장을 정리하는 리서치 아카이브",
     "description": (
-        "종목노트는 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 "
+        "수급맥은 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 "
         "남기는 주식 리서치 아카이브입니다. 정보 제공 목적의 기록이며 투자 권유나 자문이 아닙니다."
     ),
     "base_url": "https://mjs5990-dev.github.io",
-    "editor": "종목노트 편집실",
+    "editor": "수급맥 편집실",
     "repo": "https://github.com/mjs5990-dev/mjs5990-dev.github.io",
     "since": "2026",
 }
 
 DISCLAIMER = (
-    "본 사이트(종목노트)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 "
+    "본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 "
     "리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. "
     "투자의 최종 판단과 책임은 투자자 본인에게 있습니다."
 )
@@ -341,7 +341,7 @@ def reading_time(text):
 # ---------------------------------------------------------------------------
 
 LOGO_SVG = (
-    '<svg class="mark" viewBox="0 0 32 32" role="img" aria-label="종목노트 로고">'
+    '<svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고">'
     '<rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>'
     '<path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
     "</svg>"
@@ -363,11 +363,11 @@ def nav_html(rel, active=""):
 def header_html(rel, active=""):
     return f"""<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{rel}index.html" aria-label="종목노트 홈">
+    <a class="brand" href="{rel}index.html" aria-label="수급맥 홈">
       {LOGO_SVG}
       <span class="brand-text">
-        <strong>종목노트</strong>
-        <span class="brand-latin">JONGMOK NOTE</span>
+        <strong>수급맥</strong>
+        <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">{nav_html(rel, active)}</nav>
@@ -382,7 +382,7 @@ def footer_html(rel):
     return f"""<footer class="site-footer">
   <div class="wrap footer-top">
     <div class="footer-brand">
-      <span class="footer-name">종목노트</span>
+      <span class="footer-name">수급맥</span>
       <p>{esc(SITE["tagline"])}</p>
       <p class="footer-meta">공시·뉴스·공개 데이터 기반 · 발행 {SITE["since"]}~</p>
     </div>
@@ -539,7 +539,7 @@ def build_index(posts):
   </div>
 </section>"""
     return page_html(
-        "종목노트 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브",
+        "수급맥 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브",
         SITE["description"],
         body,
         "",

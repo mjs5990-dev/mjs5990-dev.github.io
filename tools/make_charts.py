@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-종목노트 — 지지·저항 차트 생성기
+수급맥 — 지지·저항 차트 생성기
 
 Yahoo Finance 공개 일봉(chart API)을 받아 캔들 + 거래량 + 이동평균 + 지지·저항
 가격대를 그린 PNG를 assets/charts/ 에 저장한다.

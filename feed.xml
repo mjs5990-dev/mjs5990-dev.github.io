@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>종목노트</title>
+  <title>수급맥</title>
   <link>https://mjs5990-dev.github.io/</link>
-  <description>종목노트는 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 남기는 주식 리서치 아카이브입니다. 정보 제공 목적의 기록이며 투자 권유나 자문이 아닙니다.</description>
+  <description>수급맥은 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 남기는 주식 리서치 아카이브입니다. 정보 제공 목적의 기록이며 투자 권유나 자문이 아닙니다.</description>
   <language>ko</language>
   <item>
     <title>전선 3종목 상한가의 근거와 간밤 미장 연결 — 12월 3일 개장 전 점검</title>
