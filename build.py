@@ -106,13 +106,21 @@ def slugify(text):
     return text or "section"
 
 
+def date_only(iso):
+    """'2026-12-03 16:00' 처럼 시각이 붙은 값에서 날짜만 떼어낸다."""
+    return (iso or "").strip()[:10]
+
+
 def fmt_date(iso):
-    d = datetime.strptime(iso, "%Y-%m-%d").date()
+    d = datetime.strptime(date_only(iso), "%Y-%m-%d").date()
+    tail = (iso or "").strip()[10:].strip()
+    if tail:
+        return "%d년 %d월 %d일 %s" % (d.year, d.month, d.day, tail)
     return "%d년 %d월 %d일" % (d.year, d.month, d.day)
 
 
 def fmt_date_short(iso):
-    d = datetime.strptime(iso, "%Y-%m-%d").date()
+    d = datetime.strptime(date_only(iso), "%Y-%m-%d").date()
     return "%d.%02d.%02d" % (d.year, d.month, d.day)
 
 
@@ -912,7 +920,7 @@ def build_feed(posts):
                 html.escape(p["title"]),
                 url,
                 url,
-                datetime.strptime(p["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"),
+                datetime.strptime(date_only(p["date"]), "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"),
                 html.escape(p["summary"]),
             )
         )
