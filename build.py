@@ -472,6 +472,7 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
   window.dataLayer = window.dataLayer || [];
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
+  gtag('config', 'G-V99GXTELGD');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
