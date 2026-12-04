@@ -171,22 +171,22 @@ FOMC를 나흘 앞두고 나오는 마지막 월간 고용지표입니다. 다�
 
 ## 참고 자료
 
-- Federal Reserve, "FOMC Projections materials, September 16, 2026" (점도표 원문) — https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm
-- Deloitte Korea, "3년 만에 금리 인상한 연준과 채권 시장의 불만" (2026-09-18) — https://www.deloitte.com/kr/ko/our-thinking/global-economic-review/ger-2026-09-3rd.html
-- KB국민은행, "2026년 9월 FOMC Comments" (2026-09-17) — https://kbthink.com/investment/deepdive/tip/260917.html
-- Barron's, "T-Minus One Week Until the Final Fed Meeting of 2026" (2026-12-02) — https://www.barrons.com/livecoverage/stock-market-news-today-120226
-- 연합인포맥스, "야데니 '美 11월 고용 깜짝 호조 시 연준 50bp 인상 가능성'" (2026-12-04) — https://news.einfomax.co.kr/news/articleView.html?idxno=4448073
-- 연합뉴스, "[뉴욕증시-주간전망] 고용보고서와 젠슨 황의 입…반등 시험대" (2026-11-29) — https://www.yna.co.kr/view/AKR20261129007400009
-- 뉴스핌, "트럼프 '금리 내려야'…FOMC 앞두고 워시 의장과 통화" (2026-12-04) — https://www.newspim.com/news/view/20261204000023
-- 매일경제, "인플레 압력에도 금리동결…워시 '물가안정에 예외나 단서 없어'" (2026-10-28) — https://www.mk.co.kr/news/world/12189224
-- 연합뉴스, "美 10월 CPI 0.4%↑…예상 웃돌며 연준 긴축 전망 강화" (2026-11-10) — https://www.yna.co.kr/view/AKR20261110179051072
-- 월드모아, "미국 10월 소비자물가 전월 대비 0.4% 상승…작년 셧다운 탓에 전년 대비는 발표 못 해" — https://worldmoa.com/posts/us-october-cpi-0-4-core-0-3-no-12-month-shutdown-gap/
-- 대한경제, "[올 3번째 금리인상] 한미 금리차 0.75%p로 축소…美 추가 인상에 촉각" (2026-11-26) — https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611261458468400819
-- 서울신문, "반도체 호황·고물가… 금리 3.25%로 인상" (2026-11-27) — https://www.seoul.co.kr/news/2026/11/27/20261127001004
-- 연합인포맥스, "달러 강세에도 원/달러 1,320원 아래 마감" (2026-12-04) — https://en.infomaxai.com/news/articleView.html?idxno=151621
-- CNBC/Reuters, "Dollar heads for sixth weekly gain as bets on Fed tightening grow" (2026-12-04) — https://www.cnbc.com/2026/12/04/dollar-heads-for-sixth-weekly-gain-as-bets-on-fed-tightening-grow.html
-- 글로벌이코노믹, "달러지수 105 돌파해 21개월 최고" (2026-12-04) — https://www.g-enews.com/article/Global-Biz/2026/12/2026120319473832229a1f309431_1
-- 뉴시스, "[속보]코스피, 276.72포인트(5.01%) 내린 5241.55 마감" (2026-12-04) — https://www.newsis.com/view/NISX20261204_0003896338
-- 머니투데이, "코스닥 이어 코스피도 '매도 사이드카'…5300 반납" (2026-12-04) — https://www.mt.co.kr/stock/2026/12/04/2026120414514560088
-- 뉴시스, "'오픈AI 쇼크' 韓증시 덮쳤다…코스피·코스닥 매도사이드카 발동" (2026-12-04) — https://www.newsis.com/view/NISX20261204_0003896289
-- CME Group, FedWatch Tool — https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool
+- Federal Reserve, "FOMC Projections materials, September 16, 2026" (점도표 원문) — [원문](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm)
+- Deloitte Korea, "3년 만에 금리 인상한 연준과 채권 시장의 불만" (2026-09-18) — [원문](https://www.deloitte.com/kr/ko/our-thinking/global-economic-review/ger-2026-09-3rd.html)
+- KB국민은행, "2026년 9월 FOMC Comments" (2026-09-17) — [원문](https://kbthink.com/investment/deepdive/tip/260917.html)
+- Barron's, "T-Minus One Week Until the Final Fed Meeting of 2026" (2026-12-02) — [원문](https://www.barrons.com/livecoverage/stock-market-news-today-120226)
+- 연합인포맥스, "야데니 '美 11월 고용 깜짝 호조 시 연준 50bp 인상 가능성'" (2026-12-04) — [원문](https://news.einfomax.co.kr/news/articleView.html?idxno=4448073)
+- 연합뉴스, "[뉴욕증시-주간전망] 고용보고서와 젠슨 황의 입…반등 시험대" (2026-11-29) — [원문](https://www.yna.co.kr/view/AKR20261129007400009)
+- 뉴스핌, "트럼프 '금리 내려야'…FOMC 앞두고 워시 의장과 통화" (2026-12-04) — [원문](https://www.newspim.com/news/view/20261204000023)
+- 매일경제, "인플레 압력에도 금리동결…워시 '물가안정에 예외나 단서 없어'" (2026-10-28) — [원문](https://www.mk.co.kr/news/world/12189224)
+- 연합뉴스, "美 10월 CPI 0.4%↑…예상 웃돌며 연준 긴축 전망 강화" (2026-11-10) — [원문](https://www.yna.co.kr/view/AKR20261110179051072)
+- 월드모아, "미국 10월 소비자물가 전월 대비 0.4% 상승…작년 셧다운 탓에 전년 대비는 발표 못 해" — [원문](https://worldmoa.com/posts/us-october-cpi-0-4-core-0-3-no-12-month-shutdown-gap/)
+- 대한경제, "[올 3번째 금리인상] 한미 금리차 0.75%p로 축소…美 추가 인상에 촉각" (2026-11-26) — [원문](https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611261458468400819)
+- 서울신문, "반도체 호황·고물가… 금리 3.25%로 인상" (2026-11-27) — [원문](https://www.seoul.co.kr/news/2026/11/27/20261127001004)
+- 연합인포맥스, "달러 강세에도 원/달러 1,320원 아래 마감" (2026-12-04) — [원문](https://en.infomaxai.com/news/articleView.html?idxno=151621)
+- CNBC/Reuters, "Dollar heads for sixth weekly gain as bets on Fed tightening grow" (2026-12-04) — [원문](https://www.cnbc.com/2026/12/04/dollar-heads-for-sixth-weekly-gain-as-bets-on-fed-tightening-grow.html)
+- 글로벌이코노믹, "달러지수 105 돌파해 21개월 최고" (2026-12-04) — [원문](https://www.g-enews.com/article/Global-Biz/2026/12/2026120319473832229a1f309431_1)
+- 뉴시스, "[속보]코스피, 276.72포인트(5.01%) 내린 5241.55 마감" (2026-12-04) — [원문](https://www.newsis.com/view/NISX20261204_0003896338)
+- 머니투데이, "코스닥 이어 코스피도 '매도 사이드카'…5300 반납" (2026-12-04) — [원문](https://www.mt.co.kr/stock/2026/12/04/2026120414514560088)
+- 뉴시스, "'오픈AI 쇼크' 韓증시 덮쳤다…코스피·코스닥 매도사이드카 발동" (2026-12-04) — [원문](https://www.newsis.com/view/NISX20261204_0003896289)
+- CME Group, FedWatch Tool — [원문](https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool)

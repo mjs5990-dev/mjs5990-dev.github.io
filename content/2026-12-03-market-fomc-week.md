@@ -89,16 +89,16 @@ lede: "한국 증시는 반도체와 전력기기 강세로 5거래일 연속 �
 
 ## 참고 자료
 
-- 연합뉴스, "[코스피] 64.28p(1.22%) 오른 5,348.86(장종료)" (2026-12-02) — https://www.yna.co.kr/view/AKR20261202140400008
+- 연합뉴스, "[코스피] 64.28p(1.22%) 오른 5,348.86(장종료)" (2026-12-02) — [원문](https://www.yna.co.kr/view/AKR20261202140400008)
 - 이코노미스트, "[오늘의증시] '삼전 장중 20만원선 터치' 반도체 훈풍…美 호재에 전선주도 '불기둥'" (2026-12-02)
-- 연합뉴스, "달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치" (2026-12-02) — https://www.yna.co.kr/view/AKR20261202145900002
-- AP, "How major US stock indexes fared Tuesday 12/1/2026" (2026-12-01) — https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3
-- AP, "Much of Wall Street rises, but Nvidia's drop keeps the US stock market in check" (2026-12-02) — https://apnews.com/article/stocks-markets-ai-earnings-oil-1a64d4af96f4dba9240cffb351b6af8c
-- CNBC, "10-year Treasury yield holds above 5% as traders look ahead to jobs data" (2026-12-02) — https://www.cnbc.com/2026/12/02/treasury-yields-bonds-fed.html
+- 연합뉴스, "달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치" (2026-12-02) — [원문](https://www.yna.co.kr/view/AKR20261202145900002)
+- AP, "How major US stock indexes fared Tuesday 12/1/2026" (2026-12-01) — [원문](https://apnews.com/article/wall-street-stocks-dow-nasdaq-75aba9fb5759b3e8046092cf4f69f3f3)
+- AP, "Much of Wall Street rises, but Nvidia's drop keeps the US stock market in check" (2026-12-02) — [원문](https://apnews.com/article/stocks-markets-ai-earnings-oil-1a64d4af96f4dba9240cffb351b6af8c)
+- CNBC, "10-year Treasury yield holds above 5% as traders look ahead to jobs data" (2026-12-02) — [원문](https://www.cnbc.com/2026/12/02/treasury-yields-bonds-fed.html)
 - Economic Times, "US Treasury yields rise as equities recover and investors weigh jobs data" (2026-12-02)
-- CNBC/Reuters, "Oil extends rally as mounting attacks on Gulf shipping raise supply concerns" (2026-12-02) — https://www.cnbc.com/2026/12/02/oil-price-shipping-hormuz-wti-brent.html
+- CNBC/Reuters, "Oil extends rally as mounting attacks on Gulf shipping raise supply concerns" (2026-12-02) — [원문](https://www.cnbc.com/2026/12/02/oil-price-shipping-hormuz-wti-brent.html)
 - Newsquawk, "Crude wrap: WTI settles USD 0.58 higher at 86.99/bbl; Brent settles USD 0.54 higher at 95.33/bbl" (2026-12-02)
-- 이데일리, "금리 3번 더 오르나…美 채권시장, 이번 주 고용지표에 촉각" (2026-11-29) — https://www.edaily.co.kr/News/Read?newsId=01351366645650968
-- BASELOAD, "12월 FOMC 언제 — 발표 한국시간과 금리 인상 전망" (2026-11-30) — https://www.baseload.co.kr/blog/2026-12-01-december-fomc-when-korea-time-rate-hike/
+- 이데일리, "금리 3번 더 오르나…美 채권시장, 이번 주 고용지표에 촉각" (2026-11-29) — [원문](https://www.edaily.co.kr/News/Read?newsId=01351366645650968)
+- BASELOAD, "12월 FOMC 언제 — 발표 한국시간과 금리 인상 전망" (2026-11-30) — [원문](https://www.baseload.co.kr/blog/2026-12-01-december-fomc-when-korea-time-rate-hike/)
 - 퇴근 후 월스트리트, "12월 FOMC 금리 인상 가능성｜미국 기준금리 3.75~4.00%" (2026-11-07)
 - 뉴시스, "美 고용 깜짝 호조에 12월 금리 인상 확률 66%→76%" (2026-11-06)

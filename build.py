@@ -521,6 +521,136 @@ def post_card(post, rel):
 
 
 # ---------------------------------------------------------------------------
+# 시황 글 계열(장전·장중·장후) 인식
+#   slug 규칙: YYYY-MM-DD-premarket / YYYY-MM-DD-intraday-HHMM / YYYY-MM-DD-aftermarket
+#   홈 '지금 읽을 글' 배너와 같은 날 후속 글 안내에 함께 쓴다.
+# ---------------------------------------------------------------------------
+
+SERIES_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-(premarket|intraday(?:-(\d{4}))?|aftermarket)$")
+SERIES_DEFAULT_TIME = {"premarket": "07:00", "aftermarket": "16:00"}
+
+
+def series_label(kind, hh, mm):
+    if kind == "premarket":
+        return "장전 점검"
+    if kind == "aftermarket":
+        return "%d시 장후 평가" % int(hh)
+    if int(mm) == 0:
+        return "%d시 장중 시황" % int(hh)
+    return "%d시 %d분 장중 시황" % (int(hh), int(mm))
+
+
+def series_info(post):
+    """시황 글(장전·장중·장후)이면 기준 날짜·시각과 표시 라벨을 돌려준다."""
+    m = SERIES_RE.match(post.get("slug") or "")
+    if not m:
+        return None
+    day, kind, slug_hhmm = m.group(1), m.group(2), m.group(3)
+    tail = (post.get("date") or "").strip()[10:].strip()
+    if slug_hhmm:
+        hh, mm = slug_hhmm[:2], slug_hhmm[2:]
+    elif re.match(r"^\d{2}:\d{2}", tail):
+        hh, mm = tail[:2], tail[3:5]
+    else:
+        hh, mm = SERIES_DEFAULT_TIME.get(kind, "09:30").split(":")
+    label = series_label(kind, hh, mm)
+    return {
+        "day": day,
+        "kind": kind,
+        "time": "%s:%s" % (hh, mm),
+        "stamp": "%s %s:%s" % (day, hh, mm),
+        "label": label,
+        "cta": label + " 읽기",
+    }
+
+
+def series_days(posts):
+    """날짜별 시황 글 목록(시간 오름차순)."""
+    days = {}
+    for post in posts:
+        info = series_info(post)
+        if not info:
+            continue
+        days.setdefault(info["day"], []).append((info["time"], info, post))
+    for items in days.values():
+        items.sort(key=lambda x: x[0])
+    return days
+
+
+def latest_series_post(posts):
+    """가장 최근 시황 글 — 홈 '지금 읽을 글'의 주인공."""
+    best = None
+    for post in posts:
+        info = series_info(post)
+        if not info:
+            continue
+        if best is None or (info["day"], info["time"]) > (best[1]["day"], best[1]["time"]):
+            best = (post, info)
+    return best if best else (None, None)
+
+
+def one_line(text, limit=96):
+    """한 줄 요약 — 마크다운 기호를 지우고 limit자에서 어절 단위로 자른다."""
+    text = re.sub(r"\*\*|__|`|~~", "", text or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rfind(" ")
+    if cut < limit // 2:
+        cut = limit - 1
+    return text[:cut].rstrip(" ,·ㆍ…") + "…"
+
+
+def post_headline(post):
+    """제목의 '—' 뒤 문장(없으면 첫 핵심 포인트)을 5초 요약 한 줄로 쓴다."""
+    title = post.get("title") or ""
+    if "—" in title:
+        tail = title.split("—", 1)[1].strip()
+        if tail:
+            return one_line(tail)
+    first = (post.get("key_points") or "").split("||")[0].strip()
+    return one_line(first or post.get("summary") or title)
+
+
+def now_reading_html(posts):
+    """홈 첫 화면 '지금 읽을 글' — 기준 시각·한 줄 요약·바로가기."""
+    post, info = latest_series_post(posts)
+    if not post:
+        return ""
+    stamp = "%s 기준 · %s" % (info["stamp"], info["label"])
+    snap_stamp = ((SNAP or {}).get("updated") or "").strip()
+    if snap_stamp and snap_stamp > info["stamp"]:
+        stamp += " · 장중 스냅샷 %s 갱신" % snap_stamp[11:16]
+    return f"""<section class="now-read" aria-labelledby="now-read-line">
+  <div class="wrap">
+    <a class="now-card" href="posts/{post["slug"]}.html">
+      <span class="now-body">
+        <span class="now-flag"><span class="now-dot" aria-hidden="true"></span>지금 읽을 글</span>
+        <span class="now-stamp">{esc(stamp)}</span>
+        <span class="now-line" id="now-read-line">{esc(post_headline(post))}</span>
+      </span>
+      <span class="now-cta">최신 글 읽기 <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>"""
+
+
+def followup_html(post, days):
+    """같은 날 더 최신 시황 글이 있으면 본문 앞에 '최신 후속 기록' 안내를 붙인다."""
+    info = series_info(post)
+    if not info:
+        return ""
+    later = [x for x in (days.get(info["day"]) or []) if x[0] > info["time"]]
+    if not later:
+        return ""
+    latest = later[-1]
+    return f"""<div class="followup">
+  <p class="followup-text">이 글은 <strong>{esc(info["time"])} 기준</strong> 기록입니다 · 같은 날 최신 흐름 보기</p>
+  <a class="followup-link" href="{latest[2]["slug"]}.html">{esc(latest[1]["cta"])} <span aria-hidden="true">→</span></a>
+</div>"""
+
+
+# ---------------------------------------------------------------------------
 # 페이지 생성
 # ---------------------------------------------------------------------------
 
@@ -709,6 +839,7 @@ SNAP = load_snapshot()
 def build_index(posts):
     cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
     snap_section = snapshot_html(SNAP)
+    now_section = now_reading_html(posts)
     chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
         '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
     )
@@ -720,6 +851,8 @@ def build_index(posts):
     <p class="hero-note">최근 갱신 {fmt_date_short(posts[0]["date"]) if posts else "-"} · 발행 글 {len(posts)}편</p>
   </div>
 </section>
+
+{now_section}
 
 {snap_section}
 
@@ -806,11 +939,13 @@ def toc_html(body_html):
 
 def build_posts(posts):
     files = []
+    days = series_days(posts)
     for idx, post in enumerate(posts):
         cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
         older = posts[idx + 1] if idx + 1 < len(posts) else None
         newer = posts[idx - 1] if idx - 1 >= 0 else None
         toc = toc_html(post["body_html"])
+        followup = followup_html(post, days)
 
         nav = []
         if newer:
@@ -846,6 +981,7 @@ def build_posts(posts):
       </div>
     </header>
     {key_points_html(post)}
+    {followup}
     <div class="post-body">
 {post["body_html"].replace(REL_IMAGE, "../")}
     </div>

@@ -201,26 +201,26 @@ LG씨엔에스는 코스피 IT서비스 기업으로 시가총액 8조 8,000억�
 
 ## 참고 자료
 
-- CNBC, "Dow snaps 7-day rally; Nasdaq gains despite slump in Nvidia shares" (2026-12-03) — https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html
-- AP, "How major US stock indexes fared Thursday 12/3/2026" (2026-12-03) — https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407
-- 연합뉴스, "AI發 암호체계 위협에 보안·양자주 급등…가상화폐주 급락(종합)" (2026-12-04) — https://www.yna.co.kr/view/AKR20261204000851072
-- 조선일보, "美 '암호 체계 바꿔라' 경고에 보안주 14% 급등…다우는 8거래일 만에 하락" (2026-12-04) — https://www.chosun.com/economy/int_economy/2026/12/04/LYAYD765ZRDIPABJC2LGGW7CWY/
+- CNBC, "Dow snaps 7-day rally; Nasdaq gains despite slump in Nvidia shares" (2026-12-03) — [원문](https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html)
+- AP, "How major US stock indexes fared Thursday 12/3/2026" (2026-12-03) — [원문](https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407)
+- 연합뉴스, "AI發 암호체계 위협에 보안·양자주 급등…가상화폐주 급락(종합)" (2026-12-04) — [원문](https://www.yna.co.kr/view/AKR20261204000851072)
+- 조선일보, "美 '암호 체계 바꿔라' 경고에 보안주 14% 급등…다우는 8거래일 만에 하락" (2026-12-04) — [원문](https://www.chosun.com/economy/int_economy/2026/12/04/LYAYD765ZRDIPABJC2LGGW7CWY/)
 - 디지털데일리, "美 증시, 양자내성암호 전환 촉구에 보안주 14% 급등…나스닥 0.3%↑" (2026-12-04)
-- 서울신문, "[서울데이터랩] 미 증시 혼조 마감…반도체 강세에 나스닥·S&P500 상승" (2026-12-04) — https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500006
+- 서울신문, "[서울데이터랩] 미 증시 혼조 마감…반도체 강세에 나스닥·S&P500 상승" (2026-12-04) — [원문](https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500006)
 - 연합인포맥스, "[뉴욕증시] 엔비디아만 비켜간 반도체 훈풍…필리 4% 급등" (2026-12-04 06:30)
 - 연합인포맥스, "[뉴욕채권] 비트코인과 증시 눈치보다 보합 마감" (2026-12-04 05:42)
 - 연합인포맥스, "[뉴욕유가] 美 공급 과잉 우려에 급등분 반납…WTI 3.02%↓" (2026-12-04 05:28)
 - 연합인포맥스, "달러-원 환율 1,319.60원으로 야간거래 마감"·"NDF, 1,317.60/1,318.00원…2.45원↓" (2026-12-04 07:00~07:29)
-- 톱스타뉴스, "코스피 야간선물 1.15% 상승…삼성전자·SK하이닉스 더 오를까" (2026-12-04) — https://www.topstarnews.net/news/articleView.html?idxno=16292858
-- 이투데이, "[속보] 뉴욕증시, 혼조로 마감…나스닥 0.34%↑·반도체 3.90%↑" (2026-12-04) — https://www.etoday.co.kr/news/view/2656717
-- 이투데이, "[급등락주 짚어보기] 양자보안주 무더기 상한가…아이씨티케이·엑스게이트 등 ↑" (2026-12-03) — https://www.etoday.co.kr/news/view/2656652
-- 이코노뉴스, "[상한가 종목] 에이엘로봇-케이씨에스 이어 코나아이 등 마감" (2026-12-03) — http://www.econonews.co.kr/news/articleView.html?idxno=448145
-- 한국거래소 KIND, "아이씨티케이 투자경고종목지정" (2026-12-03 접수) — https://kind.krx.co.kr/common/disclsviewer.do?acptno=20261203000722
+- 톱스타뉴스, "코스피 야간선물 1.15% 상승…삼성전자·SK하이닉스 더 오를까" (2026-12-04) — [원문](https://www.topstarnews.net/news/articleView.html?idxno=16292858)
+- 이투데이, "[속보] 뉴욕증시, 혼조로 마감…나스닥 0.34%↑·반도체 3.90%↑" (2026-12-04) — [원문](https://www.etoday.co.kr/news/view/2656717)
+- 이투데이, "[급등락주 짚어보기] 양자보안주 무더기 상한가…아이씨티케이·엑스게이트 등 ↑" (2026-12-03) — [원문](https://www.etoday.co.kr/news/view/2656652)
+- 이코노뉴스, "[상한가 종목] 에이엘로봇-케이씨에스 이어 코나아이 등 마감" (2026-12-03) — [원문](http://www.econonews.co.kr/news/articleView.html?idxno=448145)
+- 한국거래소 KIND, "아이씨티케이 투자경고종목지정" (2026-12-03 접수) — [원문](https://kind.krx.co.kr/common/disclsviewer.do?acptno=20261203000722)
 - 한국거래소 KIND, "엑스게이트 [투자주의]투자경고종목 지정예고"·"드림시큐리티 [투자주의]투자경고종목 지정예고" (2026-12-03)
-- 보안뉴스, "'AI가 암호체계 깨는 시대'…양자내성 체계 전환 머리 맞댄 산학연 전문가들" (2026-12-03) — https://www.boannews.com/news/articleView.html?idxno=147766
-- 국가정보원, "양자시대 대비 안전한 '암호 사용기준·지침' 제시" (2026-11-16) — https://www.nis.go.kr
-- 디일렉, "美 송전망 빗장 풀고 세액공제까지, 국내 전력기기 수혜 기대" (2026-12-03) — https://www.thelec.kr/news/articleView.html?idxno=66327
-- 잡포스트, "드림시큐리티 거래량 5000만주 넘어…3460원 마감" (2026-12-03) — https://www.job-post.co.kr/news/articleView.html?idxno=242882
+- 보안뉴스, "'AI가 암호체계 깨는 시대'…양자내성 체계 전환 머리 맞댄 산학연 전문가들" (2026-12-03) — [원문](https://www.boannews.com/news/articleView.html?idxno=147766)
+- 국가정보원, "양자시대 대비 안전한 '암호 사용기준·지침' 제시" (2026-11-16) — [원문](https://www.nis.go.kr)
+- 디일렉, "美 송전망 빗장 풀고 세액공제까지, 국내 전력기기 수혜 기대" (2026-12-03) — [원문](https://www.thelec.kr/news/articleView.html?idxno=66327)
+- 잡포스트, "드림시큐리티 거래량 5000만주 넘어…3460원 마감" (2026-12-03) — [원문](https://www.job-post.co.kr/news/articleView.html?idxno=242882)
 - 중앙이코노미뉴스, "아이씨티케이 주가, 12월 3일 애프터마켓 35,400원" (2026-12-03)
-- 오늘의종목, 엑스게이트(356680)·아이씨티케이(456010) 12월 3일 종가·거래량·시간대별 시세 — https://todaystk.kr/stock/356680/price
+- 오늘의종목, 엑스게이트(356680)·아이씨티케이(456010) 12월 3일 종가·거래량·시간대별 시세 — [원문](https://todaystk.kr/stock/356680/price)
 - Yahoo Finance 일봉 데이터, 엑스게이트(356680.KQ)·아이씨티케이(456010.KQ)·LG씨엔에스(064400.KS) 2025-12-03~2026-12-03

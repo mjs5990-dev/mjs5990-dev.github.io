@@ -216,17 +216,17 @@ KBI메탈은 전선 제조에 쓰이는 동선과 전기용 동 소재, 권선�
 
 ## 참고 자료
 
-- NPR, "House sends sweeping permitting bill that's split environmentalists to Trump's desk" (2026-12-01) — https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja
-- 연합뉴스, "미 하원, 발전소·데이터센터 인허가 단축법 가결" (2026-12-02) — https://www.yna.co.kr/view/AKR20261202080000009
-- 연합뉴스, "[특징주] 전력기기주, 美 BAAJA 법안 의회 통과에 강세(종합)" (2026-12-02) — https://www.yna.co.kr/view/AKR20261202044451008
-- 인더스트리뉴스, "美 '전력망 인허가 개혁법(BAAJA)' 하원 통과…K-전력 '2027년 수주 랠리' 불붙는다" (2026-12-02) — https://www.industrynews.co.kr/news/articleView.html?idxno=90622
-- 이투데이, "[급등락주 짚어보기] 美 전력망 투자 기대에 대원전선·KBI메탈 급등…석경에이티도 '上'" (2026-12-02) — https://www.etoday.co.kr/news/view/2656018
-- 상한가365, "2026년 12월 2일 상한가 11종목·상승 이유" — https://sanghanga365.com/daily/2026-12-02
-- 오늘의종목, "12월 2일 특징주·테마 정리" (2026-12-02) — https://todaystk.kr/news/%ED%8A%B9%EC%A7%95%EC%A3%BC/2026-12-02
+- NPR, "House sends sweeping permitting bill that's split environmentalists to Trump's desk" (2026-12-01) — [원문](https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja)
+- 연합뉴스, "미 하원, 발전소·데이터센터 인허가 단축법 가결" (2026-12-02) — [원문](https://www.yna.co.kr/view/AKR20261202080000009)
+- 연합뉴스, "[특징주] 전력기기주, 美 BAAJA 법안 의회 통과에 강세(종합)" (2026-12-02) — [원문](https://www.yna.co.kr/view/AKR20261202044451008)
+- 인더스트리뉴스, "美 '전력망 인허가 개혁법(BAAJA)' 하원 통과…K-전력 '2027년 수주 랠리' 불붙는다" (2026-12-02) — [원문](https://www.industrynews.co.kr/news/articleView.html?idxno=90622)
+- 이투데이, "[급등락주 짚어보기] 美 전력망 투자 기대에 대원전선·KBI메탈 급등…석경에이티도 '上'" (2026-12-02) — [원문](https://www.etoday.co.kr/news/view/2656018)
+- 상한가365, "2026년 12월 2일 상한가 11종목·상승 이유" — [원문](https://sanghanga365.com/daily/2026-12-02)
+- 오늘의종목, "12월 2일 특징주·테마 정리" (2026-12-02) — [원문](https://todaystk.kr/news/%ED%8A%B9%EC%A7%95%EC%A3%BC/2026-12-02)
 - 오늘의종목 시세, 대원전선(006340)·선도전기(007610)·KBI메탈(024840)·대한전선(001440)·HD현대일렉트릭(267260)·삼성바이오로직스(207940) 12월 2일 종가
-- KOSPIMAP, "오늘 급등주·급락주 이유 총정리 — 12월 2일 장 마감" — https://kospimap.com/movers
-- 매일경제, "코스닥 마감, 732.2P (0.07%↑)" (2026-12-02) — https://www.mk.co.kr/news/stock/12224024
-- AP, "How major US stock indexes fared Wednesday 12/2/2026" (2026-12-02) — https://apnews.com/article/wall-street-stocks-dow-nasdaq-c1173ba9d2de1ad739902e9b68c62b5e
+- KOSPIMAP, "오늘 급등주·급락주 이유 총정리 — 12월 2일 장 마감" — [원문](https://kospimap.com/movers)
+- 매일경제, "코스닥 마감, 732.2P (0.07%↑)" (2026-12-02) — [원문](https://www.mk.co.kr/news/stock/12224024)
+- AP, "How major US stock indexes fared Wednesday 12/2/2026" (2026-12-02) — [원문](https://apnews.com/article/wall-street-stocks-dow-nasdaq-c1173ba9d2de1ad739902e9b68c62b5e)
 - Reuters/StreetInsider, "Wall Street ends mixed; Nvidia weighs on Nasdaq" (2026-12-02)
 - Valor Econômico, "Bolsas de NY encerram em direções opostas com rotação para fora de 'techs'" (2026-12-02)
 - Investing.com, "U.S. stocks mixed at close of trade; Dow Jones Industrial Average up 0.63%" (2026-12-02)
@@ -236,4 +236,4 @@ KBI메탈은 전선 제조에 쓰이는 동선과 전기용 동 소재, 권선�
 - MarketBeat, GE Vernova·Eaton 시세 (2026-12-02)
 - Nexqual, Quanta Services 시세 (2026-12-02)
 - 서울신문, "[서울데이터랩] 다우 오르고 나스닥 내린 뉴욕증시 혼조 마감" (2026-12-03)
-- 글로컬 테마 레이더, "전날 밤 미국 섹터 흐름으로 본 한국 섹터 신호" (2026-12-03 06:01 기준) — https://gscri.com/overnight
+- 글로컬 테마 레이더, "전날 밤 미국 섹터 흐름으로 본 한국 섹터 신호" (2026-12-03 06:01 기준) — [원문](https://gscri.com/overnight)

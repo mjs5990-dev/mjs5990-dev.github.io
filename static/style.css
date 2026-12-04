@@ -131,6 +131,41 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 }
 .hero-note { font-size: 13px; color: var(--ink-faint); margin: 22px 0 0; font-variant-numeric: tabular-nums; }
 
+/* ---------- 지금 읽을 글 (홈 첫 화면 5초 동선) ---------- */
+
+.now-read { padding: 26px 0 0; background: var(--paper); }
+.now-card {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 16px 20px 16px 18px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 26px rgba(9, 29, 51, .18);
+  color: #fff;
+}
+.now-card:hover { text-decoration: none; box-shadow: 0 14px 32px rgba(9, 29, 51, .26); }
+.now-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 380px; }
+.now-flag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #ffd9d6;
+}
+.now-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #ff5a4e;
+  box-shadow: 0 0 0 3px rgba(255, 90, 78, .22);
+  animation: snap-pulse 1.8s ease-in-out infinite;
+}
+.now-stamp { font-size: 12.5px; color: #a9bccf; font-variant-numeric: tabular-nums; }
+.now-line {
+  font-size: 18px; font-weight: 700; color: #fff; line-height: 1.45; letter-spacing: -.02em;
+}
+.now-cta {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 11px 18px; border-radius: 999px;
+  background: #fff; color: var(--navy); font-size: 14px; font-weight: 800;
+  white-space: nowrap;
+}
+.now-card:hover .now-cta { background: #ffe9e7; }
+
 /* ---------- snapshot cards ---------- */
 
 .snapshot { background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 34px 0 30px; }
@@ -386,6 +421,20 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   width: 5px; height: 5px; border-radius: 50%; background: var(--red);
 }
 .key-box li strong { color: var(--red); font-weight: 800; }
+
+/* 같은 날 최신 시황 글 안내 */
+.followup {
+  display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 0 0 26px; padding: 12px 16px;
+  background: var(--accent-soft);
+  border: 1px solid #cfe3e3; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.followup-text { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.followup-text strong { color: var(--navy); font-variant-numeric: tabular-nums; }
+.followup-link { font-size: 14.5px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.followup-link:hover { text-decoration: none; border-bottom: 2px solid var(--accent); }
 .post-meta {
   display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-soft);
@@ -534,6 +583,10 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   .hero { padding: 40px 0 32px; }
   .hero h1 { font-size: 27px; }
   .lede { font-size: 16px; }
+  .now-read { padding: 20px 0 0; }
+  .now-card { padding: 15px 16px; gap: 12px; }
+  .now-line { font-size: 15.5px; line-height: 1.5; }
+  .now-cta { width: 100%; justify-content: center; padding: 10px 16px; }
   .snapshot { padding: 24px 0 22px; }
   .snap-card { padding: 14px 12px 13px; }
   .snap-card-head { gap: 8px; }
@@ -561,7 +614,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 }
 
 @media print {
-  .site-header, .site-footer, .postnav, .chips, .back-link { display: none !important; }
+  .site-header, .site-footer, .postnav, .chips, .back-link, .now-read, .followup { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   .post { padding: 0; }
   .post-body a { color: inherit; border: 0; }
