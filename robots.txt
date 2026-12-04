@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# 네이버 검색 로봇(Yeti)
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://mjs5990-dev.github.io/sitemap.xml

@@ -30,8 +30,8 @@ SITE = {
     "latin": "SUGEUP MAEK",
     "tagline": "공시와 공개 데이터로 시장을 정리하는 리서치 아카이브",
     "description": (
-        "수급맥은 국내외 증시 지표, 상장사의 공시·실적·수주 데이터를 공개 자료로 정리해 "
-        "남기는 주식 리서치 아카이브입니다. 정보 제공 목적의 기록이며 투자 권유나 자문이 아닙니다."
+        "수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 "
+        "주식 리서치 아카이브입니다. (정보 제공 목적)"
     ),
     "base_url": "https://mjs5990-dev.github.io",
     "editor": "수급맥 편집실",
@@ -109,6 +109,31 @@ def slugify(text):
 def date_only(iso):
     """'2026-12-03 16:00' 처럼 시각이 붙은 값에서 날짜만 떼어낸다."""
     return (iso or "").strip()[:10]
+
+
+META_DESC_LIMIT = 80  # 네이버 서치어드바이저 권장: 페이지 설명 80자 이내
+
+
+def clip_meta(text, limit=META_DESC_LIMIT):
+    """검색엔진·SNS 설명문이 limit자를 넘지 않도록 자른다.
+
+    limit 안에 문장이 끝나는 지점(마침표·물음표·느낌표)이 있으면 거기서 끊고,
+    없으면 공백에서 끊은 뒤 말줄임표를 붙인다."""
+    text = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(text) <= limit:
+        return text
+    window = text[:limit]
+    # 문장이 끝나는 지점(마침표·물음표·느낌표 뒤에 공백이나 끝) 중 가장 뒤쪽
+    ends = [m.end() for m in re.finditer(r"[.!?](?= |$)", window)]
+    if ends and ends[-1] >= limit // 3:
+        return window[: ends[-1]].strip()
+    # 문장 경계가 없으면 어절 단위로 끊고 말줄임표를 붙인다.
+    cut = window.rfind(" ")
+    if cut < limit // 2:
+        cut = limit - 1
+    head = window[:cut].rstrip(" ,·ㆍ")
+    trimmed = re.sub(r"(에|은|는|을|를|의|와|과|로|으로|며|고)$", "", head)
+    return (trimmed if len(trimmed) >= limit // 2 else head) + "…"
 
 
 def fmt_date(iso):
@@ -437,6 +462,7 @@ SITE["version"] = str(int(os.path.getmtime(os.path.join(STATIC_DIR, "style.css")
 def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website"):
     full_title = title if title.startswith(SITE["name"]) else "%s | %s" % (title, SITE["name"])
     canonical_url = (SITE["base_url"] + "/" + canonical) if canonical else SITE["base_url"] + "/"
+    description = clip_meta(description)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -898,6 +924,10 @@ def build_sitemap(posts, pages):
 def build_robots():
     return (
         "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        "# 네이버 검색 로봇(Yeti)\n"
+        "User-agent: Yeti\n"
         "Allow: /\n"
         "\n"
         "Sitemap: %s/sitemap.xml\n" % SITE["base_url"]
