@@ -474,6 +474,9 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
   gtag('js', new Date());
   gtag('config', 'G-V99GXTELGD');
 </script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4638604981559976"
+     crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
@@ -1116,6 +1119,10 @@ def build_feed(posts):
     )
 
 
+def build_ads_txt():
+    return "google.com, pub-4638604981559976, DIRECT, f08c47fec0942fa0\n"
+
+
 def build_404():
     body = """<section class="page-head">
   <div class="wrap">
@@ -1151,6 +1158,7 @@ def main():
     write(os.path.join(ROOT, "robots.txt"), build_robots())
     write(os.path.join(ROOT, "feed.xml"), build_feed(posts))
     write(os.path.join(ROOT, "404.html"), build_404())
+    write(os.path.join(ROOT, "ads.txt"), build_ads_txt())
     write(os.path.join(ROOT, ".nojekyll"), "")
 
     print("빌드 완료: 글 %d편, 페이지 %d개" % (len(posts), len(pages)))
