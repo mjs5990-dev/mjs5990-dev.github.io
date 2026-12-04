@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# 네이버 검색 로봇(Yeti)
+# Naver search crawler (Yeti)
 User-agent: Yeti
 Allow: /
 

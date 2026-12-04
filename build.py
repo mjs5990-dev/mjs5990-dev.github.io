@@ -926,7 +926,7 @@ def build_robots():
         "User-agent: *\n"
         "Allow: /\n"
         "\n"
-        "# 네이버 검색 로봇(Yeti)\n"
+        "# Naver search crawler (Yeti)\n"
         "User-agent: Yeti\n"
         "Allow: /\n"
         "\n"
