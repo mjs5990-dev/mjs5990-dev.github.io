@@ -26,6 +26,7 @@
   --cat-intraday: #7a4a8c;
   --cat-stock: #0f6b5c;
   --cat-macro: #8a5a2b;
+  --cat-oversold: #a33a2a;
   --shadow: 0 1px 2px rgba(14, 42, 71, .04), 0 8px 24px rgba(14, 42, 71, .05);
   --radius: 10px;
   --wrap: 1080px;
@@ -165,6 +166,41 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   white-space: nowrap;
 }
 .now-card:hover .now-cta { background: #ffe9e7; }
+
+/* ---------- 과대낙폭 코너 스트립 ---------- */
+
+.oversold-strip { padding: 14px 0 0; background: var(--paper); }
+.oversold-card {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 15px 20px 15px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cat-oversold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.oversold-card:hover { text-decoration: none; box-shadow: 0 10px 26px rgba(14, 42, 71, .10); }
+.oversold-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 360px; }
+.oversold-flag {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: var(--cat-oversold);
+}
+.oversold-title { font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.45; }
+.oversold-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+.oversold-latest {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  flex: 1 1 260px; padding-left: 16px; border-left: 1px dashed var(--line);
+}
+.oversold-latest-flag { font-size: 11.5px; font-weight: 700; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.oversold-latest-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.oversold-cta {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  padding: 9px 15px; border-radius: 999px;
+  background: var(--cat-oversold); color: #fff; font-size: 13.5px; font-weight: 800;
+  white-space: nowrap;
+}
+.oversold-card:hover .oversold-cta { background: #8c2f22; }
 
 /* ---------- snapshot cards ---------- */
 
@@ -322,6 +358,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 .tag-intraday { color: var(--cat-intraday); background: #f2ebf6; }
 .tag-stock { color: var(--cat-stock); background: #e6f2ef; }
 .tag-macro { color: var(--cat-macro); background: #f6efe4; }
+.tag-oversold { color: var(--cat-oversold); background: #fbecea; }
 
 .dot { color: #c3bcae; }
 
@@ -584,6 +621,10 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
   .hero h1 { font-size: 27px; }
   .lede { font-size: 16px; }
   .now-read { padding: 20px 0 0; }
+  .oversold-strip { padding: 12px 0 0; }
+  .oversold-card { padding: 14px 16px; gap: 12px; }
+  .oversold-latest { padding-left: 0; border-left: 0; }
+  .oversold-cta { width: 100%; justify-content: center; padding: 10px 16px; }
   .now-card { padding: 15px 16px; gap: 12px; }
   .now-line { font-size: 15.5px; line-height: 1.5; }
   .now-cta { width: 100%; justify-content: center; padding: 10px 16px; }
@@ -614,7 +655,7 @@ h1, h2, h3, h4 { line-height: 1.32; letter-spacing: -0.028em; margin: 0; font-we
 }
 
 @media print {
-  .site-header, .site-footer, .postnav, .chips, .back-link, .now-read, .followup { display: none !important; }
+  .site-header, .site-footer, .postnav, .chips, .back-link, .now-read, .oversold-strip, .followup { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   .post { padding: 0; }
   .post-body a { color: inherit; border: 0; }

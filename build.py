@@ -70,6 +70,12 @@ CATEGORIES = [
         "short": "산업 데이터와 거시 지표",
         "desc": "산업별 수출입·생산 데이터와 주요 거시 지표를 공개 통계 기준으로 정리합니다.",
     },
+    {
+        "key": "oversold",
+        "name": "과대낙폭 분석",
+        "short": "급락 종목의 낙폭 원인과 가격 구조",
+        "desc": "거래일마다 크게 밀린 종목을 골라 낙폭의 원인(공시·수급·지수 동반)을 구분하고, 거래대금과 투자자별 수급, 지지·저항 가격대를 공개 데이터로 정리합니다.",
+    },
 ]
 CAT_BY_KEY = {c["key"]: c for c in CATEGORIES}
 
@@ -638,6 +644,37 @@ def now_reading_html(posts):
 </section>"""
 
 
+def oversold_strip(posts):
+    """홈 첫 화면 — '과대낙폭 분석' 코너 바로가기와 최신 글 한 줄."""
+    cat = CAT_BY_KEY.get("oversold")
+    if not cat:
+        return ""
+    items = [p for p in posts if p["category"] == "oversold"]
+    latest_html = ""
+    if items:
+        latest = items[0]
+        latest_html = (
+            '<span class="oversold-latest">'
+            '<span class="oversold-latest-flag">최신 분석 · %s</span>'
+            '<span class="oversold-latest-title">%s</span>'
+            "</span>"
+            % (fmt_date_short(latest["date"]), esc(latest["title"]))
+        )
+    return f"""<section class="oversold-strip" aria-labelledby="oversold-title">
+  <div class="wrap">
+    <a class="oversold-card" href="category/{cat["key"]}.html">
+      <span class="oversold-body">
+        <span class="oversold-flag">NEW CORNER · 과대낙폭</span>
+        <span class="oversold-title" id="oversold-title">왜 이렇게 빠졌나 — 낙폭의 원인과 가격 구조</span>
+        <span class="oversold-desc">{esc(cat["desc"])}</span>
+      </span>
+      {latest_html}
+      <span class="oversold-cta">코너 보기 <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>"""
+
+
 def followup_html(post, days):
     """같은 날 더 최신 시황 글이 있으면 본문 앞에 '최신 후속 기록' 안내를 붙인다."""
     info = series_info(post)
@@ -843,6 +880,7 @@ def build_index(posts):
     cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
     snap_section = snapshot_html(SNAP)
     now_section = now_reading_html(posts)
+    oversold_section = oversold_strip(posts)
     chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
         '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
     )
@@ -856,6 +894,7 @@ def build_index(posts):
 </section>
 
 {now_section}
+{oversold_section}
 
 {snap_section}
 
