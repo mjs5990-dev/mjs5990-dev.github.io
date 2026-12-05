@@ -2,43 +2,48 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mjs5990-dev.github.io/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/about.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/category/market.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/category/intraday.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/category/stock.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/category/macro.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/category/oversold.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mjs5990-dev.github.io/posts/2026-12-06-weekly.html</loc>
+    <lastmod>2026-12-06 07:20</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mjs5990-dev.github.io/posts/2026-12-04-oversold-map.html</loc>
