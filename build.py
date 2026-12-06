@@ -1152,20 +1152,20 @@ def board_cards_html(snap, by_slug):
 # ---------------------------------------------------------------------------
 
 TICKER_SYMBOLS = [
-    {"proName": "CME_MINI:NQ1!", "title": "나스닥 선물"},
-    {"proName": "SP:SPX", "title": "S&P 500"},
-    {"proName": "KRX:KOSPI", "title": "코스피"},
-    {"proName": "KRX:KOSDAQ", "title": "코스닥"},
+    {"proName": "FOREXCOM:NSXUSD", "title": "나스닥100"},
+    {"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"},
+    {"proName": "OANDA:US30USD", "title": "다우30"},
+    {"proName": "AMEX:EWY", "title": "한국(EWY)"},
     {"proName": "FX_IDC:USDKRW", "title": "원/달러"},
-    {"proName": "TVC:US10Y", "title": "미 10년물"},
-    {"proName": "BITSTAMP:BTCUSD", "title": "비트코인"},
+    {"proName": "FRED:DGS10", "title": "미 10년물"},
+    {"proName": "BITHUMB:BTCKRW", "title": "비트코인(원)"},
 ]
 
 TICKER_CONFIG = {
     "symbols": TICKER_SYMBOLS,
     "showSymbolLogo": True,
     "isTransparent": True,
-    "displayMode": "adaptive",
+    "displayMode": "regular",
     "colorTheme": "dark",
     "locale": "kr",
 }
@@ -1173,11 +1173,12 @@ TICKER_CONFIG = {
 
 def ticker_html():
     return """<div class="ticker" role="region" aria-label="실시간 글로벌 시세">
-  <p class="sr-only">TradingView 실시간 시세 — 나스닥 선물, S&amp;P 500, 코스피, 코스닥, 원/달러, 미 10년물, 비트코인</p>
+  <p class="sr-only">TradingView 실시간 시세 — 나스닥100, S&amp;P 500, 다우30, 한국(EWY), 원/달러, 미 10년물, 비트코인(원)</p>
   <div class="tradingview-widget-container">
     <div class="tradingview-widget-container__widget"></div>
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>%s</script>
   </div>
+  <p class="ticker-note">TradingView 무료 위젯 · 나스닥100·S&amp;P500·다우30은 지수 선물 대신 공식 위젯이 허용하는 호가(장 마감 뒤 마지막 값) · 코스피·코스닥 지수는 위젯 미지원이라 한국은 EWY(미국 상장 한국 ETF, 15분 지연)로 표시 · 미 10년물은 FRED 일별 고시</p>
 </div>""" % json.dumps(TICKER_CONFIG, ensure_ascii=False, indent=2)
 
 
