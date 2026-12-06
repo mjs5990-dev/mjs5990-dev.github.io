@@ -979,10 +979,17 @@ def post_badge_html(post):
 # 오늘의 테마맵 · 주도주/과대낙폭 보드  (data/market_snapshot.json)
 #   theme_map / leaders / oversold 필드만 갱신해 build.py를 돌리면 홈이 따라 바뀐다.
 #   {
-#     "theme_map": {"title", "as_of", "benchmark",
+#     "theme_map": {"title", "as_of", "benchmark", "mode"("premarket"|선택), "post", "link_label",
+#        # 장후(기본) 모드 — 거래대금 비중 막대
 #        "themes": [{"name","share"(% 숫자),"change","dir"(up|down|flat),
 #                    "trade_value","leaders","note","source","post"(slug),"anchor"(선택)}],
-#        "outflow": {"title","items":[{"name","change"}],"note"}, "note"},
+#        "outflow": {"title","items":[{"name","change"}],"note"},
+#        # 장전(개장 전) 모드 — share 없이 flag/tone/leaders/material/check 만 쓴다.
+#        #   {"name","flag"("지수 방향" 등 짧은 꼬리표),"tone"("index"|"warn"|"material"),
+#        #    "leaders"(관련주),"material"(재료),"check"(체크포인트),"post"(slug),"anchor"(선택)}
+#        #   side = {"title","items":[{"name","value"}],"note"} → 오른쪽 숫자 체크 칼럼
+#        #   share 가 없는 테마는 자동으로 장전 모드 행으로 그린다(장후·장전 혼용 가능).
+#        "side": {"title","items":[{"name","value"}],"note"}, "note"},
 #     "leaders":  {"title","as_of","post","items":[{"rank","name","market","change","dir",
 #                    "price","trade_value","reason","tag","post"(선택),"anchor"(선택)}],"note"},
 #     "oversold": {"title","as_of","post","items":[{"rank","name","market","change","dir",
@@ -1014,68 +1021,120 @@ def item_href(item, by_slug, fallback_slug=""):
     return "posts/%s.html%s" % (slug, ("#" + hid) if hid else "")
 
 
+def _tm_share_row(t, by_slug, fallback_slug=""):
+    """장후 모드 행 — 거래대금 비중(share) 막대."""
+    share = float(t.get("share") or 0)
+    dirn = t.get("dir") or "flat"
+    href = item_href(t, by_slug, fallback_slug)
+    tag = "a" if href else "div"
+    attr = ' href="%s"' % href if href else ""
+    return (
+        '<%s class="tm-row is-%s"%s>'
+        '<span class="tm-top">'
+        '<span class="tm-name">%s</span>'
+        '<span class="tm-chg is-%s">%s</span>'
+        '<span class="tm-share">%s%%</span>'
+        "</span>"
+        '<span class="tm-bar" aria-hidden="true"><span class="tm-fill is-%s" style="width:%.2f%%"></span></span>'
+        '<span class="tm-meta"><strong>%s</strong> · %s</span>'
+        '<span class="tm-note">%s</span>'
+        "</%s>"
+        % (
+            tag, dirn, attr,
+            esc(t.get("name", "")),
+            dirn, esc(t.get("change", "")),
+            ("%g" % round(share, 1)),
+            dirn, max(share, 0.8),
+            esc(t.get("trade_value", "")), esc(t.get("leaders", "")),
+            esc(t.get("note", "")),
+            tag,
+        )
+    )
+
+
+def _tm_focus_row(t, by_slug, fallback_slug=""):
+    """장전 모드 행 — 비중 막대 대신 재료·체크포인트를 그대로 보여준다."""
+    href = item_href(t, by_slug, fallback_slug)
+    tag = "a" if href else "div"
+    attr = ' href="%s"' % href if href else ""
+    tone = t.get("tone") or "index"
+    flag = (
+        '<span class="tm-flag is-%s">%s</span>' % (esc(tone), esc(t["flag"]))
+        if t.get("flag") else ""
+    )
+    parts = []
+    if t.get("leaders"):
+        parts.append('<span class="tm-leaders"><span class="tm-k">관련주</span>%s</span>' % esc(t["leaders"]))
+    if t.get("material"):
+        parts.append('<span class="tm-material"><span class="tm-k">재료</span>%s</span>' % esc(t["material"]))
+    if t.get("check"):
+        parts.append('<span class="tm-check"><span class="tm-k">체크</span>%s</span>' % esc(t["check"]))
+    return (
+        '<%s class="tm-row is-focus is-%s"%s>'
+        '<span class="tm-top">'
+        '<span class="tm-name">%s</span>%s'
+        "</span>%s</%s>"
+        % (tag, esc(tone), attr, esc(t.get("name", "")), flag, "".join(parts), tag)
+    )
+
+
+def _tm_side_html(side, cls="tm-out"):
+    """오른쪽 칼럼 — 장후 '빠진 곳'(name/change) 또는 장전 '숫자 체크'(name/value)."""
+    items = (side or {}).get("items") or []
+    if not items:
+        return ""
+    lis = "".join(
+        '<li><span class="tm-out-name">%s</span><span class="tm-out-chg">%s</span></li>'
+        % (esc(i.get("name", "")), esc(i.get("change") or i.get("value") or ""))
+        for i in items
+    )
+    note = '<p class="tm-out-note">%s</p>' % esc(side["note"]) if side.get("note") else ""
+    return (
+        '<div class="%s"><p class="tm-out-title">%s</p>'
+        '<ul class="tm-out-list">%s</ul>%s</div>'
+        % (cls, esc(side.get("title", "빠진 곳")), lis, note)
+    )
+
+
 def theme_map_html(snap, by_slug):
     tm = (snap or {}).get("theme_map") or {}
     themes = tm.get("themes") or []
     if not themes:
         return ""
-    rows = []
-    for t in themes:
-        share = float(t.get("share") or 0)
-        dirn = t.get("dir") or "flat"
-        href = item_href(t, by_slug)
-        tag = "a" if href else "div"
-        attr = ' href="%s"' % href if href else ""
-        rows.append(
-            '<%s class="tm-row is-%s"%s>'
-            '<span class="tm-top">'
-            '<span class="tm-name">%s</span>'
-            '<span class="tm-chg is-%s">%s</span>'
-            '<span class="tm-share">%s%%</span>'
-            "</span>"
-            '<span class="tm-bar" aria-hidden="true"><span class="tm-fill is-%s" style="width:%.2f%%"></span></span>'
-            '<span class="tm-meta"><strong>%s</strong> · %s</span>'
-            '<span class="tm-note">%s</span>'
-            "</%s>"
-            % (
-                tag, dirn, attr,
-                esc(t.get("name", "")),
-                dirn, esc(t.get("change", "")),
-                ("%g" % round(share, 1)),
-                dirn, max(share, 0.8),
-                esc(t.get("trade_value", "")), esc(t.get("leaders", "")),
-                esc(t.get("note", "")),
-                tag,
-            )
-        )
-    out = tm.get("outflow") or {}
-    out_html = ""
-    if out.get("items"):
-        lis = "".join(
-            '<li><span class="tm-out-name">%s</span><span class="tm-out-chg">%s</span></li>'
-            % (esc(i.get("name", "")), esc(i.get("change", "")))
-            for i in out["items"]
-        )
-        out_note = '<p class="tm-out-note">%s</p>' % esc(out.get("note", "")) if out.get("note") else ""
-        out_html = (
-            '<div class="tm-out"><p class="tm-out-title">%s</p>'
-            '<ul class="tm-out-list">%s</ul>%s</div>'
-            % (esc(out.get("title", "빠진 곳")), lis, out_note)
-        )
+    fallback = tm.get("post", "")
+    # share 가 있으면 장후(거래대금 비중) 행, 없으면 장전(재료·체크) 행으로 그린다.
+    rows = "".join(
+        (_tm_share_row(t, by_slug, fallback) if t.get("share") is not None
+         else _tm_focus_row(t, by_slug, fallback))
+        for t in themes
+    )
+    side = tm.get("side") or tm.get("outflow") or {}
+    side_html = _tm_side_html(side, "tm-out tm-side" if tm.get("side") else "tm-out")
     bench = tm.get("benchmark") or ""
     bench_html = '<p class="tm-bench">기준 · %s</p>' % esc(bench) if bench else ""
     foot = tm.get("note") or ""
     foot_html = '<p class="tm-foot">%s</p>' % esc(foot) if foot else ""
+    # 장전 모드에서는 제목 옆에 근거 글(개장 전 점검) 바로가기를 붙인다.
+    link_post = by_slug.get(fallback or "")
+    link_html = ""
+    if link_post:
+        label = tm.get("link_label") or "근거 글 읽기"
+        link_html = (
+            '<a class="tm-more" href="posts/%s.html">%s <span aria-hidden="true">→</span></a>'
+            % (fallback, esc(label))
+        )
+    card_cls = "tm-card is-focus" if any(t.get("share") is None for t in themes) else "tm-card"
     return f"""<section class="thememap" aria-labelledby="tm-title">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="tm-title">{esc(tm.get("title") or "오늘의 테마맵 — 돈이 몰린 곳")}</h2>
       <p class="sec-asof">{esc(tm.get("as_of", ""))}</p>
+      {link_html}
     </div>
     {bench_html}
-    <div class="tm-card">
-      <div class="tm-list">{''.join(rows)}</div>
-      {out_html}
+    <div class="{card_cls}">
+      <div class="tm-list">{rows}</div>
+      {side_html}
     </div>
     {foot_html}
   </div>
@@ -1322,10 +1381,10 @@ def build_index(posts):
 </section>
 
 {now_section}
+{theme_section}
 {live_section}
 
 {snap_section}
-{theme_section}
 
 {oversold_section}
 
