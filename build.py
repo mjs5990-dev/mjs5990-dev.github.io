@@ -1237,6 +1237,11 @@ def timeline_html(posts, limit=9):
             rows.append('<li class="tl-day">%s</li>' % esc(day_label(day)))
         cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
         is_new = idx == 0
+        cat_html = (
+            '<span class="tl-cat">%s</span>' % esc(cat["name"])
+            if cat["name"] != info["label"]
+            else ""
+        )
         rows.append(
             '<li class="tl-item%s">'
             '<span class="tl-time">%s</span>'
@@ -1255,7 +1260,7 @@ def timeline_html(posts, limit=9):
                 esc(info["time"]),
                 post["slug"],
                 cat["key"], esc(info["label"]),
-                esc(cat["name"]),
+                cat_html,
                 '<span class="tl-now">최신</span>' if is_new else "",
                 esc(post["title"]),
                 esc(tl_line(post)),
