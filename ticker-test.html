@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>ticker test</title>
+<html lang="ko"><head><meta charset="utf-8"><title>ticker test 2</title>
 <style>body{background:#091d33;color:#fff;font-family:sans-serif;margin:0}div.tape{margin:10px 0}.lbl{font-size:12px;padding-left:10px}</style>
 </head><body>
-<p class="lbl">A — 현재 설정</p>
+<p class="lbl">E — 한국 ETF/지수 후보</p>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{"symbols":[{"proName":"CME_MINI:NQ1!","title":"나스닥 선물"},{"proName":"SP:SPX","title":"S&P 500"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"KRX:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"미 10년물"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+{"symbols":[{"proName":"KRX:069500","title":"KODEX200"},{"proName":"KRX:KOSPI200","title":"코스피200"},{"proName":"KRX:KOSDAQ150","title":"코스닥150"},{"proName":"AMEX:EWY","title":"EWY"},{"proName":"CBOE:TNX","title":"TNX"},{"proName":"FRED:DGS10","title":"DGS10"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
 </script></div></div>
 
-<p class="lbl">B — FOREXCOM/TVC 대체</p>
+<p class="lbl">F — TVC 계열</p>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{"symbols":[{"proName":"FOREXCOM:NSXUSD","title":"나스닥100"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"TVC:KOSPI","title":"코스피"},{"proName":"TVC:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"미 10년물"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+{"symbols":[{"proName":"TVC:US02Y","title":"미 2년물"},{"proName":"TVC:DXY","title":"달러인덱스"},{"proName":"TVC:SPX","title":"SPX(TVC)"},{"proName":"TVC:VIX","title":"VIX"},{"proName":"TVC:GOLD","title":"금"},{"proName":"TVC:USOIL","title":"WTI"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
 </script></div></div>
 
-<p class="lbl">C — NASDAQ:NDX · KRX 그대로</p>
+<p class="lbl">G — 미 지수 원본</p>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{"symbols":[{"proName":"NASDAQ:NDX","title":"나스닥100"},{"proName":"SP:SPX","title":"S&P 500"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"TVC:US10Y","title":"미 10년물"},{"proName":"FX_IDC:USDKRW","title":"원달러"},{"proName":"BITHUMB:BTCKRW","title":"비트코인(원)"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+{"symbols":[{"proName":"NASDAQ:IXIC","title":"나스닥 종합"},{"proName":"DJ:DJI","title":"다우"},{"proName":"SP:SPX","title":"S&P500"},{"proName":"TVC:US10Y","title":"미 10년물"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"BITSTAMP:BTCUSD","title":"BTC"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
 </script></div></div>
 
-<p class="lbl">D — 지수 프로바이더별</p>
+<p class="lbl">H — OANDA/기타</p>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-{"symbols":[{"proName":"OANDA:SPX500USD","title":"S&P500(OANDA)"},{"proName":"CME_MINI:NQ1!","title":"NQ 선물"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"KRX:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"US10Y"},{"proName":"BINANCE:BTCUSDT","title":"BTC"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+{"symbols":[{"proName":"OANDA:NAS100USD","title":"나스닥100"},{"proName":"OANDA:US30USD","title":"다우30"},{"proName":"OANDA:SPX500USD","title":"S&P500"},{"proName":"OANDA:USDKRW","title":"원달러"},{"proName":"TVC:US10Y","title":"미 국채10년"},{"proName":"KRX:KOSPI","title":"코스피"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
 </script></div></div>
 </body></html>
