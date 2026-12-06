@@ -6,6 +6,13 @@
   <description>수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)</description>
   <language>ko</language>
   <item>
+    <title>정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-07-premarket.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-premarket.html</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <description>12월 4일(금) 코스피가 5.01% 급락한 날에도 정규장 상한가는 9종목 나왔습니다. 그중 셋을 골라 무엇으로 올랐고 무엇이 남았는지 봤습니다. 부산산업은 부산시 국비 11조383억(가덕도신공항 4,411억)이라는 예산 재료로 코스피 유일 상한가를 냈지만 회사 공시는 없었고, 파인텍은 12월 5일 로봇 식당 &#x27;강가옥&#x27;을 열었지만 로봇 사업 매출은 아직 0이며, 라닉스는 12월 4일 자체 PQC 파트너십 발표로 상한가를 냈지만 시가총액 265억·거래대금 14억의 얇은 종목입니다. 여기에 12월 7일부터 엑스게이트와 드림시큐리티가 투자경고종목이 되면서 보안 테마의 매수 조건이 바뀝니다. 코스피200 야간선물 +1.60%, 나스닥 −2.37%, 원/달러 1,316~1,317원, FOMC(한국시간 12/10 새벽)까지 개장 전 변수를 정리했습니다.</description>
+  </item>
+  <item>
     <title>지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</title>
     <link>https://mjs5990-dev.github.io/posts/2026-12-06-weekly.html</link>
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-06-weekly.html</guid>
@@ -137,13 +144,6 @@
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-intraday-1130.html</guid>
     <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
     <description>12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다. 오전 11시 12분 5,497.88(+2.79%)까지 올랐다가 40포인트가량 반납했습니다. 상승 주체는 외국인에서 기관으로 바뀌었습니다(기관 +6,866억, 외국인 +78억). 돈은 전력기기·전선(대한전선 +20.00%, 거래대금 2,137억), 건설·데이터센터(삼성E&amp;A +9.56%, 3조6,376억 수주 공시), 반도체(삼성전기 +4.42%, 삼성전자·SK하이닉스 2%대) 세 곳에 몰렸습니다. 09시 30분 상한가였던 코나아이는 상한가를 유지했고 유라클은 상한가가 풀렸습니다.</description>
-  </item>
-  <item>
-    <title>9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-03-intraday-0930.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-intraday-0930.html</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-    <description>12월 3일 오전 9시 30분 코스피는 5,399.24(+0.94%), 코스닥은 741.02(+1.20%)입니다. 기관과 외국인이 코스피에서 순매수인 가운데 2027년 지역화폐 예산 확대와 디지털자산기본법 공청회를 재료로 핀테크·결제주가 상한가에 몰렸고, 전선은 어제 상한가 3종목 대신 LS일렉트릭·대한전선 등 대형주로 순환했습니다. OCI홀딩스는 SK실트론 8,065억원 공급계약 공시로 태양광·재생에너지와 함께 올랐습니다.</description>
   </item>
 </channel>
 </rss>
