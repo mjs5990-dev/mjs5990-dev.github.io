@@ -26,7 +26,7 @@
 <meta property="og:url" content="https://mjs5990-dev.github.io/">
 <meta name="theme-color" content="#0e2a47">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/style.css?v=1796462197">
+<link rel="stylesheet" href="static/style.css?v=1796518501">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="feed.xml">
 </head>
 <body class="page-home">
@@ -44,38 +44,88 @@
   </div>
 </header>
 <main id="main">
+<div class="ticker" role="region" aria-label="실시간 글로벌 시세">
+  <p class="sr-only">TradingView 실시간 시세 — 나스닥 선물, S&amp;P 500, 코스피, 코스닥, 원/달러, 미 10년물, 비트코인</p>
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{
+  "symbols": [
+    {
+      "proName": "CME_MINI:NQ1!",
+      "title": "나스닥 선물"
+    },
+    {
+      "proName": "SP:SPX",
+      "title": "S&P 500"
+    },
+    {
+      "proName": "KRX:KOSPI",
+      "title": "코스피"
+    },
+    {
+      "proName": "KRX:KOSDAQ",
+      "title": "코스닥"
+    },
+    {
+      "proName": "FX_IDC:USDKRW",
+      "title": "원/달러"
+    },
+    {
+      "proName": "TVC:US10Y",
+      "title": "미 10년물"
+    },
+    {
+      "proName": "BITSTAMP:BTCUSD",
+      "title": "비트코인"
+    }
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": true,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "kr"
+}</script>
+  </div>
+</div>
+
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">MARKET ARCHIVE · 공개 데이터 기준</p>
     <h1>시장의 숫자를, 같은 기준으로.</h1>
     <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
     <p class="hero-note">최근 갱신 2026.12.06 · 발행 글 20편</p>
+    <div class="src-badge " role="note" aria-label="데이터 기준과 출처">
+  <span class="src-item"><span class="src-key">기준</span>2026-12-06 07:20</span>
+  <span class="src-item"><span class="src-key">출처</span>KRX · DART · 야후 파이낸스</span>
+  <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
+</div>
   </div>
 </section>
 
 <section class="now-read" aria-labelledby="now-read-line">
   <div class="wrap">
-    <a class="now-card" href="posts/2026-12-04-aftermarket.html">
+    <a class="now-card" href="posts/2026-12-06-weekly.html">
       <span class="now-body">
         <span class="now-flag"><span class="now-dot" aria-hidden="true"></span>지금 읽을 글</span>
-        <span class="now-stamp">2026-12-04 16:00 기준 · 16시 장후 평가 · 장중 스냅샷 07:20 갱신</span>
-        <span class="now-line" id="now-read-line">코스피 5,241(−5.01%), 5,682에서 456p 왕복…20% 넘게 오른 종목은 23개 중 10개</span>
+        <span class="now-stamp">2026-12-06 07:20 기준 · 주간 결산</span>
+        <span class="now-line" id="now-read-line">12월 6일 주간 결산과 FOMC·CPI 주간</span>
       </span>
       <span class="now-cta">최신 글 읽기 <span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
-<section class="oversold-strip" aria-labelledby="oversold-title">
-  <div class="wrap">
-    <a class="oversold-card" href="category/oversold.html">
-      <span class="oversold-body">
-        <span class="oversold-flag">NEW CORNER · 과대낙폭</span>
-        <span class="oversold-title" id="oversold-title">왜 이렇게 빠졌나 — 낙폭의 원인과 가격 구조</span>
-        <span class="oversold-desc">거래일마다 크게 밀린 종목을 골라 낙폭의 원인(공시·수급·지수 동반)을 구분하고, 거래대금과 투자자별 수급, 지지·저항 가격대를 공개 데이터로 정리합니다.</span>
-      </span>
-      <span class="oversold-latest"><span class="oversold-latest-flag">최신 분석 · 2026.12.05</span><span class="oversold-latest-title">12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다</span></span>
-      <span class="oversold-cta">코너 보기 <span aria-hidden="true">→</span></span>
-    </a>
+<section class="livedash" aria-label="실시간 시황 대시보드">
+  <div class="wrap livedash-grid">
+    <div class="ld-col is-feed"><div class="tl-card">
+  <div class="tl-head">
+    <h2>장중 라이브 타임라인</h2>
+    <span class="tl-status is-closed">주말 휴장</span>
+  </div>
+  <p class="tl-sub">장전 07:00 · 장중 09:30·11:30·13:30·15:00 · 장후 16:00 발행분이 시간순으로 쌓입니다.</p>
+  <ol class="tl-list"><li class="tl-day">12월 6일 (일)</li><li class="tl-item is-new"><span class="tl-time">07:20</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-06-weekly.html"><span class="tl-meta"><span class="tl-kind tag-market">주간 결산</span><span class="tl-cat">시장 동향</span><span class="tl-now">최신</span></span><span class="tl-title">지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</span><span class="tl-line">S&amp;P500 7,297.07(주간 −0.01%)·다우 50,760.79(−0.03%)·나스닥 24,186.78(+0.24%), 필라델피아…</span></a></li><li class="tl-day">12월 5일 (토)</li><li class="tl-item"><span class="tl-time">18:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-oversold-map.html"><span class="tl-meta"><span class="tl-kind tag-oversold">과대낙폭 분석</span><span class="tl-cat">과대낙폭 분석</span></span><span class="tl-title">12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다</span><span class="tl-line">코스피 5,241.55(−5.01%)·코스닥 711.39(−5.92%) — 오전 5,682.55(+2.98%)에서 오후 5,226.87까지…</span></a></li><li class="tl-item"><span class="tl-time">07:20</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-05-pre-us.html"><span class="tl-meta"><span class="tl-kind tag-stock">미국장 마감 점검</span><span class="tl-cat">종목 리서치</span></span><span class="tl-title">AI에서 팔고 보안에서 샀다 — 12월 5일 토요일, 간밤 뉴욕 마감과 다음 주 월요일 점검</span><span class="tl-line">다우 50,760.79(−0.77%)·S&amp;P500 7,297.07(−1.47%)·나스닥 24,186.78(−2.37%), 필라델피아 반도체…</span></a></li><li class="tl-day">12월 4일 (금)</li><li class="tl-item"><span class="tl-time">22:55</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-us-nfp-november.html"><span class="tl-meta"><span class="tl-kind tag-market">시장 동향</span><span class="tl-cat">시장 동향</span></span><span class="tl-title">미국 11월 고용보고서 — 신규 고용 −6,000명·실업률 4.0%, 12월 FOMC 앞두고 10년물 5.03%로 후퇴</span><span class="tl-line">미 11월 비농업 신규 고용 −6,000명(예상 +8만 6,000~9만 명, 10월 +16만 5,000→+14만 4,000명 수정).…</span></a></li><li class="tl-item"><span class="tl-time">16:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-aftermarket.html"><span class="tl-meta"><span class="tl-kind tag-market">16시 장후 평가</span><span class="tl-cat">시장 동향</span></span><span class="tl-title">12월 4일 장 마감 — 코스피 5,241(−5.01%), 5,682에서 456p 왕복…20% 넘게 오른 종목은 23개 중 10개</span><span class="tl-line">코스피 5,241.55(−5.01%)·코스닥 711.39(−5.92%) — 6거래일 상승 마감, 오전 고점 5,682.55에서 저점…</span></a></li><li class="tl-item"><span class="tl-time">15:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-intraday-1500.html"><span class="tl-meta"><span class="tl-kind tag-intraday">15시 장중 시황</span><span class="tl-cat">장중 시황</span></span><span class="tl-title">15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</span><span class="tl-line">코스피 5,253.57(−4.80%)(15:05), 오전 고점 5,682.55(+2.98%) → 15:00 무렵…</span></a></li><li class="tl-item"><span class="tl-time">13:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-intraday-1330.html"><span class="tl-meta"><span class="tl-kind tag-intraday">13시 30분 장중 시황</span><span class="tl-cat">장중 시황</span></span><span class="tl-title">13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝</span><span class="tl-line">코스피 5,379.60(−2.51%), 오전 고점 5,682.55(+2.98%) → 13:11 5,345선(−3.13%), 고점 대비…</span></a></li><li class="tl-item"><span class="tl-time">11:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-intraday-1130.html"><span class="tl-meta"><span class="tl-kind tag-intraday">11시 30분 장중 시황</span><span class="tl-cat">장중 시황</span></span><span class="tl-title">11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</span><span class="tl-line">코스피 5,563.37(+0.82%), 장중 고점 5,682.55(+2.98%) → 저점 5,556.34, 120p 반납</span></a></li><li class="tl-item"><span class="tl-time">09:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-04-intraday-0930.html"><span class="tl-meta"><span class="tl-kind tag-intraday">9시 30분 장중 시황</span><span class="tl-cat">장중 시황</span></span><span class="tl-title">9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다</span><span class="tl-line">코스피 5,651~5,656(+2.4~2.5%), 5,600선 회복… 단 상승 361 vs 하락 450, 지수는 SK하이닉스·삼성전자 몫</span></a></li></ol>
+  <a class="tl-more" href="category/intraday.html">장중 시황 전체 보기 <span aria-hidden="true">→</span></a>
+</div></div>
+    <div class="ld-col is-board"><div class="board-card is-leaders"><div class="board-head"><h2>오늘의 주도주 TOP 5</h2><span class="board-asof">2026-12-04(금) 종가 · 20% 이상 오른 10종목 중 거래대금 순</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-aftermarket.html#엑스게이트-사흘-만에-2배-외국인이-2260억을-샀다"><span class="bd-rank">1</span><span class="bd-name">엑스게이트</span><span class="bd-chg is-up">+22.63%</span><span class="bd-extra">31,700원 · 거래대금 5,548억</span><span class="bd-reason">NSA PQC 권고 · 외국인 2,260억 순매수</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-aftermarket.html#한컴위드-거래대금-1133억-고가에서-4-밀린-채-마감"><span class="bd-rank">2</span><span class="bd-name">한컴위드</span><span class="bd-chg is-up">+22.03%</span><span class="bd-extra">5,900원 · 거래대금 1,133억</span><span class="bd-reason">전자서명·PQC 테마, 개별 공시 없음</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-aftermarket.html#한국정보인증-공동인증서에-pqc를-붙인-날-마감-직전-상한가"><span class="bd-rank">3</span><span class="bd-name">한국정보인증<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.94%</span><span class="bd-extra">8,420원 · 거래대금 788억</span><span class="bd-reason">공동인증서 PQC 인증서 6종 상용화(회사 발표)</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-aftermarket.html#신성델타테크-재료-없이-상한가-20거래일-54"><span class="bd-rank">4</span><span class="bd-name">신성델타테크<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.97%</span><span class="bd-extra">42,500원 · 거래대금 468억</span><span class="bd-reason">초전도체 테마, 20거래일 +54%</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-aftermarket.html"><span class="bd-rank">5</span><span class="bd-name">파워로직스<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.93%</span><span class="bd-extra">3,690원 · 거래대금 268억</span><span class="bd-reason">초전도체 테마</span></a></li></ol><p class="bd-note">종목명을 누르면 그 종목의 수급·지지·저항과 다음 거래일 시나리오로 이동합니다.</p></div><div class="board-card is-oversold"><div class="board-head"><h2>과대낙폭 체크 TOP 3</h2><span class="board-asof">2026-12-04(금) 종가 · 낙폭 상위 10종목 중</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-oversold-map.html#프롬바이오-188는-공시가-만든-낙폭"><span class="bd-rank">1</span><span class="bd-name">프롬바이오<span class="bd-tag">공시형</span></span><span class="bd-chg is-down">−18.78%</span><span class="bd-extra">1,734원</span><span class="bd-reason">유상증자 신주 50% — 주식 수 희석</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-oversold-map.html#레인보우로보틱스와-전력기기-3사-급등-뒤-되돌림"><span class="bd-rank">2</span><span class="bd-name">레인보우로보틱스<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−14.09%</span><span class="bd-extra">512,000원</span><span class="bd-reason">급등 재료 소멸 · 외국인 −346억·기관 −388억</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-04-oversold-map.html"><span class="bd-rank">3</span><span class="bd-name">대한전선<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−11.79%</span><span class="bd-extra">20,950원</span><span class="bd-reason">전력기기·전선 동반 조정 · 외국인 −109억</span></a></li></ol><p class="bd-note">지수형 = 지수·수급이 밀어낸 종목 / 반납형 = 급등 재료가 사라지며 장중 상승분을 반납 / 공시형 = 유상증자·전환사채처럼 주식 수를 늘리는 공시</p><p class="bd-note">지수형은 삼성전자 −6.07%·SK하이닉스 −6.28%·삼성전기 −8.96%입니다.</p></div></div>
   </div>
 </section>
 
@@ -144,6 +194,34 @@
   window.setInterval(poll, 60000);
 })();
 </script>
+<section class="thememap" aria-labelledby="tm-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tm-title">12월 4일 마감 — 돈이 몰린 곳</h2>
+      <p class="sec-asof">2026-12-04(금) 15:30 마감 · 종가 거래대금</p>
+    </div>
+    <p class="tm-bench">기준 · 코스피 25조 900억 + 코스닥 8조 8,000억 = 33조 8,900억</p>
+    <div class="tm-card">
+      <div class="tm-list"><a class="tm-row is-down" href="posts/2026-12-04-aftermarket.html"><span class="tm-top"><span class="tm-name">반도체 대형주</span><span class="tm-chg is-down">−6.2%</span><span class="tm-share">35.8%</span></span><span class="tm-bar" aria-hidden="true"><span class="tm-fill is-down" style="width:35.80%"></span></span><span class="tm-meta"><strong>12조 1,193억</strong> · 삼성전자 · SK하이닉스</span><span class="tm-note">외국인 −9,265억 순매도, 기관 +4,633억이 받음</span></a><a class="tm-row is-up" href="posts/2026-12-04-aftermarket.html"><span class="tm-top"><span class="tm-name">사이버·양자보안</span><span class="tm-chg is-up">+22.6~29.9%</span><span class="tm-share">2.2%</span></span><span class="tm-bar" aria-hidden="true"><span class="tm-fill is-up" style="width:2.20%"></span></span><span class="tm-meta"><strong>7,483억</strong> · 엑스게이트 · 한국정보인증 · 한컴위드</span><span class="tm-note">NSA 양자내성암호(PQC) 전환 권고 — 금액은 작고 상승 폭은 가장 큼</span></a><a class="tm-row is-up" href="posts/2026-12-04-aftermarket.html"><span class="tm-top"><span class="tm-name">초전도체</span><span class="tm-chg is-up">+29.9%</span><span class="tm-share">0.2%</span></span><span class="tm-bar" aria-hidden="true"><span class="tm-fill is-up" style="width:0.80%"></span></span><span class="tm-meta"><strong>736억</strong> · 신성델타테크 · 파워로직스</span><span class="tm-note">회사 공시 없이 상한가 2종목</span></a></div>
+      <div class="tm-out"><p class="tm-out-title">빠진 곳 — 전력기기·전선</p><ul class="tm-out-list"><li><span class="tm-out-name">대한전선</span><span class="tm-out-chg">−11.79%</span></li><li><span class="tm-out-name">HD현대일렉트릭</span><span class="tm-out-chg">−10.81%</span></li><li><span class="tm-out-name">효성중공업</span><span class="tm-out-chg">−9.86%</span></li><li><span class="tm-out-name">두산에너빌리티</span><span class="tm-out-chg">−9.51%</span></li><li><span class="tm-out-name">LS ELECTRIC</span><span class="tm-out-chg">−9.48%</span></li></ul><p class="tm-out-note">전력기기·전선이 기계 업종(−7.96%)과 함께 지수를 끌어내린 날입니다. 종목별 거래대금은 글에 실린 집계가 없어 등락률만 적었습니다.</p></div>
+    </div>
+    <p class="tm-foot">비중(%)은 코스피·코스닥 거래대금 합계(33조 8,900억)에서 각 테마 대표 종목의 종가 거래대금이 차지하는 비율입니다. 나머지 61.8%는 여기에 넣지 않은 종목입니다. 테마 이름을 누르면 그날의 장후 평가로 이동합니다.</p>
+  </div>
+</section>
+
+<section class="oversold-strip" aria-labelledby="oversold-title">
+  <div class="wrap">
+    <a class="oversold-card" href="category/oversold.html">
+      <span class="oversold-body">
+        <span class="oversold-flag">NEW CORNER · 과대낙폭</span>
+        <span class="oversold-title" id="oversold-title">왜 이렇게 빠졌나 — 낙폭의 원인과 가격 구조</span>
+        <span class="oversold-desc">거래일마다 크게 밀린 종목을 골라 낙폭의 원인(공시·수급·지수 동반)을 구분하고, 거래대금과 투자자별 수급, 지지·저항 가격대를 공개 데이터로 정리합니다.</span>
+      </span>
+      <span class="oversold-latest"><span class="oversold-latest-flag">최신 분석 · 2026.12.05</span><span class="oversold-latest-title">12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다</span></span>
+      <span class="oversold-cta">코너 보기 <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
 
 <section class="listing">
   <div class="wrap listing-grid">
@@ -430,6 +508,13 @@
         <p>이 사이트의 글은 정보 정리이며 투자 권유가 아닙니다. 수치의 원문은 각 글의 출처 목록에서 확인할 수 있습니다.</p>
       </div>
     </aside>
+  </div>
+  <div class="wrap">
+    <div class="src-badge " role="note" aria-label="데이터 기준과 출처">
+  <span class="src-item"><span class="src-key">기준</span>2026-12-06 07:20</span>
+  <span class="src-item"><span class="src-key">출처</span>KRX · DART · 야후 파이낸스</span>
+  <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
+</div>
   </div>
 </section>
 </main>

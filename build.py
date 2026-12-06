@@ -586,16 +586,60 @@ def series_days(posts):
     return days
 
 
-def latest_series_post(posts):
-    """가장 최근 시황 글 — 홈 '지금 읽을 글'의 주인공."""
+def post_stamp(post):
+    """모든 글의 기준 시각·표시 라벨.
+
+    시황 글(장전·장중·장후)은 series_info를 그대로 쓰고, 주말·특별 글
+    (`*-pre-us`, `*-weekly`, `*-oversold-map`, `*-special-*`)도 자기 라벨을 갖도록
+    확장했습니다. 그래서 홈 '지금 읽을 글'이 12/4 장후에 멈추지 않고
+    가장 최근 발행 글을 가리킵니다.
+    """
+    info = series_info(post)
+    if info:
+        return info
+    raw = (post.get("date") or "").strip()
+    day = raw[:10] or "-"
+    time = raw[11:16].strip() if len(raw) >= 16 else ""
+    slug = post.get("slug") or ""
+    label = ""
+    for suffix, name in POST_SUFFIX_LABEL:
+        if slug.endswith(suffix) or ("-" + suffix.strip("-")) in slug:
+            label = name
+            break
+    if not label:
+        cat = CAT_BY_KEY.get(post.get("category"))
+        label = cat["name"] if cat else "리서치 노트"
+    return {
+        "day": day,
+        "kind": "post",
+        "time": time,
+        "stamp": (day + " " + time).strip(),
+        "label": label,
+        "cta": label + " 읽기",
+    }
+
+
+POST_SUFFIX_LABEL = [
+    ("-pre-us", "미국장 마감 점검"),
+    ("-weekly", "주간 결산"),
+    ("-oversold-map", "과대낙폭 분석"),
+    ("-special-", "특별 분석"),
+]
+
+
+def latest_post(posts):
+    """가장 최근 발행 글 — 홈 '지금 읽을 글'의 주인공.
+
+    날짜·시각·슬러그 순으로 모든 글을 비교합니다(장전·장중·장후뿐 아니라
+    주말 미국장 점검, 주간 결산, 과대낙폭 지도까지 포함).
+    """
     best = None
     for post in posts:
-        info = series_info(post)
-        if not info:
-            continue
-        if best is None or (info["day"], info["time"]) > (best[1]["day"], best[1]["time"]):
-            best = (post, info)
-    return best if best else (None, None)
+        info = post_stamp(post)
+        key = (info["day"], info["time"] or "00:00", post.get("slug") or "")
+        if best is None or key > best[0]:
+            best = (key, post, info)
+    return (best[1], best[2]) if best else (None, None)
 
 
 def one_line(text, limit=96):
@@ -623,7 +667,7 @@ def post_headline(post):
 
 def now_reading_html(posts):
     """홈 첫 화면 '지금 읽을 글' — 기준 시각·한 줄 요약·바로가기."""
-    post, info = latest_series_post(posts)
+    post, info = latest_post(posts)
     if not post:
         return ""
     stamp = "%s 기준 · %s" % (info["stamp"], info["label"])
@@ -876,27 +920,403 @@ def snapshot_html(snap):
 SNAP = load_snapshot()
 
 
+# ---------------------------------------------------------------------------
+# 데이터 기준·출처 투명 배지
+#   와이퀀트식 — 모든 글과 홈 상·하단에 "기준일 · 출처 · 매수/매도 의견 없음"을 밝힌다.
+#   글마다 본문에 실제로 언급된 1차 자료(KRX·DART·Yahoo·SEC 등)만 배지로 올린다.
+# ---------------------------------------------------------------------------
+
+SOURCE_RULES = [
+    ("KRX", r"한국거래소|코스콤|\bKRX\b|거래소 집계"),
+    ("DART", r"\bDART\b|전자공시"),
+    ("야후 파이낸스", r"야후\s*파이낸스|\bYahoo\b"),
+    ("SEC", r"\bSEC\b|\bEDGAR\b"),
+    ("미 재무부", r"미\s*재무부|재무부 발표"),
+    ("한국은행", r"한국은행"),
+    ("통계청", r"통계청"),
+    ("산업통상부", r"산업통상부|산업통상자원부"),
+    ("관세청", r"관세청"),
+]
+
+
+def detect_sources(text):
+    """본문에 실제로 적힌 1차 자료 이름만 골라낸다."""
+    found = []
+    for name, pattern in SOURCE_RULES:
+        if re.search(pattern, text or ""):
+            found.append(name)
+    return found
+
+
+def src_badge_html(as_of, sources, rule="매수·매도 의견 없음", cls=""):
+    src = " · ".join(sources) if sources else "공개 보도·발표 원문"
+    return f"""<div class="src-badge {cls}" role="note" aria-label="데이터 기준과 출처">
+  <span class="src-item"><span class="src-key">기준</span>{esc(as_of)}</span>
+  <span class="src-item"><span class="src-key">출처</span>{esc(src)}</span>
+  <span class="src-item is-rule"><span class="src-key">원칙</span>{esc(rule)}</span>
+</div>"""
+
+
+def home_badge_html():
+    badge = (SNAP or {}).get("badge") or {}
+    as_of = badge.get("as_of") or (SNAP or {}).get("updated") or ""
+    sources = badge.get("sources") or ["KRX", "DART", "야후 파이낸스"]
+    rule = badge.get("rule") or "매수·매도 의견 없음"
+    return src_badge_html(as_of, sources, rule)
+
+
+def post_badge_html(post):
+    as_of = (post.get("date") or "").strip() or "-"
+    return src_badge_html(as_of, detect_sources(post.get("body_text")), cls="is-post")
+
+
+# ---------------------------------------------------------------------------
+# 오늘의 테마맵 · 주도주/과대낙폭 보드  (data/market_snapshot.json)
+#   theme_map / leaders / oversold 필드만 갱신해 build.py를 돌리면 홈이 따라 바뀐다.
+#   {
+#     "theme_map": {"title", "as_of", "benchmark",
+#        "themes": [{"name","share"(% 숫자),"change","dir"(up|down|flat),
+#                    "trade_value","leaders","note","source","post"(slug),"anchor"(선택)}],
+#        "outflow": {"title","items":[{"name","change"}],"note"}, "note"},
+#     "leaders":  {"title","as_of","post","items":[{"rank","name","market","change","dir",
+#                    "price","trade_value","reason","tag","post"(선택),"anchor"(선택)}],"note"},
+#     "oversold": {"title","as_of","post","items":[{"rank","name","market","change","dir",
+#                    "price","tag"(지수형|반납형|공시형),"reason"}],"tags","note"}
+#   }
+# ---------------------------------------------------------------------------
+
+
+def post_index(posts):
+    return {p["slug"]: p for p in posts}
+
+
+def anchor_in(post, name):
+    """글 안에서 이름으로 시작하는 h2/h3의 id를 찾는다(종목 섹션 바로가기)."""
+    if not post or not name:
+        return ""
+    for hid, text in re.findall(r'<h[23] id="([^"]+)">(.*?)</h[23]>', post["body_html"]):
+        if strip_tags(text).startswith(name):
+            return hid
+    return ""
+
+
+def item_href(item, by_slug, fallback_slug=""):
+    slug = item.get("post") or fallback_slug
+    post = by_slug.get(slug)
+    if not post:
+        return ""
+    hid = anchor_in(post, item.get("anchor") or item.get("name"))
+    return "posts/%s.html%s" % (slug, ("#" + hid) if hid else "")
+
+
+def theme_map_html(snap, by_slug):
+    tm = (snap or {}).get("theme_map") or {}
+    themes = tm.get("themes") or []
+    if not themes:
+        return ""
+    rows = []
+    for t in themes:
+        share = float(t.get("share") or 0)
+        dirn = t.get("dir") or "flat"
+        href = item_href(t, by_slug)
+        tag = "a" if href else "div"
+        attr = ' href="%s"' % href if href else ""
+        rows.append(
+            '<%s class="tm-row is-%s"%s>'
+            '<span class="tm-top">'
+            '<span class="tm-name">%s</span>'
+            '<span class="tm-chg is-%s">%s</span>'
+            '<span class="tm-share">%s%%</span>'
+            "</span>"
+            '<span class="tm-bar" aria-hidden="true"><span class="tm-fill is-%s" style="width:%.2f%%"></span></span>'
+            '<span class="tm-meta"><strong>%s</strong> · %s</span>'
+            '<span class="tm-note">%s</span>'
+            "</%s>"
+            % (
+                tag, dirn, attr,
+                esc(t.get("name", "")),
+                dirn, esc(t.get("change", "")),
+                ("%g" % round(share, 1)),
+                dirn, max(share, 0.8),
+                esc(t.get("trade_value", "")), esc(t.get("leaders", "")),
+                esc(t.get("note", "")),
+                tag,
+            )
+        )
+    out = tm.get("outflow") or {}
+    out_html = ""
+    if out.get("items"):
+        lis = "".join(
+            '<li><span class="tm-out-name">%s</span><span class="tm-out-chg">%s</span></li>'
+            % (esc(i.get("name", "")), esc(i.get("change", "")))
+            for i in out["items"]
+        )
+        out_note = '<p class="tm-out-note">%s</p>' % esc(out.get("note", "")) if out.get("note") else ""
+        out_html = (
+            '<div class="tm-out"><p class="tm-out-title">%s</p>'
+            '<ul class="tm-out-list">%s</ul>%s</div>'
+            % (esc(out.get("title", "빠진 곳")), lis, out_note)
+        )
+    bench = tm.get("benchmark") or ""
+    bench_html = '<p class="tm-bench">기준 · %s</p>' % esc(bench) if bench else ""
+    foot = tm.get("note") or ""
+    foot_html = '<p class="tm-foot">%s</p>' % esc(foot) if foot else ""
+    return f"""<section class="thememap" aria-labelledby="tm-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tm-title">{esc(tm.get("title") or "오늘의 테마맵 — 돈이 몰린 곳")}</h2>
+      <p class="sec-asof">{esc(tm.get("as_of", ""))}</p>
+    </div>
+    {bench_html}
+    <div class="tm-card">
+      <div class="tm-list">{''.join(rows)}</div>
+      {out_html}
+    </div>
+    {foot_html}
+  </div>
+</section>"""
+
+
+def _board_item_html(item, by_slug, fallback_slug, kind):
+    href = item_href(item, by_slug, fallback_slug)
+    tag = "a" if href else "div"
+    attr = ' href="%s"' % href if href else ""
+    dirn = item.get("dir") or "flat"
+    tag_html = (
+        '<span class="bd-tag">%s</span>' % esc(item.get("tag")) if item.get("tag") else ""
+    )
+    if kind == "leader":
+        extra_keys = [item.get("price", ""), ("거래대금 " + item["trade_value"]) if item.get("trade_value") else ""]
+    else:
+        extra_keys = [item.get("price", "")]
+    extra = " · ".join(k for k in extra_keys if k)
+    return (
+        '<li class="bd-item">'
+        '<%s class="bd-link"%s>'
+        '<span class="bd-rank">%s</span>'
+        '<span class="bd-name">%s%s</span>'
+        '<span class="bd-chg is-%s">%s</span>'
+        '<span class="bd-extra">%s</span>'
+        '<span class="bd-reason">%s</span>'
+        "</%s>"
+        "</li>"
+        % (
+            tag, attr,
+            esc(str(item.get("rank") or "")),
+            esc(item.get("name", "")), tag_html,
+            dirn, esc(item.get("change", "")),
+            esc(extra), esc(item.get("reason", "")),
+            tag,
+        )
+    )
+
+
+def board_cards_html(snap, by_slug):
+    leaders = (snap or {}).get("leaders") or {}
+    over = (snap or {}).get("oversold") or {}
+    if not (leaders.get("items") or over.get("items")):
+        return ""
+    cards = []
+    if leaders.get("items"):
+        lis = "".join(
+            _board_item_html(i, by_slug, leaders.get("post", ""), "leader") for i in leaders["items"]
+        )
+        note = '<p class="bd-note">%s</p>' % esc(leaders.get("note", "")) if leaders.get("note") else ""
+        cards.append(
+            '<div class="board-card is-leaders">'
+            '<div class="board-head"><h2>%s</h2><span class="board-asof">%s</span></div>'
+            '<ol class="bd-list">%s</ol>%s</div>'
+            % (esc(leaders.get("title") or "오늘의 주도주 TOP 5"), esc(leaders.get("as_of", "")), lis, note)
+        )
+    if over.get("items"):
+        lis = "".join(
+            _board_item_html(i, by_slug, over.get("post", ""), "oversold") for i in over["items"]
+        )
+        extra_notes = ""
+        if over.get("tags"):
+            extra_notes += '<p class="bd-note">%s</p>' % esc(over["tags"])
+        if over.get("note"):
+            extra_notes += '<p class="bd-note">%s</p>' % esc(over["note"])
+        cards.append(
+            '<div class="board-card is-oversold">'
+            '<div class="board-head"><h2>%s</h2><span class="board-asof">%s</span></div>'
+            '<ol class="bd-list">%s</ol>%s</div>'
+            % (esc(over.get("title") or "과대낙폭 체크 TOP 3"), esc(over.get("as_of", "")), lis, extra_notes)
+        )
+    return "".join(cards)
+
+
+# ---------------------------------------------------------------------------
+# 실시간 글로벌 시세 전광판 (TradingView 공식 임베드 — 전광판 스티커 테이프)
+#   무료 위젯이라 실시간에 가까운 시세가 자동으로 흐른다. 외부 스크립트 1개만 쓴다.
+# ---------------------------------------------------------------------------
+
+TICKER_SYMBOLS = [
+    {"proName": "CME_MINI:NQ1!", "title": "나스닥 선물"},
+    {"proName": "SP:SPX", "title": "S&P 500"},
+    {"proName": "KRX:KOSPI", "title": "코스피"},
+    {"proName": "KRX:KOSDAQ", "title": "코스닥"},
+    {"proName": "FX_IDC:USDKRW", "title": "원/달러"},
+    {"proName": "TVC:US10Y", "title": "미 10년물"},
+    {"proName": "BITSTAMP:BTCUSD", "title": "비트코인"},
+]
+
+TICKER_CONFIG = {
+    "symbols": TICKER_SYMBOLS,
+    "showSymbolLogo": True,
+    "isTransparent": True,
+    "displayMode": "adaptive",
+    "colorTheme": "dark",
+    "locale": "kr",
+}
+
+
+def ticker_html():
+    return """<div class="ticker" role="region" aria-label="실시간 글로벌 시세">
+  <p class="sr-only">TradingView 실시간 시세 — 나스닥 선물, S&amp;P 500, 코스피, 코스닥, 원/달러, 미 10년물, 비트코인</p>
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>%s</script>
+  </div>
+</div>""" % json.dumps(TICKER_CONFIG, ensure_ascii=False, indent=2)
+
+
+# ---------------------------------------------------------------------------
+# LIVE 장중 속보 타임라인 — 발행 글 메타데이터만으로 자동으로 채워진다
+#   장전 07:00 · 장중 09:30/11:30/13:30/15:00 · 장후 16:00 · 속보 글까지 시간순.
+# ---------------------------------------------------------------------------
+
+WEEKDAY_KO = ["월", "화", "수", "목", "금", "토", "일"]
+
+
+def day_label(day):
+    try:
+        d = datetime.strptime(day, "%Y-%m-%d")
+        return "%d월 %d일 (%s)" % (d.month, d.day, WEEKDAY_KO[d.weekday()])
+    except ValueError:
+        return day
+
+
+def tl_line(post, limit=78):
+    """타임라인 한 줄 — 제목 요약보다 숫자가 실린 첫 핵심 포인트를 우선한다."""
+    first = (post.get("key_points") or "").split("||")[0].strip()
+    if first:
+        return one_line(first, limit)
+    return post_headline(post)
+
+
+def timeline_html(posts, limit=9):
+    entries = []
+    for post in posts:
+        info = post_stamp(post)
+        if not info.get("time"):
+            continue
+        entries.append((info["day"], info["time"], post, info))
+    if not entries:
+        return ""
+    entries.sort(key=lambda e: (e[0], e[1], e[2]["slug"]), reverse=True)
+    entries = entries[:limit]
+
+    status = ""
+    cards = (SNAP or {}).get("cards") or []
+    if cards:
+        kind = cards[0].get("status_kind", "closed")
+        status = (
+            '<span class="tl-status is-live"><span class="tl-pulse" aria-hidden="true"></span>%s</span>'
+            % esc(cards[0].get("status", ""))
+            if kind == "live"
+            else '<span class="tl-status is-closed">%s</span>' % esc(cards[0].get("status", ""))
+        )
+
+    rows = []
+    current_day = None
+    for idx, (day, time, post, info) in enumerate(entries):
+        if day != current_day:
+            current_day = day
+            rows.append('<li class="tl-day">%s</li>' % esc(day_label(day)))
+        cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
+        is_new = idx == 0
+        rows.append(
+            '<li class="tl-item%s">'
+            '<span class="tl-time">%s</span>'
+            '<span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>'
+            '<a class="tl-body" href="posts/%s.html">'
+            '<span class="tl-meta">'
+            '<span class="tl-kind tag-%s">%s</span>'
+            '<span class="tl-cat">%s</span>'
+            "%s"
+            "</span>"
+            '<span class="tl-title">%s</span>'
+            '<span class="tl-line">%s</span>'
+            "</a></li>"
+            % (
+                " is-new" if is_new else "",
+                esc(info["time"]),
+                post["slug"],
+                cat["key"], esc(info["label"]),
+                esc(cat["name"]),
+                '<span class="tl-now">최신</span>' if is_new else "",
+                esc(post["title"]),
+                esc(tl_line(post)),
+            )
+        )
+
+    return f"""<div class="tl-card">
+  <div class="tl-head">
+    <h2>장중 라이브 타임라인</h2>
+    {status}
+  </div>
+  <p class="tl-sub">장전 07:00 · 장중 09:30·11:30·13:30·15:00 · 장후 16:00 발행분이 시간순으로 쌓입니다.</p>
+  <ol class="tl-list">{''.join(rows)}</ol>
+  <a class="tl-more" href="category/intraday.html">장중 시황 전체 보기 <span aria-hidden="true">→</span></a>
+</div>"""
+
+
+def livedash_html(posts, by_slug):
+    timeline = timeline_html(posts)
+    board = board_cards_html(SNAP, by_slug)
+    if not (timeline or board):
+        return ""
+    return f"""<section class="livedash" aria-label="실시간 시황 대시보드">
+  <div class="wrap livedash-grid">
+    <div class="ld-col is-feed">{timeline}</div>
+    <div class="ld-col is-board">{board}</div>
+  </div>
+</section>"""
+
+
 def build_index(posts):
     cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
+    by_slug = post_index(posts)
     snap_section = snapshot_html(SNAP)
     now_section = now_reading_html(posts)
+    live_section = livedash_html(posts, by_slug)
+    theme_section = theme_map_html(SNAP, by_slug)
     oversold_section = oversold_strip(posts)
+    home_badge = home_badge_html()
+    ticker = ticker_html()
     chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
         '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
     )
-    body = f"""<section class="hero">
+    body = f"""{ticker}
+
+<section class="hero">
   <div class="wrap">
     <p class="eyebrow">MARKET ARCHIVE · 공개 데이터 기준</p>
     <h1>시장의 숫자를, 같은 기준으로.</h1>
     <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
     <p class="hero-note">최근 갱신 {fmt_date_short(posts[0]["date"]) if posts else "-"} · 발행 글 {len(posts)}편</p>
+    {home_badge}
   </div>
 </section>
 
 {now_section}
-{oversold_section}
+{live_section}
 
 {snap_section}
+{theme_section}
+
+{oversold_section}
 
 <section class="listing">
   <div class="wrap listing-grid">
@@ -924,6 +1344,9 @@ def build_index(posts):
         <p>이 사이트의 글은 정보 정리이며 투자 권유가 아닙니다. 수치의 원문은 각 글의 출처 목록에서 확인할 수 있습니다.</p>
       </div>
     </aside>
+  </div>
+  <div class="wrap">
+    {home_badge}
   </div>
 </section>"""
     return page_html(
@@ -1021,6 +1444,7 @@ def build_posts(posts):
         <span class="dot">·</span><span>{esc(SITE["editor"])}</span>
         {updated}
       </div>
+      {post_badge_html(post)}
     </header>
     {key_points_html(post)}
     {followup}
