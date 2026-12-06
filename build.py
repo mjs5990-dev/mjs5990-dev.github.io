@@ -606,6 +606,10 @@ def post_stamp(post):
         if slug.endswith(suffix) or ("-" + suffix.strip("-")) in slug:
             label = name
             break
+    # 속보 글(YYYY-MM-DD-breaking-HHMM)은 파일명에서 시각을 가져온다
+    m = re.search(r"-breaking-(\d{2})(\d{2})$", slug)
+    if m:
+        time = time or ("%s:%s" % (m.group(1), m.group(2)))
     if not label:
         cat = CAT_BY_KEY.get(post.get("category"))
         label = cat["name"] if cat else "리서치 노트"
@@ -623,6 +627,7 @@ POST_SUFFIX_LABEL = [
     ("-pre-us", "미국장 마감 점검"),
     ("-weekly", "주간 결산"),
     ("-oversold-map", "과대낙폭 분석"),
+    ("-breaking-", "속보"),
     ("-special-", "특별 분석"),
 ]
 
