@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>ticker test</title>
+<style>body{background:#091d33;color:#fff;font-family:sans-serif;margin:0}div.tape{margin:10px 0}.lbl{font-size:12px;padding-left:10px}</style>
+</head><body>
+<p class="lbl">A — 현재 설정</p>
+<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"CME_MINI:NQ1!","title":"나스닥 선물"},{"proName":"SP:SPX","title":"S&P 500"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"KRX:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"미 10년물"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+</script></div></div>
+
+<p class="lbl">B — FOREXCOM/TVC 대체</p>
+<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"FOREXCOM:NSXUSD","title":"나스닥100"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"TVC:KOSPI","title":"코스피"},{"proName":"TVC:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"미 10년물"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+</script></div></div>
+
+<p class="lbl">C — NASDAQ:NDX · KRX 그대로</p>
+<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"NASDAQ:NDX","title":"나스닥100"},{"proName":"SP:SPX","title":"S&P 500"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"TVC:US10Y","title":"미 10년물"},{"proName":"FX_IDC:USDKRW","title":"원달러"},{"proName":"BITHUMB:BTCKRW","title":"비트코인(원)"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+</script></div></div>
+
+<p class="lbl">D — 지수 프로바이더별</p>
+<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{"symbols":[{"proName":"OANDA:SPX500USD","title":"S&P500(OANDA)"},{"proName":"CME_MINI:NQ1!","title":"NQ 선물"},{"proName":"KRX:KOSPI","title":"코스피"},{"proName":"KRX:KOSDAQ","title":"코스닥"},{"proName":"TVC:US10Y","title":"US10Y"},{"proName":"BINANCE:BTCUSDT","title":"BTC"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"regular","colorTheme":"dark","locale":"kr"}
+</script></div></div>
+</body></html>
