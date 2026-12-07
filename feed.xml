@@ -6,6 +6,20 @@
   <description>수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)</description>
   <language>ko</language>
   <item>
+    <title>12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-07-market-alerts.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-market-alerts.html</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <description>12월 7일(월) 한국거래소 시장경보를 정리했습니다. 투자경고종목은 드림시큐리티(3,795원)와 엑스게이트(34,000원)가 새로 지정돼 지정 중인 종목이 21개가 됐고, 둘의 최초 해제 판단일은 12월 18일입니다. 단기과열종목은 우선주 10종목이 30분 단위 단일가매매로 거래됐고, 우리넷은 12월 8일 지정 여부를 판단하는 지정예고 상태입니다. 투자주의종목은 12월 7일 하루 17종목이 지정됐고, 사유는 소수계좌 거래집중 12건, 투자경고 지정예고 5건, 종가급변 1건 등입니다. 단계별 매매 제한과 확인된 공시 근거를 함께 정리합니다.</description>
+  </item>
+  <item>
+    <title>12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-07-oversold-map.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-oversold-map.html</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <description>12월 7일 코스피는 0.34%, 코스닥은 0.58% 내리는 데 그쳤지만 거래대금 10억원 이상 732종목 가운데 10% 넘게 빠진 9종목은 전부 코스닥이었습니다. 엑스플러스 −25.51%(1,200원)는 5% 보유자 처분과 소수계좌 매도가 겹친 투매, 하나에어로 −17.16%(6,950원)는 스페이스X 테마 급등분 반납, 에이전트AI −13.74%(2,950원)는 투자경고·관리종목 상태의 과열 되돌림입니다. 낙폭 상위 9개 중 5개는 아직 20일선 위에 있어, 오늘의 하락은 조정이 끝난 자리가 아니라 시작된 자리에 가깝습니다.</description>
+  </item>
+  <item>
     <title>12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</title>
     <link>https://mjs5990-dev.github.io/posts/2026-12-07-aftermarket.html</link>
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-aftermarket.html</guid>
@@ -130,20 +144,6 @@
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-aftermarket.html</guid>
     <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
     <description>12월 3일 코스피는 169.41포인트(3.17%) 오른 5,518.27, 코스닥은 23.93포인트(3.27%) 오른 756.13에 마감했습니다. 11월 4일 이후 처음으로 5,500선 위에서 끝났고 6거래일 연속 상승입니다. 외국인 7,466억·기관 7,321억 순매수, 개인은 2조4,043억 순매도였습니다. 업종은 기계(+7.02%)·건설(+6.31%)·철강금속(+4.73%) 순이었고, 코스닥에는 상한가 15개가 나왔습니다. 20% 이상 오른 종목 가운데 거래대금이 큰 엑스게이트(3,313억)·LG씨엔에스(3,216억)·아이씨티케이(2,412억) 세 종목의 상승 배경과 종가, 수급, 지지·저항 구간을 일봉 차트와 함께 정리합니다.</description>
-  </item>
-  <item>
-    <title>전선 3종목 상한가의 근거와 간밤 미장 연결 — 12월 3일 개장 전 점검</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-03-surge-and-us-link.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-surge-and-us-link.html</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-    <description>12월 2일 코스피·코스닥에서 상한가 9종목이 나왔습니다. 대원전선·선도전기·KBI메탈의 종가와 거래대금, 미국 BAAJA 법안이라는 공통 재료, 이동평균 기준 지지·저항 구간을 정리하고, 12월 2일 미국 세션에서 강했던 헬스케어·유틸리티와 국내 연결 종목을 같은 표에 놓았습니다.</description>
-  </item>
-  <item>
-    <title>보안·로봇·방산 3분기 점검 — 수주잔고와 매출 구조로 본 공개 데이터</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-03-security-robot-defense-q3.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-security-robot-defense-q3.html</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-    <description>안랩·이글루코퍼레이션, 두산로보틱스·레인보우로보틱스, 한화에어로스페이스·LIG D&amp;A·KAI·쎄트렉아이의 2026년 3분기 실적과 수주잔고를 공시·보도 기준으로 나란히 정리했습니다. 매매 판단이 아닌 공개 데이터 기록입니다.</description>
   </item>
 </channel>
 </rss>
