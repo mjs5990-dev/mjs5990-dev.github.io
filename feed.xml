@@ -6,6 +6,13 @@
   <description>수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)</description>
   <language>ko</language>
   <item>
+    <title>12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-07-aftermarket.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-aftermarket.html</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+    <description>12월 7일 코스피는 17.61포인트(0.34%) 내린 5,223.94, 코스닥은 4.12포인트(0.58%) 내린 707.27에 마감했습니다. 1.90% 상승 출발해 장중 5,341.44까지 올랐던 코스피는 오전 10시 5분 5,128.12까지 밀리며 하루에 213.32포인트(4.16%)를 왕복했고, 종가로는 12월 4일 종가(5,241.55)를 되찾지 못했습니다. 외국인 5,892억원·기관 3,040억원 순매도, 개인 14억원 순매도였고 기타법인만 8,917억원을 샀습니다. 장중 20%를 넘었던 종목은 27개였지만 종가에 남은 것은 16개, 상한가는 10개였습니다. 그중 거래대금 1~3위인 지니언스(3,761억)·한국정보인증(2,856억)·한컴위드(2,425억)와, 아홉 번 풀리고 열 번째에 잠긴 아톤(2,370억)의 종가·수급·지지선과 12월 8일 조건부 시나리오를 정리합니다.</description>
+  </item>
+  <item>
     <title>정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</title>
     <link>https://mjs5990-dev.github.io/posts/2026-12-07-premarket.html</link>
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-07-premarket.html</guid>
@@ -137,13 +144,6 @@
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-security-robot-defense-q3.html</guid>
     <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
     <description>안랩·이글루코퍼레이션, 두산로보틱스·레인보우로보틱스, 한화에어로스페이스·LIG D&amp;A·KAI·쎄트렉아이의 2026년 3분기 실적과 수주잔고를 공시·보도 기준으로 나란히 정리했습니다. 매매 판단이 아닌 공개 데이터 기록입니다.</description>
-  </item>
-  <item>
-    <title>11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-03-november-exports.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-03-november-exports.html</guid>
-    <pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-    <description>산업통상부가 12월 1일 발표한 11월 수출입 동향을 품목·지역별로 정리했습니다. 수출은 1,216억달러로 월간 역대 최대, 반도체는 630억달러로 전체의 51.8%를 차지했습니다.</description>
   </item>
 </channel>
 </rss>
