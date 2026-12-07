@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검 | 수급맥</title>
 <meta name="description" content="12월 2일 코스피는 5,348.86으로 5거래일 연속 상승했고, 미국 10년물 금리는 5.08%로 올랐습니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검 | 수급맥">
 <meta property="og:description" content="12월 2일 코스피는 5,348.86으로 5거래일 연속 상승했고, 미국 10년물 금리는 5.08%로 올랐습니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/posts/2026-12-03-market-fomc-week.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="page-post">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html" class="is-active">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html" class="is-active">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -64,13 +84,14 @@
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#한눈에-보는-12월-2일-마감">한눈에 보는 12월 2일 마감</a></li><li class="toc-li"><a href="#1-한국-증시-반도체와-전력기기-두-축으로-올랐다">1. 한국 증시 — 반도체와 전력기기, 두 축으로 올랐다</a></li><li class="toc-li"><a href="#2-미국-증시-ai-랠리-이틀-만에-숨-고르기">2. 미국 증시 — AI 랠리, 이틀 만에 숨 고르기</a></li><li class="toc-li"><a href="#3-미국-금리-10년물-508-커브는-소폭-평탄화">3. 미국 금리 — 10년물 5.08%, 커브는 소폭 평탄화</a></li><li class="toc-li"><a href="#4-유가-호르무즈-해협-리스크가-다시-가격에-들어왔다">4. 유가 — 호르무즈 해협 리스크가 다시 가격에 들어왔다</a></li><li class="toc-li"><a href="#5-12월-fomc-결과는-한국시간-12월-10일-새벽-4시">5. 12월 FOMC — 결과는 한국시간 12월 10일 새벽 4시</a></li><li class="toc-li"><a href="#6-fomc-전에-확인할-지표-세-가지">6. FOMC 전에 확인할 지표 세 가지</a></li><li class="toc-li"><a href="#7-이번-주-체크리스트">7. 이번 주 체크리스트</a></li><li class="toc-li"><a href="#참고-자료">참고 자료</a></li></ol></details>
     
     
     <div class="post-body">
 <p>이 글은 2026년 12월 3일 오전에 작성했습니다. 국내 수치는 12월 2일(수) 정규장 마감, 해외 수치는 같은 날 미국 세션 마감을 기준으로 하며, 모든 숫자 옆에 발표 기관과 발표 시점을 함께 적었습니다. 실시간 시세가 아니므로 이후 변동은 반영되지 않습니다.</p>
 <h2 id="한눈에-보는-12월-2일-마감">한눈에 보는 12월 2일 마감</h2>
 <p class="table-caption">표 1. 2026년 12월 2일 주요 지표 마감</p>
-<div class="table-wrap"><table><thead><tr><th>지표</th><th>마감</th><th>전일 대비</th><th>기준</th></tr></thead><tbody><tr><td>코스피</td><td>5,348.86</td><td>+64.28p (+1.22%)</td><td>정규장 종가</td></tr><tr><td>코스닥</td><td>732.20</td><td>+0.48p (+0.07%)</td><td>정규장 종가</td></tr><tr><td>원/달러</td><td>1,326.2원</td><td>+0.1원</td><td>서울 외환시장 15:30 주간거래 종가</td></tr><tr><td>미국 10년물</td><td>5.08%</td><td>+2.4bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>미국 2년물</td><td>4.86%</td><td>+2.7bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>미국 30년물</td><td>5.427%</td><td>+1.4bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>WTI (1월물)</td><td>86.99달러</td><td>+0.57달러 (+0.67%)</td><td>NYMEX 정산가</td></tr><tr><td>브렌트 (2월물)</td><td>95.33달러</td><td>+0.54달러 (+0.57%)</td><td>ICE 정산가</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>지표</th><th>마감</th><th>전일 대비</th><th>기준</th></tr></thead><tbody><tr><td>코스피</td><td>5,348.86</td><td>+64.28p (+1.22%)</td><td>정규장 종가</td></tr><tr><td>코스닥</td><td>732.20</td><td>+0.48p (+0.07%)</td><td>정규장 종가</td></tr><tr><td>원/달러</td><td>1,326.2원</td><td>+0.1원</td><td>서울 외환시장 15:30 주간거래 종가</td></tr><tr><td>미국 10년물</td><td>5.08%</td><td>+2.4bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>미국 2년물</td><td>4.86%</td><td>+2.7bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>미국 30년물</td><td>5.427%</td><td>+1.4bp</td><td>뉴욕 채권시장 종가</td></tr><tr><td>WTI (1월물)</td><td>86.99달러</td><td>+0.57달러 (+0.67%)</td><td>NYMEX 정산가</td></tr><tr><td>브렌트 (2월물)</td><td>95.33달러</td><td>+0.54달러 (+0.57%)</td><td>ICE 정산가</td></tr></tbody></table></div>
 <h2 id="1-한국-증시-반도체와-전력기기-두-축으로-올랐다">1. 한국 증시 — 반도체와 전력기기, 두 축으로 올랐다</h2>
 <p>코스피는 전 거래일보다 64.28포인트(1.22%) 오른 5,348.86으로 마감했습니다. 장중 고점은 5,461.10으로, 5거래일 연속 상승이었습니다. 코스닥은 732.20으로 0.48포인트(0.07%) 오르는 데 그쳤습니다.</p>
 <p>지수를 끌어올린 것은 반도체 대형주였습니다. 삼성전자는 장중 20만원선을 다시 터치한 뒤 195,500원(+1.19%)에 마감했고, SK하이닉스는 1,291,000원(+2.46%)으로 올랐습니다. SK하이닉스의 거래대금은 4조 7,039억원으로 이날 1위였습니다.</p>
@@ -93,7 +114,7 @@
 <p>시장은 인상 폭을 거의 기정사실로 보고 있습니다. 11월 30일 기준 CME 페드워치의 0.25%p 인상 확률은 95%, 예측시장 칼시는 12월 1일 기준 94%였습니다. 쟁점은 "올리느냐"가 아니라 "얼마나 더 올리느냐"입니다. 9월 점도표의 2026년 말 기준금리 중앙값은 4.1%로, 12월에 0.25%p를 올리면 상단 4.25%(3.75~4.00%에서 4.00~4.25%)가 되어 그 경로가 채워집니다. TD증권은 12월부터 세 차례 연속 인상을 예상한다고 밝혔습니다.</p>
 <h2 id="6-fomc-전에-확인할-지표-세-가지">6. FOMC 전에 확인할 지표 세 가지</h2>
 <p class="table-caption">표 2. 12월 FOMC 전후 발표 일정 (한국시간)</p>
-<div class="table-wrap"><table><thead><tr><th>시점</th><th>발표</th><th>확인할 숫자</th></tr></thead><tbody><tr><td>12월 2일 00:00</td><td>10월 구인·이직 보고서(JOLTS)</td><td>발표 완료. 구인 건수 예상 상회</td></tr><tr><td>12월 4일 22:30</td><td>11월 고용보고서</td><td>비농업 신규 고용, 실업률, 시간당 평균임금</td></tr><tr><td>12월 10일 04:00</td><td>12월 FOMC 성명서·점도표</td><td>금리 결정, 성명서 문구, 2027년 경로</td></tr><tr><td>12월 10일 04:30</td><td>연준 의장 기자회견</td><td>인상 속도와 중단 조건</td></tr><tr><td>12월 10일 22:30</td><td>11월 소비자물가(CPI)</td><td>전월비·전년동월비, 근원 물가</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시점</th><th>발표</th><th>확인할 숫자</th></tr></thead><tbody><tr><td>12월 2일 00:00</td><td>10월 구인·이직 보고서(JOLTS)</td><td>발표 완료. 구인 건수 예상 상회</td></tr><tr><td>12월 4일 22:30</td><td>11월 고용보고서</td><td>비농업 신규 고용, 실업률, 시간당 평균임금</td></tr><tr><td>12월 10일 04:00</td><td>12월 FOMC 성명서·점도표</td><td>금리 결정, 성명서 문구, 2027년 경로</td></tr><tr><td>12월 10일 04:30</td><td>연준 의장 기자회견</td><td>인상 속도와 중단 조건</td></tr><tr><td>12월 10일 22:30</td><td>11월 소비자물가(CPI)</td><td>전월비·전년동월비, 근원 물가</td></tr></tbody></table></div>
 <p>첫째, 12월 4일 고용보고서입니다. 직전 10월 수치는 비농업 신규 고용 +16만 5,000명, 실업률 4.1%였습니다. BLS는 사업체조사의 직전 두 달 추정치를 통상 수정하므로, 11월 수치와 함께 9·10월 수치가 얼마나 바뀌는지도 확인 대상입니다.</p>
 <p>둘째, 12월 10일 새벽의 FOMC 결과입니다. 성명서의 물가 문구가 유지되는지, 점도표 중앙값이 2027년을 어떻게 바꾸는지가 시장이 보는 핵심입니다. 10월 성명서는 "물가상승률은 여전히 높은 수준"이라는 문장을 유지했습니다.</p>
 <p>셋째, 같은 날 밤 11월 CPI입니다. 10월 CPI는 전월 대비 0.4%(근원 0.3%) 상승으로 집계됐고, 전년동월비는 통계 작성 공백으로 공표되지 않았습니다. 11월 CPI에서 전년동월비가 복원되므로, 연준의 2% 목표(정확히는 PCE 기준)와의 거리를 다시 계산할 수 있는 첫 숫자가 됩니다. 참고로 9월 기준 CPI는 전년 대비 3.7%, 근원 2.6%, PCE는 3.6%, 근원 3.1%였습니다.</p>
@@ -107,9 +128,10 @@
       <p>본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
     </div>
     <nav class="postnav" aria-label="글 이동"><a class="postnav-item" href="2026-12-03-november-exports.html"><span>다음 글</span><strong>11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다</strong></a><a class="postnav-item is-prev" href="2026-12-03-intraday-1500.html"><span>이전 글</span><strong>15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다</strong></a></nav>
+    <section class="related" aria-labelledby="rel-title"><div class="related-head"><h2 id="rel-title">관련 리포트</h2><a class="related-more" href="../category/market.html">시장 동향 더 보기 →</a></div><div class="related-grid"><a class="rel-card" href="../posts/2026-12-07-market-alerts.html"><span class="tag tag-market">시장 동향</span><strong>12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</strong><span class="rel-meta">2026.12.07 · 약 8분</span></a><a class="rel-card" href="../posts/2026-12-07-aftermarket.html"><span class="tag tag-market">시장 동향</span><strong>12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</strong><span class="rel-meta">2026.12.07 · 약 18분</span></a><a class="rel-card" href="../posts/2026-12-06-weekly.html"><span class="tag tag-market">시장 동향</span><strong>지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</strong><span class="rel-meta">2026.12.06 · 약 17분</span></a></div></section>
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#한눈에-보는-12월-2일-마감">한눈에 보는 12월 2일 마감</a></li><li><a href="#1-한국-증시-반도체와-전력기기-두-축으로-올랐다">1. 한국 증시 — 반도체와 전력기기, 두 축으로 올랐다</a></li><li><a href="#2-미국-증시-ai-랠리-이틀-만에-숨-고르기">2. 미국 증시 — AI 랠리, 이틀 만에 숨 고르기</a></li><li><a href="#3-미국-금리-10년물-508-커브는-소폭-평탄화">3. 미국 금리 — 10년물 5.08%, 커브는 소폭 평탄화</a></li><li><a href="#4-유가-호르무즈-해협-리스크가-다시-가격에-들어왔다">4. 유가 — 호르무즈 해협 리스크가 다시 가격에 들어왔다</a></li><li><a href="#5-12월-fomc-결과는-한국시간-12월-10일-새벽-4시">5. 12월 FOMC — 결과는 한국시간 12월 10일 새벽 4시</a></li><li><a href="#6-fomc-전에-확인할-지표-세-가지">6. FOMC 전에 확인할 지표 세 가지</a></li><li><a href="#7-이번-주-체크리스트">7. 이번 주 체크리스트</a></li><li><a href="#참고-자료">참고 자료</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#한눈에-보는-12월-2일-마감">한눈에 보는 12월 2일 마감</a></li><li class="toc-li"><a href="#1-한국-증시-반도체와-전력기기-두-축으로-올랐다">1. 한국 증시 — 반도체와 전력기기, 두 축으로 올랐다</a></li><li class="toc-li"><a href="#2-미국-증시-ai-랠리-이틀-만에-숨-고르기">2. 미국 증시 — AI 랠리, 이틀 만에 숨 고르기</a></li><li class="toc-li"><a href="#3-미국-금리-10년물-508-커브는-소폭-평탄화">3. 미국 금리 — 10년물 5.08%, 커브는 소폭 평탄화</a></li><li class="toc-li"><a href="#4-유가-호르무즈-해협-리스크가-다시-가격에-들어왔다">4. 유가 — 호르무즈 해협 리스크가 다시 가격에 들어왔다</a></li><li class="toc-li"><a href="#5-12월-fomc-결과는-한국시간-12월-10일-새벽-4시">5. 12월 FOMC — 결과는 한국시간 12월 10일 새벽 4시</a></li><li class="toc-li"><a href="#6-fomc-전에-확인할-지표-세-가지">6. FOMC 전에 확인할 지표 세 가지</a></li><li class="toc-li"><a href="#7-이번-주-체크리스트">7. 이번 주 체크리스트</a></li><li class="toc-li"><a href="#참고-자료">참고 자료</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -139,5 +161,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다 | 수급맥</title>
 <meta name="description" content="산업통상부가 12월 1일 발표한 11월 수출입 동향을 품목·지역별로 정리했습니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다 | 수급맥">
 <meta property="og:description" content="산업통상부가 12월 1일 발표한 11월 수출입 동향을 품목·지역별로 정리했습니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/posts/2026-12-03-november-exports.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="page-post">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html" class="is-active">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html" class="is-active">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -64,6 +84,7 @@
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#총괄-월간-역대-최대">총괄 — 월간 역대 최대</a></li><li class="toc-li"><a href="#반도체-수출의-절반-사상-최대">반도체 — 수출의 절반, 사상 최대</a></li><li class="toc-li"><a href="#ai-인프라가-만든-세-갈래-수요">AI 인프라가 만든 세 갈래 수요</a></li><li class="toc-li"><a href="#고유가-수출과-수입-양쪽에-남은-흔적">고유가 — 수출과 수입 양쪽에 남은 흔적</a></li><li class="toc-li"><a href="#지역-중국-처음으로-300억-달러">지역 — 중국, 처음으로 300억 달러</a></li><li class="toc-li"><a href="#이-숫자를-볼-때-유의할-점">이 숫자를 볼 때 유의할 점</a></li><li class="toc-li"><a href="#참고-자료">참고 자료</a></li></ol></details>
     <div class="key-box"><p class="key-box-title">핵심 포인트</p><ul><li>11월 수출 <strong>1,216억달러</strong> — 월간 역대 최대</li><li>반도체 <strong>630억달러</strong>, 전체의 <strong>51.8%</strong>로 처음 절반을 넘었다</li><li>고유가가 수입과 수출 양쪽에 흔적을 남겼다</li></ul></div>
     
     <div class="post-body">
@@ -73,7 +94,7 @@
 <p>1~11월 누적 수출은 1조 518억 달러로 사상 처음 1조 달러를 넘었습니다. 누적 수입은 7,082억 달러, 누적 무역수지는 3,436억 달러 흑자입니다. 조업일수를 반영한 일평균 수출은 52억 9,000만 달러로 96.0% 늘며 3개월 연속 50억 달러를 웃돌았습니다.</p>
 <h2 id="반도체-수출의-절반-사상-최대">반도체 — 수출의 절반, 사상 최대</h2>
 <p class="table-caption">표 1. 11월 주요 품목 수출 (억 달러)</p>
-<div class="table-wrap"><table><thead><tr><th>품목</th><th>금액</th><th>전년 동월 대비</th></tr></thead><tbody><tr><td>반도체</td><td>629.8</td><td>+264.9%</td></tr><tr><td>컴퓨터</td><td>71.3</td><td>+410.3%</td></tr><tr><td>자동차</td><td>62.3</td><td>−2.8%</td></tr><tr><td>석유제품</td><td>61.2</td><td>+86.7%</td></tr><tr><td>석유화학</td><td>42.6</td><td>+36.8%</td></tr><tr><td>일반기계</td><td>42.1</td><td>+10.1%</td></tr><tr><td>선박</td><td>25.0</td><td>+34.8%</td></tr><tr><td>철강</td><td>22.4</td><td>+22.8%</td></tr><tr><td>전기기기</td><td>19.6</td><td>+53.0%</td></tr><tr><td>디스플레이</td><td>18.1</td><td>+25.7%</td></tr><tr><td>무선통신기기</td><td>17.6</td><td>+2.4%</td></tr><tr><td>화장품</td><td>14.5</td><td>+52.8%</td></tr><tr><td>농수산식품</td><td>11.9</td><td>+15.2%</td></tr><tr><td>이차전지</td><td>8.2</td><td>+22.7%</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>품목</th><th>금액</th><th>전년 동월 대비</th></tr></thead><tbody><tr><td>반도체</td><td>629.8</td><td>+264.9%</td></tr><tr><td>컴퓨터</td><td>71.3</td><td>+410.3%</td></tr><tr><td>자동차</td><td>62.3</td><td>−2.8%</td></tr><tr><td>석유제품</td><td>61.2</td><td>+86.7%</td></tr><tr><td>석유화학</td><td>42.6</td><td>+36.8%</td></tr><tr><td>일반기계</td><td>42.1</td><td>+10.1%</td></tr><tr><td>선박</td><td>25.0</td><td>+34.8%</td></tr><tr><td>철강</td><td>22.4</td><td>+22.8%</td></tr><tr><td>전기기기</td><td>19.6</td><td>+53.0%</td></tr><tr><td>디스플레이</td><td>18.1</td><td>+25.7%</td></tr><tr><td>무선통신기기</td><td>17.6</td><td>+2.4%</td></tr><tr><td>화장품</td><td>14.5</td><td>+52.8%</td></tr><tr><td>농수산식품</td><td>11.9</td><td>+15.2%</td></tr><tr><td>이차전지</td><td>8.2</td><td>+22.7%</td></tr></tbody></table></div>
 <p>반도체 수출은 629억 8,000만 달러로 전년 동월보다 264.9% 늘었습니다. 종전 최대였던 9월(603억 달러)을 넘어선 역대 최대이며, 3개월 연속 500억 달러를 넘었습니다. 전체 수출에서 차지하는 비중은 10월 48.9%에서 11월 51.8%로 올라 처음으로 절반을 넘었습니다. 1년 전 같은 달(28.4%)과 비교하면 두 배에 가까운 수준입니다.</p>
 <p>산업통상부는 고대역폭메모리(HBM) 수요 확대와 데이터센터용 기업용 SSD(eSSD) 수요 증가로 높은 단가가 이어졌다고 설명했습니다. 메모리 고정가격은 7월 이후 꾸준히 올랐습니다. DDR5 16Gb는 7월 45.0달러에서 11월 51.0달러로, NAND 128Gb는 7월 30.0달러에서 10월 30.6달러까지 오른 뒤 11월 28.2달러로 내렸습니다.</p>
 <p>반도체를 제외한 수출도 35% 증가했습니다. 20대 주력 품목 가운데 17개가 늘었습니다.</p>
@@ -98,9 +119,10 @@
       <p>본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
     </div>
     <nav class="postnav" aria-label="글 이동"><a class="postnav-item" href="2026-12-03-security-robot-defense-q3.html"><span>다음 글</span><strong>보안·로봇·방산 3분기 점검 — 수주잔고와 매출 구조로 본 공개 데이터</strong></a><a class="postnav-item is-prev" href="2026-12-03-market-fomc-week.html"><span>이전 글</span><strong>미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검</strong></a></nav>
+    <section class="related" aria-labelledby="rel-title"><div class="related-head"><h2 id="rel-title">관련 리포트</h2><a class="related-more" href="../category/macro.html">산업·매크로 더 보기 →</a></div><div class="related-grid"><a class="rel-card" href="../posts/2026-12-04-special-fomc-outlook.html"><span class="tag tag-macro">산업·매크로</span><strong>12월 FOMC 전망과 국내 증시 영향 — 12월 10일 새벽 4시, 25bp 인상보다 2027년 점도표가 변수</strong><span class="rel-meta">2026.12.04 · 약 13분</span></a><a class="rel-card" href="../posts/2026-12-08-premarket.html"><span class="tag tag-stock">종목 리서치</span><strong>반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</strong><span class="rel-meta">2026.12.08 · 약 23분</span></a><a class="rel-card" href="../posts/2026-12-07-market-alerts.html"><span class="tag tag-market">시장 동향</span><strong>12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</strong><span class="rel-meta">2026.12.07 · 약 8분</span></a></div></section>
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#총괄-월간-역대-최대">총괄 — 월간 역대 최대</a></li><li><a href="#반도체-수출의-절반-사상-최대">반도체 — 수출의 절반, 사상 최대</a></li><li><a href="#ai-인프라가-만든-세-갈래-수요">AI 인프라가 만든 세 갈래 수요</a></li><li><a href="#고유가-수출과-수입-양쪽에-남은-흔적">고유가 — 수출과 수입 양쪽에 남은 흔적</a></li><li><a href="#지역-중국-처음으로-300억-달러">지역 — 중국, 처음으로 300억 달러</a></li><li><a href="#이-숫자를-볼-때-유의할-점">이 숫자를 볼 때 유의할 점</a></li><li><a href="#참고-자료">참고 자료</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#총괄-월간-역대-최대">총괄 — 월간 역대 최대</a></li><li class="toc-li"><a href="#반도체-수출의-절반-사상-최대">반도체 — 수출의 절반, 사상 최대</a></li><li class="toc-li"><a href="#ai-인프라가-만든-세-갈래-수요">AI 인프라가 만든 세 갈래 수요</a></li><li class="toc-li"><a href="#고유가-수출과-수입-양쪽에-남은-흔적">고유가 — 수출과 수입 양쪽에 남은 흔적</a></li><li class="toc-li"><a href="#지역-중국-처음으로-300억-달러">지역 — 중국, 처음으로 300억 달러</a></li><li class="toc-li"><a href="#이-숫자를-볼-때-유의할-점">이 숫자를 볼 때 유의할 점</a></li><li class="toc-li"><a href="#참고-자료">참고 자료</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -130,5 +152,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

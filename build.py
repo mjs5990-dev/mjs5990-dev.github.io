@@ -208,7 +208,7 @@ def _parse_table(lines, i):
         rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
         i += 1
 
-    parts = ['<div class="table-wrap"><table>', "<thead><tr>"]
+    parts = ['<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table>', "<thead><tr>"]
     for cell in header:
         parts.append("<th>%s</th>" % inline(esc(cell)))
     parts.append("</tr></thead><tbody>")
@@ -251,10 +251,12 @@ def md_to_html(md):
             if not src.startswith(("http://", "https://", "/")):
                 src = REL_IMAGE + src.lstrip("./")
             caption = "<figcaption>%s</figcaption>" % inline(alt) if alt else ""
+            label = esc("이미지 크게 보기" + (": " + m.group(1).strip() if m.group(1).strip() else ""))
             out.append(
                 '<figure class="post-figure"><a class="post-figure-link" href="%s" '
-                'target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy"></a>%s</figure>'
-                % (src, src, alt, caption)
+                'target="_blank" rel="noopener" data-lightbox aria-label="%s"><img src="%s" alt="%s" loading="lazy">'
+                '<span class="figure-zoom" aria-hidden="true">확대</span></a>%s</figure>'
+                % (src, label, src, alt, caption)
             )
             i += 1
             continue
@@ -397,8 +399,15 @@ def key_points_html(post):
 
 LOGO_SVG = (
     '<svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고">'
-    '<rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-    '<path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+    "<defs>"
+    '<linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#12c2ae"/>'
+    '<stop offset="1" stop-color="#1c6fd0"/>'
+    "</linearGradient>"
+    "</defs>"
+    '<rect width="32" height="32" rx="9.5" fill="url(#smMark)"/>'
+    '<path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" '
+    'stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>'
     "</svg>"
 )
 
@@ -415,8 +424,36 @@ def nav_html(rel, active=""):
     return "".join(out)
 
 
+THEME_INIT = """<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>"""
+
+ICON_SUN = (
+    '<svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true">'
+    '<circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/>'
+    '<path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" '
+    'stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+    "</svg>"
+)
+
+ICON_MOON = (
+    '<svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true">'
+    '<path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" '
+    'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+
 def header_html(rel, active=""):
-    return f"""<header class="site-header">
+    return f"""<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="{rel}index.html" aria-label="수급맥 홈">
       {LOGO_SVG}
@@ -425,7 +462,13 @@ def header_html(rel, active=""):
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">{nav_html(rel, active)}</nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴">{nav_html(rel, active)}</nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환">{ICON_SUN}{ICON_MOON}</button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>"""
 
@@ -462,7 +505,17 @@ def footer_html(rel):
 </footer>"""
 
 
-SITE["version"] = str(int(os.path.getmtime(os.path.join(STATIC_DIR, "style.css"))))
+def static_version():
+    """style.css·app.js 중 더 최근에 고친 파일 시각을 캐시 무효화 값으로 쓴다."""
+    stamp = 0
+    for name in ("style.css", "app.js"):
+        path = os.path.join(STATIC_DIR, name)
+        if os.path.exists(path):
+            stamp = max(stamp, int(os.path.getmtime(path)))
+    return str(stamp)
+
+
+SITE["version"] = static_version()
 
 
 def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website"):
@@ -485,6 +538,7 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{THEME_INIT}
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="{esc(SITE["editor"])}">
@@ -495,38 +549,67 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical_url}">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{rel}static/style.css?v={SITE["version"]}">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE["name"])}" href="{rel}feed.xml">
 {extra_head}</head>
 <body class="{body_class}">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
 {header_html(rel, active)}
 <main id="main">
 {body}
 </main>
 {footer_html(rel)}
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="{rel}static/app.js?v={SITE["version"]}" defer></script>
 </body>
 </html>
 """
 
 
-def post_card(post, rel):
+def search_blob(post, cat):
+    """카드의 검색용 텍스트 — 제목·요약·카테고리·핵심 포인트를 한 줄로."""
+    points = re.sub(r"[|*`>#\-]", " ", post.get("key_points") or "")
+    blob = " ".join([post.get("title") or "", post.get("summary") or "", cat["name"], cat["short"], points])
+    return html.escape(re.sub(r"\s+", " ", blob).strip(), quote=True)
+
+
+def post_card(post, rel, extra_class="", is_new=False):
     cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
-    return f"""<article class="card">
+    badge = '<span class="card-new">최신</span>' if is_new else ""
+    return f"""<article class="card{extra_class}" data-cat="{cat["key"]}" data-search="{search_blob(post, cat)}">
   <a class="card-link" href="{rel}posts/{post["slug"]}.html">
-    <div class="card-meta">
-      <span class="tag tag-{cat["key"]}">{cat["name"]}</span>
+    <div class="card-top">
+      <span class="tag tag-{cat["key"]}">{cat["name"]}</span>{badge}
       <time datetime="{post["date"]}">{fmt_date_short(post["date"])}</time>
-      <span class="dot">·</span>
-      <span>약 {reading_time(post["body_text"])}분</span>
     </div>
-    <h2>{esc(post["title"])}</h2>
+    <h2 class="card-title">{esc(post["title"])}</h2>
     <p class="card-summary">{esc(post["summary"])}</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 {reading_time(post["body_text"])}분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>"""
+
+
+def search_html(placeholder="종목명·키워드·제목으로 검색", label="리포트 검색"):
+    return f"""<div class="search-field">
+        <svg class="search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.6 12.6 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="postSearch" class="search-input" placeholder="{esc(placeholder)}" aria-label="{esc(label)}" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>"""
 
 
 # ---------------------------------------------------------------------------
@@ -670,8 +753,8 @@ def post_headline(post):
     return one_line(first or post.get("summary") or title)
 
 
-def now_reading_html(posts):
-    """홈 첫 화면 '지금 읽을 글' — 기준 시각·한 줄 요약·바로가기."""
+def now_card_html(posts):
+    """히어로 오른쪽 '지금 읽을 글' 카드 — 기준 시각·한 줄 요약·바로가기."""
     post, info = latest_post(posts)
     if not post:
         return ""
@@ -679,18 +762,14 @@ def now_reading_html(posts):
     snap_stamp = ((SNAP or {}).get("updated") or "").strip()
     if snap_stamp and snap_stamp > info["stamp"]:
         stamp += " · 장중 스냅샷 %s 갱신" % snap_stamp[11:16]
-    return f"""<section class="now-read" aria-labelledby="now-read-line">
-  <div class="wrap">
-    <a class="now-card" href="posts/{post["slug"]}.html">
+    return f"""<a class="now-card" href="posts/{post["slug"]}.html">
       <span class="now-body">
         <span class="now-flag"><span class="now-dot" aria-hidden="true"></span>지금 읽을 글</span>
         <span class="now-stamp">{esc(stamp)}</span>
         <span class="now-line" id="now-read-line">{esc(post_headline(post))}</span>
       </span>
       <span class="now-cta">최신 글 읽기 <span aria-hidden="true">→</span></span>
-    </a>
-  </div>
-</section>"""
+    </a>"""
 
 
 def oversold_strip(posts):
@@ -1356,46 +1435,80 @@ def livedash_html(posts, by_slug):
 
 
 def build_index(posts):
-    cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
+    card_items = []
+    for idx, post_item in enumerate(posts):
+        card_items.append(
+            post_card(
+                post_item,
+                "",
+                extra_class=" is-featured" if idx == 0 else "",
+                is_new=(idx == 0),
+            )
+        )
+    cards = "\n".join(card_items) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
     by_slug = post_index(posts)
     snap_section = snapshot_html(SNAP)
-    now_section = now_reading_html(posts)
+    now_card = now_card_html(posts)
     live_section = livedash_html(posts, by_slug)
     theme_section = theme_map_html(SNAP, by_slug)
     oversold_section = oversold_strip(posts)
     home_badge = home_badge_html()
     ticker = ticker_html()
-    chips = '<a class="chip is-on" href="index.html">전체</a>' + "".join(
-        '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"]) for c in CATEGORIES
+    chips = '<a class="chip is-on" href="index.html" data-cat="all">전체</a>' + "".join(
+        '<a class="chip" href="category/%s.html" data-cat="%s">%s</a>' % (c["key"], c["key"], c["name"])
+        for c in CATEGORIES
     )
+    latest_short = fmt_date_short(posts[0]["date"]) if posts else "-"
     body = f"""{ticker}
 
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">MARKET ARCHIVE · 공개 데이터 기준</p>
-    <h1>시장의 숫자를, 같은 기준으로.</h1>
-    <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
-    <p class="hero-note">최근 갱신 {fmt_date_short(posts[0]["date"]) if posts else "-"} · 발행 글 {len(posts)}편</p>
-    {home_badge}
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MARKET ARCHIVE · 공개 데이터 기준</p>
+      <h1>시장의 숫자를,<br><span class="hero-em">같은 기준으로.</span></h1>
+      <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-k">최근 갱신</span><span class="stat-v">{latest_short}</span></div>
+        <div class="stat"><span class="stat-k">발행 글</span><span class="stat-v">{len(posts)}편</span></div>
+        <div class="stat"><span class="stat-k">섹션</span><span class="stat-v">{len(CATEGORIES)}개</span></div>
+      </div>
+      {home_badge}
+    </div>
+    <div class="hero-side">
+      {now_card}
+    </div>
   </div>
 </section>
 
-{now_section}
-{theme_section}
-{live_section}
-
 {snap_section}
+
+{theme_section}
+
+{live_section}
 
 {oversold_section}
 
-<section class="listing">
+<section class="listing" id="reports">
   <div class="wrap listing-grid">
     <div class="listing-main">
       <div class="listing-head">
-        <h2>최근 리서치 노트</h2>
+        <div>
+          <h2>리서치 노트</h2>
+          <p class="listing-sub">장전·장중·장후 시황부터 종목·산업·과대낙폭까지 한 곳에서</p>
+        </div>
+      </div>
+      <div class="findbar">
+        {search_html()}
         <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
       </div>
-      {cards}
+      <p class="filter-status" id="filterStatus" aria-live="polite">전체 {len(posts)}편</p>
+      <div class="post-grid" id="postGrid" data-filter-cats="true">
+{cards}
+      </div>
+      <div class="empty-state" id="noResults" hidden>
+        <strong>조건에 맞는 리포트가 없습니다</strong>
+        검색어를 줄이거나 다른 카테고리를 골라 보세요.
+      </div>
     </div>
     <aside class="listing-aside">
       <div class="aside-box">
@@ -1415,7 +1528,7 @@ def build_index(posts):
       </div>
     </aside>
   </div>
-  <div class="wrap">
+  <div class="wrap listing-foot">
     {home_badge}
   </div>
 </section>"""
@@ -1448,8 +1561,18 @@ def build_category(posts, cat):
 </section>
 <section class="listing">
   <div class="wrap listing-narrow">
-    <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
-    {cards}
+    <div class="findbar">
+      {search_html(label=cat["name"] + " 검색")}
+      <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
+    </div>
+    <p class="filter-status" id="filterStatus" aria-live="polite">전체 {len(cat_posts)}편</p>
+    <div class="post-grid" id="postGrid">
+{cards}
+    </div>
+    <div class="empty-state" id="noResults" hidden>
+      <strong>조건에 맞는 리포트가 없습니다</strong>
+      검색어를 줄이거나 다른 카테고리를 골라 보세요.
+    </div>
   </div>
 </section>"""
     return page_html(
@@ -1462,14 +1585,83 @@ def build_category(posts, cat):
     )
 
 
+def toc_parts(body_html):
+    """본문 h2·h3으로 목차를 만든다.
+
+    반환값은 (데스크톱 사이드 목차, 모바일 접이식 목차). h2가 2개 미만이면 둘 다 비운다.
+    현재 섹션 하이라이트는 static/app.js가 스크롤 위치로 처리한다.
+    """
+    heads = re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body_html)
+    items = [
+        (level, hid, strip_tags(text))
+        for level, hid, text in heads
+        if hid and hid != "투자-유의사항" and strip_tags(text).strip()
+    ]
+    if sum(1 for level, _hid, _text in items if level == "2") < 2:
+        return "", ""
+    lis = []
+    for level, hid, text in items:
+        cls = "toc-li is-sub" if level == "3" else "toc-li"
+        lis.append('<li class="%s"><a href="#%s">%s</a></li>' % (cls, hid, esc(text)))
+    list_html = '<ol class="toc-list">%s</ol>' % "".join(lis)
+    aside = (
+        '<aside class="post-toc" aria-label="목차">'
+        '<p class="toc-title">이 글의 목차</p>%s'
+        '<p class="toc-foot"><span id="tocPct">0%%</span> 읽음</p>'
+        "</aside>" % list_html
+    )
+    mobile = (
+        '<details class="toc-mobile" id="tocMobile">'
+        '<summary><span class="toc-mlabel">목차</span>'
+        '<span class="toc-current" id="tocCurrent">이 글의 목차</span>'
+        '<span class="toc-chev" aria-hidden="true"></span></summary>'
+        "%s</details>" % list_html
+    )
+    return aside, mobile
+
+
 def toc_html(body_html):
-    """본문 h2 제목으로 목차를 만든다. 3개 미만이면 목차를 생략한다."""
-    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
-    heads = [(hid, strip_tags(text)) for hid, text in heads if hid != "투자-유의사항"]
-    if len(heads) < 3:
+    return toc_parts(body_html)[0]
+
+
+def related_html(post, posts, rel="../"):
+    """글 하단 관련 리포트 — 같은 카테고리 최신순, 부족하면 최신 글에서 보충."""
+    same = [p for p in posts if p["category"] == post["category"] and p["slug"] != post["slug"]]
+    picks = same[:3]
+    if len(picks) < 3:
+        used = {p["slug"] for p in picks} | {post["slug"]}
+        for p in posts:
+            if len(picks) >= 3:
+                break
+            if p["slug"] in used:
+                continue
+            picks.append(p)
+            used.add(p["slug"])
+    if not picks:
         return ""
-    items = "".join('<li><a href="#%s">%s</a></li>' % (hid, esc(text)) for hid, text in heads)
-    return '<aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol>%s</ol></aside>' % items
+    cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
+    cards = "".join(
+        '<a class="rel-card" href="{rel}posts/{slug}.html">'
+        '<span class="tag tag-{ckey}">{cname}</span>'
+        "<strong>{title}</strong>"
+        '<span class="rel-meta">{date} · 약 {minutes}분</span></a>'.format(
+            rel=rel,
+            slug=p["slug"],
+            ckey=CAT_BY_KEY.get(p["category"], CATEGORIES[0])["key"],
+            cname=CAT_BY_KEY.get(p["category"], CATEGORIES[0])["name"],
+            title=esc(p["title"]),
+            date=fmt_date_short(p["date"]),
+            minutes=reading_time(p["body_text"]),
+        )
+        for p in picks
+    )
+    return (
+        '<section class="related" aria-labelledby="rel-title">'
+        '<div class="related-head"><h2 id="rel-title">관련 리포트</h2>'
+        '<a class="related-more" href="%scategory/%s.html">%s 더 보기 →</a></div>'
+        '<div class="related-grid">%s</div></section>'
+        % (rel, cat["key"], esc(cat["name"]), cards)
+    )
 
 
 def build_posts(posts):
@@ -1479,8 +1671,9 @@ def build_posts(posts):
         cat = CAT_BY_KEY.get(post["category"], CATEGORIES[0])
         older = posts[idx + 1] if idx + 1 < len(posts) else None
         newer = posts[idx - 1] if idx - 1 >= 0 else None
-        toc = toc_html(post["body_html"])
+        toc, toc_mobile = toc_parts(post["body_html"])
         followup = followup_html(post, days)
+        related = related_html(post, posts)
 
         nav = []
         if newer:
@@ -1516,6 +1709,7 @@ def build_posts(posts):
       </div>
       {post_badge_html(post)}
     </header>
+    {toc_mobile}
     {key_points_html(post)}
     {followup}
     <div class="post-body">
@@ -1526,6 +1720,7 @@ def build_posts(posts):
       <p>{esc(DISCLAIMER)}</p>
     </div>
     {nav_html_block}
+    {related}
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
    {toc}
@@ -1548,7 +1743,7 @@ def build_posts(posts):
 def build_pages(pages):
     files = []
     for page in pages:
-        toc = toc_html(page["body_html"])
+        toc, toc_mobile = toc_parts(page["body_html"])
         body = f"""<article class="post">
   <div class="wrap post-layout">
    <div class="post-main">
@@ -1558,6 +1753,7 @@ def build_pages(pages):
       <p class="post-lede">{esc(page["lede"] or page["summary"])}</p>
       <div class="post-meta"><span>최종 정리 {fmt_date(page["updated"] or page["date"])}</span></div>
     </header>
+    {toc_mobile}
     <div class="post-body">
 {page["body_html"].replace(REL_IMAGE, "")}
     </div>

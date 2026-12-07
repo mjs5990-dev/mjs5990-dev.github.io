@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝 | 수급맥</title>
 <meta name="description" content="12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝 | 수급맥">
 <meta property="og:description" content="12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/posts/2026-12-04-intraday-1330.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="page-post">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -64,6 +84,7 @@
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#5682에서-5379로-오전에-올린-것보다-더-내려왔다">5,682에서 5,379로 — 오전에 올린 것보다 더 내려왔다</a></li><li class="toc-li"><a href="#원인은-반도체-업황이-아니라-오픈ai였다">원인은 반도체 업황이 아니라 오픈AI였다</a></li><li class="toc-li"><a href="#수급-외국인이-6거래일-만에-돌아섰다">수급 — 외국인이 6거래일 만에 돌아섰다</a></li><li class="toc-li"><a href="#주도-섹터-1-통신서비스-오른-업종-셋-중-하나">주도 섹터 1 — 통신서비스, 오른 업종 셋 중 하나</a></li><li class="toc-li"><a href="#주도-섹터-2-양자보안-코스닥이-무너지는-날-유일하게-남은-테마">주도 섹터 2 — 양자보안, 코스닥이 무너지는 날 유일하게 남은 테마</a></li><li class="toc-li"><a href="#주도-섹터-3-고속터미널-재개발과-부산-국비-테마성-역주행">주도 섹터 3 — 고속터미널 재개발과 부산 국비, 테마성 역주행</a></li><li class="toc-li"><a href="#지수를-끌어내린-쪽-반도체-대형주">지수를 끌어내린 쪽 — 반도체 대형주</a></li><li class="toc-li"><a href="#11시-30분-시황에서-달라진-것">11시 30분 시황에서 달라진 것</a></li><li class="toc-li"><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol></details>
     <div class="key-box"><p class="key-box-title">핵심 포인트</p><ul><li>코스피 <strong>5,379.60(−2.51%)</strong>, 오전 고점 5,682.55(+2.98%) → 13:11 5,345선(−3.13%), <strong>고점 대비 −303p(−5.3%)</strong>. 상승 143 · <strong>하락 738</strong></li><li>외국인 <strong>−6,986억 순매도(6거래일 만에 전환)</strong>, 기관 <strong>+7,541억</strong>(연기금 +3,432·금융투자 +4,418), 개인 −7,733억, 기타법인 +7,273억</li><li>코스닥 <strong>727.52(−3.78%)</strong>. 오른 업종은 통신(+1.65%)·섬유의복(+1.02%)·의료정밀(+0.98%) 셋뿐, 코스닥은 <strong>양자보안 테마(+15.99%)</strong>만 남았다</li></ul></div>
     <div class="followup">
   <p class="followup-text">이 글은 <strong>13:30 기준</strong> 기록입니다 · 같은 날 최신 흐름 보기</p>
@@ -75,7 +96,7 @@
 <h2 id="5682에서-5379로-오전에-올린-것보다-더-내려왔다">5,682에서 5,379로 — 오전에 올린 것보다 더 내려왔다</h2>
 <p>12월 4일 장은 오전과 오후가 완전히 다른 날이 됐습니다. 코스피는 12월 3일 종가(5,518.27)에서 5,619.51(+1.83%)로 출발해 오전 11시 전후 <strong>5,682.55(+2.98%)</strong>까지 올랐습니다. 7거래일째 상승 흐름이었습니다. 그리고 11시 42분 하락 전환했습니다. 13시 11분에는 <strong>3.13% 내린 5,345선</strong>까지 밀렸고, 13시 30~33분 현재 5,379.60(−2.51%)입니다. 고점에서 302.95포인트, 5.33%를 돌려준 셈입니다.</p>
 <p class="table-caption">표 1. 12월 4일 오전~오후 지수 흐름</p>
-<div class="table-wrap"><table><thead><tr><th>시각</th><th>코스피</th><th>등락률</th><th>코스닥</th><th>등락률</th></tr></thead><tbody><tr><td>09:01</td><td>5,619.51</td><td>+1.83%</td><td>758.77</td><td>+0.35%</td></tr><tr><td>11:06</td><td>5,657.44</td><td>+2.52%</td><td>756.51</td><td>+0.05%</td></tr><tr><td>11:30</td><td>5,560.19</td><td>+0.76%</td><td>743.85</td><td>−1.63%</td></tr><tr><td>11:42</td><td>하락 전환</td><td>—</td><td>—</td><td>—</td></tr><tr><td>12:04</td><td>5,438.84</td><td>−1.44%</td><td>731.86</td><td>−3.21%</td></tr><tr><td>12:39</td><td>5,397.76</td><td>−2.18%</td><td>730.45</td><td>−3.40%</td></tr><tr><td>12:55</td><td>5,373.63</td><td>−2.62%</td><td>725.72</td><td>−4.02%</td></tr><tr><td>13:00</td><td>5,370.34</td><td>−2.68%</td><td>726.39</td><td>−3.93%</td></tr><tr><td>13:11</td><td>5,345선</td><td>−3.13%</td><td>—</td><td>—</td></tr><tr><td>13:30</td><td>5,381.34</td><td>−2.48%</td><td>727.04</td><td>−3.85%</td></tr><tr><td>13:33</td><td>5,379.60</td><td>−2.51%</td><td>727.52</td><td>−3.78%</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시각</th><th>코스피</th><th>등락률</th><th>코스닥</th><th>등락률</th></tr></thead><tbody><tr><td>09:01</td><td>5,619.51</td><td>+1.83%</td><td>758.77</td><td>+0.35%</td></tr><tr><td>11:06</td><td>5,657.44</td><td>+2.52%</td><td>756.51</td><td>+0.05%</td></tr><tr><td>11:30</td><td>5,560.19</td><td>+0.76%</td><td>743.85</td><td>−1.63%</td></tr><tr><td>11:42</td><td>하락 전환</td><td>—</td><td>—</td><td>—</td></tr><tr><td>12:04</td><td>5,438.84</td><td>−1.44%</td><td>731.86</td><td>−3.21%</td></tr><tr><td>12:39</td><td>5,397.76</td><td>−2.18%</td><td>730.45</td><td>−3.40%</td></tr><tr><td>12:55</td><td>5,373.63</td><td>−2.62%</td><td>725.72</td><td>−4.02%</td></tr><tr><td>13:00</td><td>5,370.34</td><td>−2.68%</td><td>726.39</td><td>−3.93%</td></tr><tr><td>13:11</td><td>5,345선</td><td>−3.13%</td><td>—</td><td>—</td></tr><tr><td>13:30</td><td>5,381.34</td><td>−2.48%</td><td>727.04</td><td>−3.85%</td></tr><tr><td>13:33</td><td>5,379.60</td><td>−2.51%</td><td>727.52</td><td>−3.78%</td></tr></tbody></table></div>
 <p>오전 11시 30분 글에서 짚었던 "지수는 오르는데 종목은 빠진다"가 오후에는 "지수까지 빠진다"로 바뀌었습니다. 13시 28분 코스피는 <strong>상승 143 · 보합 28 · 하락 738</strong>(총 909종목)입니다. 상승 종목 비중이 15.7%입니다. 11시 34분 상승 272·하락 587이었던 것이 두 시간 만에 143·738이 됐습니다. 코스피200은 833.68(−2.80%, 13:00)으로 코스피보다 더 빠졌고, 코스피200 선물은 835.45(−2.74%, 13:34)입니다. 12시 25분 기준 프로그램 매매는 코스피 −3,543억원, 코스닥 −384억원으로 순매도였고, 코스피200 선물 미결제약정은 2,644계약 줄었습니다.</p>
 <h2 id="원인은-반도체-업황이-아니라-오픈ai였다">원인은 반도체 업황이 아니라 오픈AI였다</h2>
 <p>오전까지 지수를 밀어 올린 재료(골드만삭스의 마이크론 투자의견 상향, 필라델피아 반도체지수 +3.90%)는 그대로였습니다. 방향을 바꾼 것은 미국 월스트리트저널(WSJ) 보도입니다.</p>
@@ -85,7 +106,7 @@
 <h2 id="수급-외국인이-6거래일-만에-돌아섰다">수급 — 외국인이 6거래일 만에 돌아섰다</h2>
 <p>오늘 오후 수급의 핵심은 외국인의 방향 전환입니다.</p>
 <p class="table-caption">표 2. 코스피 투자자별 순매수 (억원)</p>
-<div class="table-wrap"><table><thead><tr><th>시각·출처</th><th>외국인</th><th>기관</th><th>개인</th><th>기타법인</th></tr></thead><tbody><tr><td>11:13 (연합뉴스)</td><td>+7,010</td><td>−1,830</td><td>−7,650</td><td>—</td></tr><tr><td>11:20 (다음금융)</td><td>+6,242</td><td>−1,377</td><td>−8,150</td><td>+3,285</td></tr><tr><td>13:24 (다음금융)</td><td>−7,112</td><td>+7,397</td><td>−7,559</td><td>+7,273</td></tr><tr><td>13:28 (핀지)</td><td>−6,591</td><td>+7,612</td><td>−7,869</td><td>—</td></tr><tr><td>13:30 (서울경제)</td><td>−6,986</td><td>+7,541</td><td>−7,733</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시각·출처</th><th>외국인</th><th>기관</th><th>개인</th><th>기타법인</th></tr></thead><tbody><tr><td>11:13 (연합뉴스)</td><td>+7,010</td><td>−1,830</td><td>−7,650</td><td>—</td></tr><tr><td>11:20 (다음금융)</td><td>+6,242</td><td>−1,377</td><td>−8,150</td><td>+3,285</td></tr><tr><td>13:24 (다음금융)</td><td>−7,112</td><td>+7,397</td><td>−7,559</td><td>+7,273</td></tr><tr><td>13:28 (핀지)</td><td>−6,591</td><td>+7,612</td><td>−7,869</td><td>—</td></tr><tr><td>13:30 (서울경제)</td><td>−6,986</td><td>+7,541</td><td>−7,733</td><td>—</td></tr></tbody></table></div>
 <p>두 시간 사이 외국인은 <strong>+6,242억원에서 −6,986억원으로 1조3,000억원 이상 방향을 바꿨습니다.</strong> 6거래일 연속이던 순매수가 오늘로 끝났고, 이 기간 누적 순매수는 7조원을 넘었습니다. 오전 글에서 "외국인이 산 물량을 개인이 판 셈"이라고 적었는데, 오후에는 외국인까지 같은쪽으로 돌아선 것입니다.</p>
 <p>기관은 반대로 <strong>−1,377억원에서 +7,541억원으로 순매수 전환</strong>했습니다. 13시 24분 내역은 금융투자 +4,418억원, 연기금 +3,432억원, 보험 −104억원, 투신 −256억원, 사모 −149억원, 은행 +13억원, 기타금융 +43억원입니다. 증권과 연기금이 동시에 산 것이 오전과 다른 점입니다. 기타법인도 +3,285억원에서 <strong>+7,273억원</strong>으로 늘었습니다. SK하이닉스의 자사주 장내매수분이 포함된 것으로 보도됐습니다(머니투데이 12:39 기준 기타법인 +5,101억원). 개인은 −7,733억원으로 오전(−8,150억원)과 비슷한 규모의 매도를 유지했습니다.</p>
 <p>코스닥은 방향이 다릅니다. 13시 28분 <strong>외국인 +130억원, 기관 −2,543억원, 개인 +2,535억원</strong>입니다. 지수가 −3.8% 빠지는 동안 개인과 외국인이 사고 기관이 판 구도입니다.</p>
@@ -93,13 +114,13 @@
 <h2 id="주도-섹터-1-통신서비스-오른-업종-셋-중-하나">주도 섹터 1 — 통신서비스, 오른 업종 셋 중 하나</h2>
 <p>오후 1시 30분 코스피에서 오른 업종은 <strong>통신(+1.65%), 섬유·의복(+1.02%), 의료·정밀기기(+0.98%)</strong> 셋뿐입니다. 그중 규모가 있는 곳은 통신입니다.</p>
 <p class="table-caption">표 3. 통신서비스 3사 (13:13~13:35)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>장중 고가</th><th>거래대금</th></tr></thead><tbody><tr><td>SK텔레콤</td><td>71,600~72,200원</td><td>+0.70~1.55%</td><td>76,900원 (+8.16%)</td><td>1,198~1,234억</td></tr><tr><td>KT</td><td>44,800원</td><td>+1.82%</td><td>45,400원 (+2.95%)</td><td>약 246억</td></tr><tr><td>LG유플러스</td><td>14,820원</td><td>+1.37%</td><td>15,250원 (+4.99%)</td><td>약 119억</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>장중 고가</th><th>거래대금</th></tr></thead><tbody><tr><td>SK텔레콤</td><td>71,600~72,200원</td><td>+0.70~1.55%</td><td>76,900원 (+8.16%)</td><td>1,198~1,234억</td></tr><tr><td>KT</td><td>44,800원</td><td>+1.82%</td><td>45,400원 (+2.95%)</td><td>약 246억</td></tr><tr><td>LG유플러스</td><td>14,820원</td><td>+1.37%</td><td>15,250원 (+4.99%)</td><td>약 119억</td></tr></tbody></table></div>
 <p>재료는 하나증권 김홍식 연구원의 4일 보고서입니다. 미국이 지난해 7월 OBBBA 법안 이후 대규모 주파수 경매를 진행·예고했고, 미국과 일본이 각각 올해 8월과 12월 이동통신 요금을 올렸습니다. 국내도 5G 주파수 총량이 적어 경매 가능성이 있고, 설비투자 부담을 고려하면 5G 요금 인상 여지가 있다는 논리입니다. 스페이스X의 지상망 투자와 AI 기지국(Massive MIMO) 도입도 장비 수요로 연결됩니다. 서비스 업종 투자 매력도는 <strong>SK텔레콤 &gt; LG유플러스 &gt; KT</strong> 순으로 제시됐고, SK텔레콤은 세후 배당수익률 5%의 하방 경직성이 근거로 꼽혔습니다.</p>
 <p><strong>다만 아침에 산 사람은 물렸습니다.</strong> SK텔레콤은 75,400원(+6.05%)에 시가를 형성해 76,900원(+8.16%)까지 갔다가 71,600~72,200원으로 내려왔습니다. 하루 변동 폭이 8%포인트에 가깝습니다. 통신장비는 아예 반대로 움직였습니다. RFHIC −9.96%(66,900원, 13:11), 케이엠더블유 −9.55%(22,250원, 13:35), 서진시스템 −8.72%, 인텔리안테크 −7.95%입니다. <strong>요금 인상·배당이라는 서비스 논리와, 설비투자 집행이라는 장비 논리가 같은 날 정반대로 평가된 것</strong>입니다.</p>
 <h2 id="주도-섹터-2-양자보안-코스닥이-무너지는-날-유일하게-남은-테마">주도 섹터 2 — 양자보안, 코스닥이 무너지는 날 유일하게 남은 테마</h2>
 <p>코스닥이 −3.8% 빠진 날, 양자보안 테마는 <strong>+15.99%</strong>입니다(핀지 13:00 강세 테마). 코스닥 시가총액 상위 100종목 중 상승은 8개뿐인데(12:50 기준), 그 안에 이 테마 종목이 들어 있습니다.</p>
 <p class="table-caption">표 4. 양자보안·보안 (13:15~13:32)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>엑스게이트</td><td>31,900~31,950원</td><td>+23.4~23.6%</td><td>4,388억 (코스닥 1위)</td></tr><tr><td>신성델타테크</td><td>42,500원</td><td>+29.97% (상한가)</td><td>1,317억</td></tr><tr><td>아우토크립트</td><td>7,680→7,860원</td><td>+26.94% → +29.92% (13:27 상한가)</td><td>—</td></tr><tr><td>파워로직스</td><td>3,615원</td><td>+27.29%</td><td>253억</td></tr><tr><td>라닉스</td><td>1,738원</td><td>+29.99% (상한가)</td><td>—</td></tr><tr><td>파수AI</td><td>9,920원</td><td>+16.43%</td><td>—</td></tr><tr><td>한컴위드</td><td>6,000원대</td><td>+10.65%</td><td>687억</td></tr><tr><td>케이씨에스</td><td>—</td><td>+3.75%</td><td>878억</td></tr><tr><td>한화비전</td><td>45,300~45,750원</td><td>+5.1~6.2%</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>엑스게이트</td><td>31,900~31,950원</td><td>+23.4~23.6%</td><td>4,388억 (코스닥 1위)</td></tr><tr><td>신성델타테크</td><td>42,500원</td><td>+29.97% (상한가)</td><td>1,317억</td></tr><tr><td>아우토크립트</td><td>7,680→7,860원</td><td>+26.94% → +29.92% (13:27 상한가)</td><td>—</td></tr><tr><td>파워로직스</td><td>3,615원</td><td>+27.29%</td><td>253억</td></tr><tr><td>라닉스</td><td>1,738원</td><td>+29.99% (상한가)</td><td>—</td></tr><tr><td>파수AI</td><td>9,920원</td><td>+16.43%</td><td>—</td></tr><tr><td>한컴위드</td><td>6,000원대</td><td>+10.65%</td><td>687억</td></tr><tr><td>케이씨에스</td><td>—</td><td>+3.75%</td><td>878억</td></tr><tr><td>한화비전</td><td>45,300~45,750원</td><td>+5.1~6.2%</td><td>—</td></tr></tbody></table></div>
 <p>재료는 2일(현지시간) 미국 국가안보국(NSA)·사이버안보·인프라보안국(CISA)·백악관 국가사이버국(ONCD)의 공동성명입니다. AI 기업들이 현행 암호체계의 보안에 영향을 미치는 발견을 전달했다며 <strong>국가안보 시스템의 양자내성암호(PQC) 전환을 즉시 가속화</strong>하라고 권고했습니다. 오픈AI·앤트로픽·구글·마이크로소프트·애플·아마존·오라클·클라우드플레어 등 8개사도 공동성명으로 PQC 전환을 지지했고, 앤트로픽은 자사 모델 클로드로 암호 기술의 이론적 약점을 찾아냈다고 밝혔습니다.</p>
 <p>종목별로는 엑스게이트가 전날 상한가에 이어 이날도 장 초반 상한가(33,600원)까지 갔다가 31,900원대로 내려왔습니다. 52주 최고가가 33,600원이니 장중 신고가를 다시 쓴 뒤 되돌린 것입니다. 거래대금 4,388억원은 코스닥 1위입니다. 아우토크립트는 13시 27분 상한가(7,860원)에 새로 진입했고, 신성델타테크·라닉스·파인텍·비츠로시스·퀀텀레일·서울전자통신 등이 상한가에 남아 있습니다. <strong>오전에 상한가를 놓쳤던 대장주가 오후에 다시 붙는 동안, 테마 안에서도 순환매가 이어졌습니다.</strong></p>
 <p>같은 보안 계열에서도 갈렸습니다. 케이씨에스는 +3.75%로 상승폭을 크게 줄였고, 케이사인은 −1.84%로 밀렸습니다. 한화비전(CCTV·영상보안)이 +5~6%로 테마에 합류한 반면, 전날 급등했던 종목 중에는 차익 매물을 받은 곳도 있습니다.</p>
@@ -107,19 +128,19 @@
 <h2 id="주도-섹터-3-고속터미널-재개발과-부산-국비-테마성-역주행">주도 섹터 3 — 고속터미널 재개발과 부산 국비, 테마성 역주행</h2>
 <p>지수가 −2.5%인 날 두 자릿수로 오른 종목군이 따로 있습니다.</p>
 <p class="table-caption">표 5. 테마성 급등 (13:27~13:28)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>비고</th></tr></thead><tbody><tr><td>부산산업</td><td>50,800원</td><td>+29.76% (상한가)</td><td>10:35 49,200원 포착 → 상한가</td></tr><tr><td>동양고속</td><td>43,000~43,750원</td><td>+15.4~17.5%</td><td>서울고속버스터미널 지분 0.17%</td></tr><tr><td>천일고속</td><td>228,500~230,000원</td><td>+14.7~15.4%</td><td>터미널 지분 16.67% 2대주주</td></tr><tr><td>고려제강</td><td>16,410원</td><td>+8.39%</td><td>—</td></tr><tr><td>고려아연</td><td>—</td><td>+4.71%</td><td>—</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>비고</th></tr></thead><tbody><tr><td>부산산업</td><td>50,800원</td><td>+29.76% (상한가)</td><td>10:35 49,200원 포착 → 상한가</td></tr><tr><td>동양고속</td><td>43,000~43,750원</td><td>+15.4~17.5%</td><td>서울고속버스터미널 지분 0.17%</td></tr><tr><td>천일고속</td><td>228,500~230,000원</td><td>+14.7~15.4%</td><td>터미널 지분 16.67% 2대주주</td></tr><tr><td>고려제강</td><td>16,410원</td><td>+8.39%</td><td>—</td></tr><tr><td>고려아연</td><td>—</td><td>+4.71%</td><td>—</td></tr></tbody></table></div>
 <p>부산산업은 부산시가 2027년도 정부 예산에서 역대 최대인 <strong>11조383억원</strong>의 국비를 확보하고, 가덕도신공항에 정부안보다 100억원 증액된 <strong>4,411억원</strong>이 책정됐다는 소식으로 상한가입니다. 레미콘·콘크리트침목·세그멘트를 공급하는 지역 건자재 업체입니다. 다만 시가총액 480억원 수준의 소형주라 거래대금이 크지 않고, 등락 폭이 수급에 따라 커질 수 있습니다.</p>
 <p>천일고속·동양고속은 <strong>서울고속버스터미널 부지 복합개발</strong> 테마입니다. 서울시가 신세계센트럴시티·서울고속버스터미널과 사전협상을 진행 중이고, 터미널을 지하화한 뒤 지상에 60층 안팎 복합시설을 짓는 구상입니다. <strong>오늘 이 급등을 설명할 새 공시나 발표는 확인되지 않습니다.</strong> 이 테마는 10월과 11월에도 상한가와 급락을 반복했습니다. 천일고속은 최대주주·특수관계인 지분이 85%를 넘어 유통 물량이 적고, 동양고속의 터미널 지분은 0.17%에 불과합니다. 기대가 아니라 수급으로 움직이는 구간이라는 뜻입니다.</p>
 <h2 id="지수를-끌어내린-쪽-반도체-대형주">지수를 끌어내린 쪽 — 반도체 대형주</h2>
 <p>오전까지 지수를 밀어 올린 두 종목이 오후에는 지수를 끌어내렸습니다.</p>
 <p class="table-caption">표 6. 반도체·대형주 (13:32)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>장중 고가</th><th>거래대금</th></tr></thead><tbody><tr><td>SK하이닉스</td><td>1,297,000원</td><td>−2.99%</td><td>1,431,000원 (+7.03%)</td><td>8조 7,200억</td></tr><tr><td>삼성전자</td><td>194,600원</td><td>−3.18%</td><td>212,000원 (+4.48%)</td><td>5조 7,400억</td></tr><tr><td>삼성전기</td><td>1,007,000원</td><td>−5.00%</td><td>—</td><td>2조 1,000억</td></tr><tr><td>삼성전자우</td><td>161,700원</td><td>−1.94%</td><td>—</td><td>7,329억</td></tr><tr><td>SK스퀘어</td><td>823,000원</td><td>−3.29%</td><td>888,000원</td><td>6,820억</td></tr><tr><td>LG씨엔에스</td><td>84,800원</td><td>−6.61%</td><td>—</td><td>4,743억</td></tr><tr><td>두산에너빌리티</td><td>50,900원</td><td>−6.95%</td><td>—</td><td>4,467억</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>장중 고가</th><th>거래대금</th></tr></thead><tbody><tr><td>SK하이닉스</td><td>1,297,000원</td><td>−2.99%</td><td>1,431,000원 (+7.03%)</td><td>8조 7,200억</td></tr><tr><td>삼성전자</td><td>194,600원</td><td>−3.18%</td><td>212,000원 (+4.48%)</td><td>5조 7,400억</td></tr><tr><td>삼성전기</td><td>1,007,000원</td><td>−5.00%</td><td>—</td><td>2조 1,000억</td></tr><tr><td>삼성전자우</td><td>161,700원</td><td>−1.94%</td><td>—</td><td>7,329억</td></tr><tr><td>SK스퀘어</td><td>823,000원</td><td>−3.29%</td><td>888,000원</td><td>6,820억</td></tr><tr><td>LG씨엔에스</td><td>84,800원</td><td>−6.61%</td><td>—</td><td>4,743억</td></tr><tr><td>두산에너빌리티</td><td>50,900원</td><td>−6.95%</td><td>—</td><td>4,467억</td></tr></tbody></table></div>
 <p>SK하이닉스는 1,431,000원(+7.03%)까지 올랐다가 1,277,000원까지 밀렸고, 13시 32분 1,297,000원입니다. 하루 변동 폭이 12%에 가깝습니다. 시가총액은 904조원으로, 12월 3일 1,000조원 탈환을 눈앞에 뒀던 것에서 다시 멀어졌습니다. 삼성전자는 20만원 아래(194,600원)로 내려왔습니다. 두 종목 거래대금만 14조4,600억원입니다.</p>
 <p>업종도 반도체·기계 쪽이 약했습니다. 오후 1시 30분 <strong>기계 −5.06%, 증권 −3.25%, 전기·전자 −3.17%</strong>입니다. 두산에너빌리티 −6.95%, LG씨엔에스 −6.61%처럼 전날 강했던 전력·건설·IT서비스가 차익 대상이 됐습니다. 현대차는 −1.79%(275,000원, 12:52)로, 광주 자율주행 실증 차량의 임시운행허가가 주행평가 부적합으로 지연됐다는 보도가 나온 가운데 약세였습니다.</p>
 <p>코스닥 대형주도 함께 밀렸습니다. 레인보우로보틱스 −11.91%(525,000원), 로보티즈 −9.62%, 알테오젠 −5.11%, 에코프로비엠 −4.51%, 에코프로 −4.13%입니다. 한 달 새 70% 넘게 오른 로봇주가 차익 매물을 맞은 것이 코스닥 낙폭의 큰 부분입니다.</p>
 <h2 id="11시-30분-시황에서-달라진-것">11시 30분 시황에서 달라진 것</h2>
 <p class="table-caption">표 7. 11:30~11:34 대비 13:28~13:33</p>
-<div class="table-wrap"><table><thead><tr><th>항목</th><th>11:30~11:34</th><th>13:28~13:33</th><th>변화</th></tr></thead><tbody><tr><td>코스피</td><td>5,563.37 (+0.82%)</td><td>5,379.60 (−2.51%)</td><td>−183.8p</td></tr><tr><td>코스닥</td><td>743.32 (−1.69%)</td><td>727.52 (−3.78%)</td><td>−15.8p</td></tr><tr><td>코스피200</td><td>866.73 (+1.05%)</td><td>833.68 (−2.80%)</td><td>−33.1p</td></tr><tr><td>시장 폭(코스피)</td><td>상승 272 / 하락 587</td><td>상승 143 / 하락 738</td><td>악화</td></tr><tr><td>SK하이닉스</td><td>1,378,000원 (+3.07%)</td><td>1,297,000원 (−2.99%)</td><td>−5.9%</td></tr><tr><td>삼성전자</td><td>204,250원 (+1.62%)</td><td>194,600원 (−3.18%)</td><td>−4.7%</td></tr><tr><td>삼성전기</td><td>−1.70%</td><td>−5.00%</td><td>낙폭 확대</td></tr><tr><td>외국인(코스피)</td><td>+6,242억</td><td>−6,986억</td><td>순매도 전환</td></tr><tr><td>기관(코스피)</td><td>−1,377억</td><td>+7,541억</td><td>순매수 전환</td></tr><tr><td>개인(코스피)</td><td>−8,150억</td><td>−7,733억</td><td>유지</td></tr><tr><td>엑스게이트</td><td>+19.0%</td><td>+23.6%</td><td>상승 확대</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>항목</th><th>11:30~11:34</th><th>13:28~13:33</th><th>변화</th></tr></thead><tbody><tr><td>코스피</td><td>5,563.37 (+0.82%)</td><td>5,379.60 (−2.51%)</td><td>−183.8p</td></tr><tr><td>코스닥</td><td>743.32 (−1.69%)</td><td>727.52 (−3.78%)</td><td>−15.8p</td></tr><tr><td>코스피200</td><td>866.73 (+1.05%)</td><td>833.68 (−2.80%)</td><td>−33.1p</td></tr><tr><td>시장 폭(코스피)</td><td>상승 272 / 하락 587</td><td>상승 143 / 하락 738</td><td>악화</td></tr><tr><td>SK하이닉스</td><td>1,378,000원 (+3.07%)</td><td>1,297,000원 (−2.99%)</td><td>−5.9%</td></tr><tr><td>삼성전자</td><td>204,250원 (+1.62%)</td><td>194,600원 (−3.18%)</td><td>−4.7%</td></tr><tr><td>삼성전기</td><td>−1.70%</td><td>−5.00%</td><td>낙폭 확대</td></tr><tr><td>외국인(코스피)</td><td>+6,242억</td><td>−6,986억</td><td>순매도 전환</td></tr><tr><td>기관(코스피)</td><td>−1,377억</td><td>+7,541억</td><td>순매수 전환</td></tr><tr><td>개인(코스피)</td><td>−8,150억</td><td>−7,733억</td><td>유지</td></tr><tr><td>엑스게이트</td><td>+19.0%</td><td>+23.6%</td><td>상승 확대</td></tr></tbody></table></div>
 <p>세 가지가 바뀌었습니다.</p>
 <ol><li><strong>돈을 낸 주체가 뒤집혔습니다.</strong> 외국인이 사고 기관·개인이 팔던 구도에서, 외국인·개인이 팔고 기관이 받는 구도로 바뀌었습니다. 기관 순매수 7,541억원은 규모가 크지만, 외국인 매도 6,986억원과 개인 매도 7,733억원을 동시에 받아내기에는 부족했습니다. 5,518.27(전일 종가)이 무너진 것도 이 구간입니다.</li><li><strong>상승 재료가 미국에서 끊겼습니다.</strong> 오전의 재료는 간밤 미국 반도체였고, 오후의 재료는 같은 미국의 AI 매출이었습니다. 국내 실적·수급으로 설명되지 않는 하루라, 밤사이 미국 시장과 11월 고용보고서가 다음 방향을 정할 가능성이 큽니다.</li><li><strong>살아남은 곳이 좁아졌습니다.</strong> 업종 3개, 코스닥 테마 1개(양자보안)와 일부 소부장, 그리고 테마성 소형주뿐입니다. 오전에는 반도체·보안·IT서비스·통신으로 넓게 퍼져 있던 매수세가 오후에는 두 갈래로 줄었습니다.</li></ol>
 <h2 id="오늘-남은-확인-지점">오늘 남은 확인 지점</h2>
@@ -131,9 +152,10 @@
       <p>본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
     </div>
     <nav class="postnav" aria-label="글 이동"><a class="postnav-item" href="2026-12-04-intraday-1500.html"><span>다음 글</span><strong>15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</strong></a><a class="postnav-item is-prev" href="2026-12-04-intraday-1130.html"><span>이전 글</span><strong>11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</strong></a></nav>
+    <section class="related" aria-labelledby="rel-title"><div class="related-head"><h2 id="rel-title">관련 리포트</h2><a class="related-more" href="../category/intraday.html">장중 시황 더 보기 →</a></div><div class="related-grid"><a class="rel-card" href="../posts/2026-12-07-intraday-1500.html"><span class="tag tag-intraday">장중 시황</span><strong>15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</strong><span class="rel-meta">2026.12.07 · 약 18분</span></a><a class="rel-card" href="../posts/2026-12-07-intraday-1330.html"><span class="tag tag-intraday">장중 시황</span><strong>13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</strong><span class="rel-meta">2026.12.07 · 약 17분</span></a><a class="rel-card" href="../posts/2026-12-07-intraday-1130.html"><span class="tag tag-intraday">장중 시황</span><strong>11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</strong><span class="rel-meta">2026.12.07 · 약 17분</span></a></div></section>
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#5682에서-5379로-오전에-올린-것보다-더-내려왔다">5,682에서 5,379로 — 오전에 올린 것보다 더 내려왔다</a></li><li><a href="#원인은-반도체-업황이-아니라-오픈ai였다">원인은 반도체 업황이 아니라 오픈AI였다</a></li><li><a href="#수급-외국인이-6거래일-만에-돌아섰다">수급 — 외국인이 6거래일 만에 돌아섰다</a></li><li><a href="#주도-섹터-1-통신서비스-오른-업종-셋-중-하나">주도 섹터 1 — 통신서비스, 오른 업종 셋 중 하나</a></li><li><a href="#주도-섹터-2-양자보안-코스닥이-무너지는-날-유일하게-남은-테마">주도 섹터 2 — 양자보안, 코스닥이 무너지는 날 유일하게 남은 테마</a></li><li><a href="#주도-섹터-3-고속터미널-재개발과-부산-국비-테마성-역주행">주도 섹터 3 — 고속터미널 재개발과 부산 국비, 테마성 역주행</a></li><li><a href="#지수를-끌어내린-쪽-반도체-대형주">지수를 끌어내린 쪽 — 반도체 대형주</a></li><li><a href="#11시-30분-시황에서-달라진-것">11시 30분 시황에서 달라진 것</a></li><li><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#5682에서-5379로-오전에-올린-것보다-더-내려왔다">5,682에서 5,379로 — 오전에 올린 것보다 더 내려왔다</a></li><li class="toc-li"><a href="#원인은-반도체-업황이-아니라-오픈ai였다">원인은 반도체 업황이 아니라 오픈AI였다</a></li><li class="toc-li"><a href="#수급-외국인이-6거래일-만에-돌아섰다">수급 — 외국인이 6거래일 만에 돌아섰다</a></li><li class="toc-li"><a href="#주도-섹터-1-통신서비스-오른-업종-셋-중-하나">주도 섹터 1 — 통신서비스, 오른 업종 셋 중 하나</a></li><li class="toc-li"><a href="#주도-섹터-2-양자보안-코스닥이-무너지는-날-유일하게-남은-테마">주도 섹터 2 — 양자보안, 코스닥이 무너지는 날 유일하게 남은 테마</a></li><li class="toc-li"><a href="#주도-섹터-3-고속터미널-재개발과-부산-국비-테마성-역주행">주도 섹터 3 — 고속터미널 재개발과 부산 국비, 테마성 역주행</a></li><li class="toc-li"><a href="#지수를-끌어내린-쪽-반도체-대형주">지수를 끌어내린 쪽 — 반도체 대형주</a></li><li class="toc-li"><a href="#11시-30분-시황에서-달라진-것">11시 30분 시황에서 달라진 것</a></li><li class="toc-li"><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -163,5 +185,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

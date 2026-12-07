@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>수급맥 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브</title>
 <meta name="description" content="수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="수급맥 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브">
 <meta property="og:description" content="수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)">
 <meta property="og:url" content="https://mjs5990-dev.github.io/">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="feed.xml">
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="index.html" class="is-active">홈</a><a href="category/market.html">시장 동향</a><a href="category/intraday.html">장중 시황</a><a href="category/stock.html">종목 리서치</a><a href="category/macro.html">산업·매크로</a><a href="category/oversold.html">과대낙폭 분석</a><a href="about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="index.html" class="is-active">홈</a><a href="category/market.html">시장 동향</a><a href="category/intraday.html">장중 시황</a><a href="category/stock.html">종목 리서치</a><a href="category/macro.html">산업·매크로</a><a href="category/oversold.html">과대낙폭 분석</a><a href="about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -90,22 +110,24 @@
 </div>
 
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">MARKET ARCHIVE · 공개 데이터 기준</p>
-    <h1>시장의 숫자를, 같은 기준으로.</h1>
-    <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
-    <p class="hero-note">최근 갱신 2026.12.08 · 발행 글 29편</p>
-    <div class="src-badge " role="note" aria-label="데이터 기준과 출처">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MARKET ARCHIVE · 공개 데이터 기준</p>
+      <h1>시장의 숫자를,<br><span class="hero-em">같은 기준으로.</span></h1>
+      <p class="lede">국내외 증시 지표와 상장사의 공시·실적을 공개 자료로 정리해 남깁니다. 해석보다 근거를, 전망보다 수치를 먼저 기록합니다.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-k">최근 갱신</span><span class="stat-v">2026.12.08</span></div>
+        <div class="stat"><span class="stat-k">발행 글</span><span class="stat-v">29편</span></div>
+        <div class="stat"><span class="stat-k">섹션</span><span class="stat-v">5개</span></div>
+      </div>
+      <div class="src-badge " role="note" aria-label="데이터 기준과 출처">
   <span class="src-item"><span class="src-key">기준</span>2026-12-08 07:50</span>
   <span class="src-item"><span class="src-key">출처</span>KRX · DART · 야후 파이낸스</span>
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
-  </div>
-</section>
-
-<section class="now-read" aria-labelledby="now-read-line">
-  <div class="wrap">
-    <a class="now-card" href="posts/2026-12-08-premarket.html">
+    </div>
+    <div class="hero-side">
+      <a class="now-card" href="posts/2026-12-08-premarket.html">
       <span class="now-body">
         <span class="now-flag"><span class="now-dot" aria-hidden="true"></span>지금 읽을 글</span>
         <span class="now-stamp">2026-12-08 07:50 기준 · 장전 점검</span>
@@ -113,35 +135,7 @@
       </span>
       <span class="now-cta">최신 글 읽기 <span aria-hidden="true">→</span></span>
     </a>
-  </div>
-</section>
-<section class="thememap" aria-labelledby="tm-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="tm-title">오늘 개장 전 주목 테마 — 12월 8일(화)</h2>
-      <p class="sec-asof">2026-12-08(화) 07:50 작성 · 가격은 전일(12/7) 마감 기준</p>
-      <a class="tm-more" href="posts/2026-12-08-premarket.html">개장 전 점검 읽기 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="tm-bench">기준 · 코스피 5,223.94 (−0.34%) · 코스닥 707.27 (−0.58%) · 코스피200 야간선물 797.90 (−1.10%) · 원/달러 1,312원대</p>
-    <div class="tm-card is-focus">
-      <div class="tm-list"><a class="tm-row is-focus is-warn" href="posts/2026-12-08-premarket.html#지니언스-실적이-받친-대장-시총-6419억"><span class="tm-top"><span class="tm-name">정보보안·인증</span><span class="tm-flag is-warn">제도 변수</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>지니언스 · 한국정보인증 · 아톤 · 파이오링크</span><span class="tm-material"><span class="tm-k">재료</span>12/7 상한가 10개 중 8개. 3Q 실적이 받친 대장 2종목(지니언스·파이오링크)</span><span class="tm-check"><span class="tm-k">체크</span>12/8 투자주의 4종목의 경고 전환 여부와 거래대금. 미국 팔로알토는 −2.46%</span></a><a class="tm-row is-focus is-index" href="posts/2026-12-08-premarket.html#간밤-뉴욕-반도체는-4-빠졌고-보안은-2-빠졌다"><span class="tm-top"><span class="tm-name">반도체 대형주</span><span class="tm-flag is-index">지수 방향</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>삼성전자 · SK하이닉스</span><span class="tm-material"><span class="tm-k">재료</span>간밤 필라델피아 반도체 −3.96%, SK하이닉스 ADR −5.78%, 엔비디아 목표가 줄하향</span><span class="tm-check"><span class="tm-k">체크</span>12/7 저점 유지 여부와 코스피 5,200선. 야간선물 −1.10%</span></a><a class="tm-row is-focus is-material" href="posts/2026-12-08-premarket.html#타임x-ai-재료는-검토-거래정지-74거래일-뒤-12거래일"><span class="tm-top"><span class="tm-name">AI 데이터센터</span><span class="tm-flag is-material">개별 재료</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>타임X AI · 삼성SDS</span><span class="tm-material"><span class="tm-k">재료</span>타임X AI 삼성역 5MW 제2 데이터센터 공동사업 '검토'</span><span class="tm-check"><span class="tm-k">체크</span>지분율·투자금·일정이 담긴 확정 공시 여부. 코어위브 유상증자 여파</span></a><a class="tm-row is-focus is-warn" href="posts/2026-12-08-premarket.html#간밤-뉴욕-반도체는-4-빠졌고-보안은-2-빠졌다"><span class="tm-top"><span class="tm-name">스페이스X·머스크 밸류체인</span><span class="tm-flag is-warn">재료 소멸</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>하나에어로 등</span><span class="tm-material"><span class="tm-k">재료</span>테슬라-스페이스X 합병 협상 결렬, 테슬라 −10.37%</span><span class="tm-check"><span class="tm-k">체크</span>12/4 급등분을 반납한 종목의 추가 이탈 여부</span></a></div>
-      <div class="tm-out tm-side"><p class="tm-out-title">개장 전 숫자</p><ul class="tm-out-list"><li><span class="tm-out-name">코스피200 야간선물</span><span class="tm-out-chg">797.90 (−1.10%)</span></li><li><span class="tm-out-name">원/달러</span><span class="tm-out-chg">1,312원대 (−0.4%)</span></li><li><span class="tm-out-name">나스닥</span><span class="tm-out-chg">23,826.04 (−1.49%)</span></li><li><span class="tm-out-name">필라델피아 반도체</span><span class="tm-out-chg">8,991.85 (−3.96%)</span></li><li><span class="tm-out-name">VIX</span><span class="tm-out-chg">23.28 (+7.43%)</span></li></ul><p class="tm-out-note">야간선물은 12/8 06:00 마감, 미국 지수는 12/7(현지) 정규장 마감 기준입니다.</p></div>
-    </div>
-    <p class="tm-foot">테마 이름을 누르면 12월 8일 개장 전 점검의 해당 대목으로 이동합니다. 등락률은 전일(12/7) 국내 종가와 12/7(현지) 미국 종가 기준이고, 장전 시점의 실시간 값이 아닙니다.</p>
-  </div>
-</section>
-<section class="livedash" aria-label="실시간 시황 대시보드">
-  <div class="wrap livedash-grid">
-    <div class="ld-col is-feed"><div class="tl-card">
-  <div class="tl-head">
-    <h2>장중 라이브 타임라인</h2>
-    <span class="tl-status is-closed">개장 전</span>
-  </div>
-  <p class="tl-sub">장전 07:00 · 장중 09:30·11:30·13:30·15:00 · 장후 16:00 발행분이 시간순으로 쌓입니다.</p>
-  <ol class="tl-list"><li class="tl-day">12월 8일 (화)</li><li class="tl-item is-new"><span class="tl-time">07:50</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-08-premarket.html"><span class="tl-meta"><span class="tl-kind tag-stock">장전 점검</span><span class="tl-cat"><span class="tl-cat">종목 리서치</span></span><span class="tl-now">최신</span></span><span class="tl-title">반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</span><span class="tl-line">12/7 코스피 5,223.94(−0.34%)·코스닥 707.27(−0.58%), 그래도 정규장 상한가 10종목 전부 코스닥, 8개가…</span></a></li><li class="tl-day">12월 7일 (월)</li><li class="tl-item"><span class="tl-time">16:35</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-market-alerts.html"><span class="tl-meta"><span class="tl-kind tag-market">시장 동향</span><span class="tl-cat"></span></span><span class="tl-title">12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</span><span class="tl-line">투자경고 신규 2종목 — 드림시큐리티 3,795원(+5.42%, 대금 815억)·엑스게이트 34,000원(+7.26%, 대금 3,913억…</span></a></li><li class="tl-item"><span class="tl-time">16:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-oversold-map.html"><span class="tl-meta"><span class="tl-kind tag-oversold">과대낙폭 분석</span><span class="tl-cat"></span></span><span class="tl-title">12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</span><span class="tl-line">코스피 5,223.94(−0.34%)·코스닥 707.27(−0.58%) — 5,341.44 → 5,128.12 213.32p(4.16%)…</span></a></li><li class="tl-item"><span class="tl-time">16:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-aftermarket.html"><span class="tl-meta"><span class="tl-kind tag-market">16시 장후 평가</span><span class="tl-cat"><span class="tl-cat">시장 동향</span></span></span><span class="tl-title">12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</span><span class="tl-line">코스피 5,223.94(−17.61p, −0.34%)·코스닥 707.27(−4.12p, −0.58%) — 시가…</span></a></li><li class="tl-item"><span class="tl-time">15:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1500.html"><span class="tl-meta"><span class="tl-kind tag-intraday">15시 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</span><span class="tl-line">코스피 15:07 5,205.33(−36.22p, −0.69%) — 14:00 5,265.55(+0.46%)에서 한 시간 만에 60p…</span></a></li><li class="tl-item"><span class="tl-time">13:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1330.html"><span class="tl-meta"><span class="tl-kind tag-intraday">13시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</span><span class="tl-line">코스피 12:49 5,277.15(+0.68%) → 13:20 5,218.07(−0.45%) → 13:35 5,229.37(−0.23%)…</span></a></li><li class="tl-item"><span class="tl-time">11:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1130.html"><span class="tl-meta"><span class="tl-kind tag-intraday">11시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</span><span class="tl-line">코스피 5,341.38 출발 → 10:04 5,146.18(−1.82%) → 11:05 5,283.42(+0.80%) → 11:38…</span></a></li><li class="tl-item"><span class="tl-time">09:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-0930.html"><span class="tl-meta"><span class="tl-kind tag-intraday">9시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</span><span class="tl-line">코스피 5,341.38(+1.90%) 출발 → 09:30 하락 전환 → 09:48 5,178.86(−1.20%), 48분에 3.1%p 왕복</span></a></li><li class="tl-item"><span class="tl-time">07:40</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-premarket.html"><span class="tl-meta"><span class="tl-kind tag-stock">장전 점검</span><span class="tl-cat"><span class="tl-cat">종목 리서치</span></span></span><span class="tl-title">정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</span><span class="tl-line">12/4 코스피 5,241.55(−5.01%)·코스닥 711.39(−5.92%), 그래도 정규장 상한가 9종목(코스피 1·코스닥 8)…</span></a></li></ol>
-  <a class="tl-more" href="category/intraday.html">장중 시황 전체 보기 <span aria-hidden="true">→</span></a>
-</div></div>
-    <div class="ld-col is-board"><div class="board-card is-leaders"><div class="board-head"><h2>오늘의 주도주 TOP 5</h2><span class="board-asof">2026-12-07(월) 종가 · 20% 이상 오른 16종목 중 거래대금 순</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#지니언스-거래대금-3761억으로-코스닥-1위-상한가로-52주-최고"><span class="bd-rank">1</span><span class="bd-name">지니언스<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.96%</span><span class="bd-extra">70,700원 · 거래대금 3,761억</span><span class="bd-reason">PQC·보안 테마, 상한가로 52주 최고. 개별 공시 없음</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html"><span class="bd-rank">2</span><span class="bd-name">한국정보인증<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.93%</span><span class="bd-extra">10,940원 · 거래대금 2,856억</span><span class="bd-reason">공동인증서 PQC 상용화(12/4) 이후 2거래일 연속 상한가</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#한컴위드-전-제품-pqc-탑재-보도로-24-고가에서-4-밀린-종가"><span class="bd-rank">3</span><span class="bd-name">한컴위드</span><span class="bd-chg is-up">+24.24%</span><span class="bd-extra">7,330원 · 거래대금 2,425억</span><span class="bd-reason">전 제품 PQC 탑재 보도(12/7). 고가 7,650원 대비 −4.2% 종가</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#아톤-네-번-풀린-끝에-다섯-번째에-잠긴-상한가"><span class="bd-rank">4</span><span class="bd-name">아톤<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.89%</span><span class="bd-extra">9,170원 · 거래대금 2,370억</span><span class="bd-reason">금융 인증·양자암호. 상한가 다섯 번 풀린 뒤 15:10 재도달</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html"><span class="bd-rank">5</span><span class="bd-name">에스피소프트</span><span class="bd-chg is-up">+23.67%</span><span class="bd-extra">7,680원 · 거래대금 1,567억</span><span class="bd-reason">전자문서·보안 테마 동반 상승, 고가 7,840원</span></a></li></ol><p class="bd-note">종목명을 누르면 그 종목의 수급·지지·저항과 12월 8일 시나리오로 이동합니다.</p></div><div class="board-card is-oversold"><div class="board-head"><h2>과대낙폭 체크 TOP 3</h2><span class="board-asof">2026-12-07(월) 종가 · 낙폭 상위</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#엑스플러스-이틀-연속-두-자릿수-52주-최저를-갈아치웠다"><span class="bd-rank">1</span><span class="bd-name">엑스플러스<span class="bd-tag">희석·수급형</span></span><span class="bd-chg is-down">−25.51%</span><span class="bd-extra">1,200원</span><span class="bd-reason">12/1 1,947원 → 12/7 1,200원(−38.4%), 52주 최저. 5% 보유자 처분·전환사채 소화, 거래대금 20억원</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#하나에어로-상한가-두-번-뒤-17-테마가-식으면-남는-것은-가격뿐"><span class="bd-rank">2</span><span class="bd-name">하나에어로<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−17.16%</span><span class="bd-extra">6,950원</span><span class="bd-reason">12/4 8,390원 → 6,950원. 스페이스X 테마 급등분 반납, 거래대금 600억원</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#에이전트ai-투자경고-4일째-관리종목의-상한가-다음-계단"><span class="bd-rank">3</span><span class="bd-name">에이전트AI<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−13.74%</span><span class="bd-extra">2,950원</span><span class="bd-reason">투자경고·관리종목, 12/4 3,420원 → 2,950원. 거래대금 30억원</span></a></li></ol><p class="bd-note">지수형 = 지수·수급이 밀어낸 종목 / 반납형 = 급등 재료가 사라지며 상승분을 반납 / 희석·수급형 = 유상증자·전환사채·보유자 처분이 겹친 종목</p><p class="bd-note">오늘은 코스피가 −0.34%에 그쳐 지수형 낙폭이 없었습니다. 낙폭 상위 9종목은 반납형 6개, 희석·수급형 1개(엑스플러스), 업종 동반형 2개(엑시콘·브이엠)입니다.</p></div></div>
   </div>
 </section>
 
@@ -211,6 +205,37 @@
 })();
 </script>
 
+<section class="thememap" aria-labelledby="tm-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tm-title">오늘 개장 전 주목 테마 — 12월 8일(화)</h2>
+      <p class="sec-asof">2026-12-08(화) 07:50 작성 · 가격은 전일(12/7) 마감 기준</p>
+      <a class="tm-more" href="posts/2026-12-08-premarket.html">개장 전 점검 읽기 <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="tm-bench">기준 · 코스피 5,223.94 (−0.34%) · 코스닥 707.27 (−0.58%) · 코스피200 야간선물 797.90 (−1.10%) · 원/달러 1,312원대</p>
+    <div class="tm-card is-focus">
+      <div class="tm-list"><a class="tm-row is-focus is-warn" href="posts/2026-12-08-premarket.html#지니언스-실적이-받친-대장-시총-6419억"><span class="tm-top"><span class="tm-name">정보보안·인증</span><span class="tm-flag is-warn">제도 변수</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>지니언스 · 한국정보인증 · 아톤 · 파이오링크</span><span class="tm-material"><span class="tm-k">재료</span>12/7 상한가 10개 중 8개. 3Q 실적이 받친 대장 2종목(지니언스·파이오링크)</span><span class="tm-check"><span class="tm-k">체크</span>12/8 투자주의 4종목의 경고 전환 여부와 거래대금. 미국 팔로알토는 −2.46%</span></a><a class="tm-row is-focus is-index" href="posts/2026-12-08-premarket.html#간밤-뉴욕-반도체는-4-빠졌고-보안은-2-빠졌다"><span class="tm-top"><span class="tm-name">반도체 대형주</span><span class="tm-flag is-index">지수 방향</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>삼성전자 · SK하이닉스</span><span class="tm-material"><span class="tm-k">재료</span>간밤 필라델피아 반도체 −3.96%, SK하이닉스 ADR −5.78%, 엔비디아 목표가 줄하향</span><span class="tm-check"><span class="tm-k">체크</span>12/7 저점 유지 여부와 코스피 5,200선. 야간선물 −1.10%</span></a><a class="tm-row is-focus is-material" href="posts/2026-12-08-premarket.html#타임x-ai-재료는-검토-거래정지-74거래일-뒤-12거래일"><span class="tm-top"><span class="tm-name">AI 데이터센터</span><span class="tm-flag is-material">개별 재료</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>타임X AI · 삼성SDS</span><span class="tm-material"><span class="tm-k">재료</span>타임X AI 삼성역 5MW 제2 데이터센터 공동사업 '검토'</span><span class="tm-check"><span class="tm-k">체크</span>지분율·투자금·일정이 담긴 확정 공시 여부. 코어위브 유상증자 여파</span></a><a class="tm-row is-focus is-warn" href="posts/2026-12-08-premarket.html#간밤-뉴욕-반도체는-4-빠졌고-보안은-2-빠졌다"><span class="tm-top"><span class="tm-name">스페이스X·머스크 밸류체인</span><span class="tm-flag is-warn">재료 소멸</span></span><span class="tm-leaders"><span class="tm-k">관련주</span>하나에어로 등</span><span class="tm-material"><span class="tm-k">재료</span>테슬라-스페이스X 합병 협상 결렬, 테슬라 −10.37%</span><span class="tm-check"><span class="tm-k">체크</span>12/4 급등분을 반납한 종목의 추가 이탈 여부</span></a></div>
+      <div class="tm-out tm-side"><p class="tm-out-title">개장 전 숫자</p><ul class="tm-out-list"><li><span class="tm-out-name">코스피200 야간선물</span><span class="tm-out-chg">797.90 (−1.10%)</span></li><li><span class="tm-out-name">원/달러</span><span class="tm-out-chg">1,312원대 (−0.4%)</span></li><li><span class="tm-out-name">나스닥</span><span class="tm-out-chg">23,826.04 (−1.49%)</span></li><li><span class="tm-out-name">필라델피아 반도체</span><span class="tm-out-chg">8,991.85 (−3.96%)</span></li><li><span class="tm-out-name">VIX</span><span class="tm-out-chg">23.28 (+7.43%)</span></li></ul><p class="tm-out-note">야간선물은 12/8 06:00 마감, 미국 지수는 12/7(현지) 정규장 마감 기준입니다.</p></div>
+    </div>
+    <p class="tm-foot">테마 이름을 누르면 12월 8일 개장 전 점검의 해당 대목으로 이동합니다. 등락률은 전일(12/7) 국내 종가와 12/7(현지) 미국 종가 기준이고, 장전 시점의 실시간 값이 아닙니다.</p>
+  </div>
+</section>
+
+<section class="livedash" aria-label="실시간 시황 대시보드">
+  <div class="wrap livedash-grid">
+    <div class="ld-col is-feed"><div class="tl-card">
+  <div class="tl-head">
+    <h2>장중 라이브 타임라인</h2>
+    <span class="tl-status is-closed">개장 전</span>
+  </div>
+  <p class="tl-sub">장전 07:00 · 장중 09:30·11:30·13:30·15:00 · 장후 16:00 발행분이 시간순으로 쌓입니다.</p>
+  <ol class="tl-list"><li class="tl-day">12월 8일 (화)</li><li class="tl-item is-new"><span class="tl-time">07:50</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-08-premarket.html"><span class="tl-meta"><span class="tl-kind tag-stock">장전 점검</span><span class="tl-cat"><span class="tl-cat">종목 리서치</span></span><span class="tl-now">최신</span></span><span class="tl-title">반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</span><span class="tl-line">12/7 코스피 5,223.94(−0.34%)·코스닥 707.27(−0.58%), 그래도 정규장 상한가 10종목 전부 코스닥, 8개가…</span></a></li><li class="tl-day">12월 7일 (월)</li><li class="tl-item"><span class="tl-time">16:35</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-market-alerts.html"><span class="tl-meta"><span class="tl-kind tag-market">시장 동향</span><span class="tl-cat"></span></span><span class="tl-title">12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</span><span class="tl-line">투자경고 신규 2종목 — 드림시큐리티 3,795원(+5.42%, 대금 815억)·엑스게이트 34,000원(+7.26%, 대금 3,913억…</span></a></li><li class="tl-item"><span class="tl-time">16:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-oversold-map.html"><span class="tl-meta"><span class="tl-kind tag-oversold">과대낙폭 분석</span><span class="tl-cat"></span></span><span class="tl-title">12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</span><span class="tl-line">코스피 5,223.94(−0.34%)·코스닥 707.27(−0.58%) — 5,341.44 → 5,128.12 213.32p(4.16%)…</span></a></li><li class="tl-item"><span class="tl-time">16:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-aftermarket.html"><span class="tl-meta"><span class="tl-kind tag-market">16시 장후 평가</span><span class="tl-cat"><span class="tl-cat">시장 동향</span></span></span><span class="tl-title">12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</span><span class="tl-line">코스피 5,223.94(−17.61p, −0.34%)·코스닥 707.27(−4.12p, −0.58%) — 시가…</span></a></li><li class="tl-item"><span class="tl-time">15:00</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1500.html"><span class="tl-meta"><span class="tl-kind tag-intraday">15시 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</span><span class="tl-line">코스피 15:07 5,205.33(−36.22p, −0.69%) — 14:00 5,265.55(+0.46%)에서 한 시간 만에 60p…</span></a></li><li class="tl-item"><span class="tl-time">13:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1330.html"><span class="tl-meta"><span class="tl-kind tag-intraday">13시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</span><span class="tl-line">코스피 12:49 5,277.15(+0.68%) → 13:20 5,218.07(−0.45%) → 13:35 5,229.37(−0.23%)…</span></a></li><li class="tl-item"><span class="tl-time">11:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-1130.html"><span class="tl-meta"><span class="tl-kind tag-intraday">11시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</span><span class="tl-line">코스피 5,341.38 출발 → 10:04 5,146.18(−1.82%) → 11:05 5,283.42(+0.80%) → 11:38…</span></a></li><li class="tl-item"><span class="tl-time">09:30</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-intraday-0930.html"><span class="tl-meta"><span class="tl-kind tag-intraday">9시 30분 장중 시황</span><span class="tl-cat"><span class="tl-cat">장중 시황</span></span></span><span class="tl-title">9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</span><span class="tl-line">코스피 5,341.38(+1.90%) 출발 → 09:30 하락 전환 → 09:48 5,178.86(−1.20%), 48분에 3.1%p 왕복</span></a></li><li class="tl-item"><span class="tl-time">07:40</span><span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span><a class="tl-body" href="posts/2026-12-07-premarket.html"><span class="tl-meta"><span class="tl-kind tag-stock">장전 점검</span><span class="tl-cat"><span class="tl-cat">종목 리서치</span></span></span><span class="tl-title">정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</span><span class="tl-line">12/4 코스피 5,241.55(−5.01%)·코스닥 711.39(−5.92%), 그래도 정규장 상한가 9종목(코스피 1·코스닥 8)…</span></a></li></ol>
+  <a class="tl-more" href="category/intraday.html">장중 시황 전체 보기 <span aria-hidden="true">→</span></a>
+</div></div>
+    <div class="ld-col is-board"><div class="board-card is-leaders"><div class="board-head"><h2>오늘의 주도주 TOP 5</h2><span class="board-asof">2026-12-07(월) 종가 · 20% 이상 오른 16종목 중 거래대금 순</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#지니언스-거래대금-3761억으로-코스닥-1위-상한가로-52주-최고"><span class="bd-rank">1</span><span class="bd-name">지니언스<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.96%</span><span class="bd-extra">70,700원 · 거래대금 3,761억</span><span class="bd-reason">PQC·보안 테마, 상한가로 52주 최고. 개별 공시 없음</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html"><span class="bd-rank">2</span><span class="bd-name">한국정보인증<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.93%</span><span class="bd-extra">10,940원 · 거래대금 2,856억</span><span class="bd-reason">공동인증서 PQC 상용화(12/4) 이후 2거래일 연속 상한가</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#한컴위드-전-제품-pqc-탑재-보도로-24-고가에서-4-밀린-종가"><span class="bd-rank">3</span><span class="bd-name">한컴위드</span><span class="bd-chg is-up">+24.24%</span><span class="bd-extra">7,330원 · 거래대금 2,425억</span><span class="bd-reason">전 제품 PQC 탑재 보도(12/7). 고가 7,650원 대비 −4.2% 종가</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html#아톤-네-번-풀린-끝에-다섯-번째에-잠긴-상한가"><span class="bd-rank">4</span><span class="bd-name">아톤<span class="bd-tag">상한가</span></span><span class="bd-chg is-up">+29.89%</span><span class="bd-extra">9,170원 · 거래대금 2,370억</span><span class="bd-reason">금융 인증·양자암호. 상한가 다섯 번 풀린 뒤 15:10 재도달</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-aftermarket.html"><span class="bd-rank">5</span><span class="bd-name">에스피소프트</span><span class="bd-chg is-up">+23.67%</span><span class="bd-extra">7,680원 · 거래대금 1,567억</span><span class="bd-reason">전자문서·보안 테마 동반 상승, 고가 7,840원</span></a></li></ol><p class="bd-note">종목명을 누르면 그 종목의 수급·지지·저항과 12월 8일 시나리오로 이동합니다.</p></div><div class="board-card is-oversold"><div class="board-head"><h2>과대낙폭 체크 TOP 3</h2><span class="board-asof">2026-12-07(월) 종가 · 낙폭 상위</span></div><ol class="bd-list"><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#엑스플러스-이틀-연속-두-자릿수-52주-최저를-갈아치웠다"><span class="bd-rank">1</span><span class="bd-name">엑스플러스<span class="bd-tag">희석·수급형</span></span><span class="bd-chg is-down">−25.51%</span><span class="bd-extra">1,200원</span><span class="bd-reason">12/1 1,947원 → 12/7 1,200원(−38.4%), 52주 최저. 5% 보유자 처분·전환사채 소화, 거래대금 20억원</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#하나에어로-상한가-두-번-뒤-17-테마가-식으면-남는-것은-가격뿐"><span class="bd-rank">2</span><span class="bd-name">하나에어로<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−17.16%</span><span class="bd-extra">6,950원</span><span class="bd-reason">12/4 8,390원 → 6,950원. 스페이스X 테마 급등분 반납, 거래대금 600억원</span></a></li><li class="bd-item"><a class="bd-link" href="posts/2026-12-07-oversold-map.html#에이전트ai-투자경고-4일째-관리종목의-상한가-다음-계단"><span class="bd-rank">3</span><span class="bd-name">에이전트AI<span class="bd-tag">반납형</span></span><span class="bd-chg is-down">−13.74%</span><span class="bd-extra">2,950원</span><span class="bd-reason">투자경고·관리종목, 12/4 3,420원 → 2,950원. 거래대금 30억원</span></a></li></ol><p class="bd-note">지수형 = 지수·수급이 밀어낸 종목 / 반납형 = 급등 재료가 사라지며 상승분을 반납 / 희석·수급형 = 유상증자·전환사채·보유자 처분이 겹친 종목</p><p class="bd-note">오늘은 코스피가 −0.34%에 그쳐 지수형 낙폭이 없었습니다. 낙폭 상위 9종목은 반납형 6개, 희석·수급형 1개(엑스플러스), 업종 동반형 2개(엑시콘·브이엠)입니다.</p></div></div>
+  </div>
+</section>
+
 <section class="oversold-strip" aria-labelledby="oversold-title">
   <div class="wrap">
     <a class="oversold-card" href="category/oversold.html">
@@ -225,390 +250,437 @@
   </div>
 </section>
 
-<section class="listing">
+<section class="listing" id="reports">
   <div class="wrap listing-grid">
     <div class="listing-main">
       <div class="listing-head">
-        <h2>최근 리서치 노트</h2>
-        <div class="chips" role="group" aria-label="카테고리 필터"><a class="chip is-on" href="index.html">전체</a><a class="chip" href="category/market.html">시장 동향</a><a class="chip" href="category/intraday.html">장중 시황</a><a class="chip" href="category/stock.html">종목 리서치</a><a class="chip" href="category/macro.html">산업·매크로</a><a class="chip" href="category/oversold.html">과대낙폭 분석</a></div>
+        <div>
+          <h2>리서치 노트</h2>
+          <p class="listing-sub">장전·장중·장후 시황부터 종목·산업·과대낙폭까지 한 곳에서</p>
+        </div>
       </div>
-      <article class="card">
+      <div class="findbar">
+        <div class="search-field">
+        <svg class="search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.6 12.6 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="postSearch" class="search-input" placeholder="종목명·키워드·제목으로 검색" aria-label="리포트 검색" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+        <div class="chips" role="group" aria-label="카테고리 필터"><a class="chip is-on" href="index.html" data-cat="all">전체</a><a class="chip" href="category/market.html" data-cat="market">시장 동향</a><a class="chip" href="category/intraday.html" data-cat="intraday">장중 시황</a><a class="chip" href="category/stock.html" data-cat="stock">종목 리서치</a><a class="chip" href="category/macro.html" data-cat="macro">산업·매크로</a><a class="chip" href="category/oversold.html" data-cat="oversold">과대낙폭 분석</a></div>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite">전체 29편</p>
+      <div class="post-grid" id="postGrid" data-filter-cats="true">
+<article class="card is-featured" data-cat="stock" data-search="반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검 12월 7일(월) 코스피는 0.34% 내린 5,223.94, 코스닥은 0.58% 내린 707.27로 마감했지만 정규장 상한가 10개는 전부 코스닥에서 나왔고 그중 8개가 정보보안이었습니다. 간밤 뉴욕은 반대였습니다. 필라델피아 반도체가 3.96% 빠져 8,991.85로 내려앉고 테슬라가 스페이스X 합병 협상 결렬로 10.37% 급락하는 동안, 팔로알토네트웍스는 2.46% 하락에 그쳤습니다. 코스피200 야간선물은 797.90(−1.10%)으로 마감해 시초가가 아래쪽에서 열릴 조건이 만들어졌습니다. 이 글은 20% 이상 오른 3종목(지니언스·파이오링크·타임X AI)의 재료와 지지·저항을 실사하고, 12월 8일부터 효력이 발생하는 투자경고 2종목·지정예고 4종목·단기과열 1종목을 한 표로 정리합니다. 종목 리서치 사업 구조·실적·수주 공시 정리 12/7 코스피 5,223.94(−0.34%)·코스닥 707.27(−0.58%) , 그래도 정규장 상한가 10종목 전부 코스닥 , 8개가 보안·인증. 소프트웨어 업종 +11.25% 간밤 뉴욕 — 다우 50,420.61(−0.67%)·S&amp;P500 7,222.54(−1.02%)·나스닥 23,826.04(−1.49%)· 필라델피아 반도체 8,991.85(−3.96%) . 테슬라 368.08달러(−10.37%) , 스페이스X 합병 협상 결렬 코스피200 야간선물 797.90(−1.10%) ·원/달러 1,312원대(−0.4%) — 주간선물 806.80 대비 8.90p 하락, 야간 저점 785.00 지니언스 70,700원(+29.96%, 대금 3,761~3,883억) — 3Q 영업익 38억(+253%), 시총 6,419억. 12/8 투자주의(지정예고) 파이오링크 16,640원(+30.00%, 262억) — 09:05 상한가, 3Q 영업익 26억(+399%). 타임X AI 2,190원(+29.89%) — 데이터센터 공동사업 &#x27;검토&#x27; 단계 12/8 제도 — 파수AI·아이티센피엔에스 투자경고 지정 , 우리넷 단기과열(3거래일 단일가) , 지니언스·한국정보인증·아톤·한컴위드 지정예고">
   <a class="card-link" href="posts/2026-12-08-premarket.html">
-    <div class="card-meta">
-      <span class="tag tag-stock">종목 리서치</span>
+    <div class="card-top">
+      <span class="tag tag-stock">종목 리서치</span><span class="card-new">최신</span>
       <time datetime="2026-12-08 07:50">2026.12.08</time>
-      <span class="dot">·</span>
-      <span>약 23분</span>
     </div>
-    <h2>반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</h2>
+    <h2 class="card-title">반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</h2>
     <p class="card-summary">12월 7일(월) 코스피는 0.34% 내린 5,223.94, 코스닥은 0.58% 내린 707.27로 마감했지만 정규장 상한가 10개는 전부 코스닥에서 나왔고 그중 8개가 정보보안이었습니다. 간밤 뉴욕은 반대였습니다. 필라델피아 반도체가 3.96% 빠져 8,991.85로 내려앉고 테슬라가 스페이스X 합병 협상 결렬로 10.37% 급락하는 동안, 팔로알토네트웍스는 2.46% 하락에 그쳤습니다. 코스피200 야간선물은 797.90(−1.10%)으로 마감해 시초가가 아래쪽에서 열릴 조건이 만들어졌습니다. 이 글은 20% 이상 오른 3종목(지니언스·파이오링크·타임X AI)의 재료와 지지·저항을 실사하고, 12월 8일부터 효력이 발생하는 투자경고 2종목·지정예고 4종목·단기과열 1종목을 한 표로 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 23분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목 12월 7일(월) 한국거래소 시장경보를 정리했습니다. 투자경고종목은 드림시큐리티(3,795원)와 엑스게이트(34,000원)가 새로 지정돼 지정 중인 종목이 21개가 됐고, 둘의 최초 해제 판단일은 12월 18일입니다. 단기과열종목은 우선주 10종목이 30분 단위 단일가매매로 거래됐고, 우리넷은 12월 8일 지정 여부를 판단하는 지정예고 상태입니다. 투자주의종목은 12월 7일 하루 17종목이 지정됐고, 사유는 소수계좌 거래집중 12건, 투자경고 지정예고 5건, 종가급변 1건 등입니다. 단계별 매매 제한과 확인된 공시 근거를 함께 정리합니다. 시장 동향 증시·금리·유가·환율 흐름 정리 투자경고 신규 2종목 — 드림시큐리티 3,795원(+5.42%, 대금 815억) ·엑스게이트 34,000원(+7.26%, 대금 3,913억, 장중 35,550원 52주 최고) . 지정일 12/7, 최초 해제 판단일 12/18 단기과열 10종목 (전부 우선주, 가격괴리율 요건) — 30분 단위 단일가매매. 6종목은 오늘이 종료일 이라 12/8 해제 예정, 한화갤러리아우·신풍제약우·흥국화재우는 12/9까지 연장 투자주의 17종목·23사유 (12/7 하루) — 소수계좌 관련 12건, 투자경고 지정예고 6건, 종가급변 1건. 파커스는 10개 계좌 매수 관여율 76.39%">
   <a class="card-link" href="posts/2026-12-07-market-alerts.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-07 16:35">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 8분</span>
     </div>
-    <h2>12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</h2>
+    <h2 class="card-title">12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목</h2>
     <p class="card-summary">12월 7일(월) 한국거래소 시장경보를 정리했습니다. 투자경고종목은 드림시큐리티(3,795원)와 엑스게이트(34,000원)가 새로 지정돼 지정 중인 종목이 21개가 됐고, 둘의 최초 해제 판단일은 12월 18일입니다. 단기과열종목은 우선주 10종목이 30분 단위 단일가매매로 거래됐고, 우리넷은 12월 8일 지정 여부를 판단하는 지정예고 상태입니다. 투자주의종목은 12월 7일 하루 17종목이 지정됐고, 사유는 소수계좌 거래집중 12건, 투자경고 지정예고 5건, 종가급변 1건 등입니다. 단계별 매매 제한과 확인된 공시 근거를 함께 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 8분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="oversold" data-search="12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다 12월 7일 코스피는 0.34%, 코스닥은 0.58% 내리는 데 그쳤지만 거래대금 10억원 이상 732종목 가운데 10% 넘게 빠진 9종목은 전부 코스닥이었습니다. 엑스플러스 −25.51%(1,200원)는 5% 보유자 처분과 소수계좌 매도가 겹친 투매, 하나에어로 −17.16%(6,950원)는 스페이스X 테마 급등분 반납, 에이전트AI −13.74%(2,950원)는 투자경고·관리종목 상태의 과열 되돌림입니다. 낙폭 상위 9개 중 5개는 아직 20일선 위에 있어, 오늘의 하락은 조정이 끝난 자리가 아니라 시작된 자리에 가깝습니다. 과대낙폭 분석 급락 종목의 낙폭 원인과 가격 구조 코스피 5,223.94(−0.34%) ·코스닥 707.27(−0.58%) — 5,341.44 → 5,128.12 213.32p(4.16%) 왕복 했지만 종가 낙폭은 한 자릿수. 거래대금 21조 8,744억(−35%) 10% 이상 하락 9종목 전부 코스닥 — 엑스플러스 −25.51% ·하나에어로 −17.16% ·에이전트AI −13.74% ·그린리소스 −13.40%·파워로직스 −11.65%, 코스피는 0종목 오늘의 낙폭은 반납형이 6개, 희석·수급형 1개, 업종 동반형 2개 — 지수형은 없었고, 9개 중 5개는 아직 20일선 위(과열이 덜 풀린 자리)">
   <a class="card-link" href="posts/2026-12-07-oversold-map.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-oversold">과대낙폭 분석</span>
       <time datetime="2026-12-07 16:30">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 16분</span>
     </div>
-    <h2>12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</h2>
+    <h2 class="card-title">12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</h2>
     <p class="card-summary">12월 7일 코스피는 0.34%, 코스닥은 0.58% 내리는 데 그쳤지만 거래대금 10억원 이상 732종목 가운데 10% 넘게 빠진 9종목은 전부 코스닥이었습니다. 엑스플러스 −25.51%(1,200원)는 5% 보유자 처분과 소수계좌 매도가 겹친 투매, 하나에어로 −17.16%(6,950원)는 스페이스X 테마 급등분 반납, 에이전트AI −13.74%(2,950원)는 투자경고·관리종목 상태의 과열 되돌림입니다. 낙폭 상위 9개 중 5개는 아직 20일선 위에 있어, 오늘의 하락은 조정이 끝난 자리가 아니라 시작된 자리에 가깝습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 16분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개 12월 7일 코스피는 17.61포인트(0.34%) 내린 5,223.94, 코스닥은 4.12포인트(0.58%) 내린 707.27에 마감했습니다. 1.90% 상승 출발해 장중 5,341.44까지 올랐던 코스피는 오전 10시 5분 5,128.12까지 밀리며 하루에 213.32포인트(4.16%)를 왕복했고, 종가로는 12월 4일 종가(5,241.55)를 되찾지 못했습니다. 외국인 5,892억원·기관 3,040억원 순매도, 개인 14억원 순매도였고 기타법인만 8,917억원을 샀습니다. 장중 20%를 넘었던 종목은 27개였지만 종가에 남은 것은 16개, 상한가는 10개였습니다. 그중 거래대금 1~3위인 지니언스(3,761억)·한국정보인증(2,856억)·한컴위드(2,425억)와, 네 번 풀린 끝에 다섯 번째 도달에서 잠긴 아톤(2,370억)의 종가·수급·지지선과 12월 8일 조건부 시나리오를 정리합니다. 시장 동향 증시·금리·유가·환율 흐름 정리 코스피 5,223.94(−17.61p, −0.34%) ·코스닥 707.27(−4.12p, −0.58%) — 시가 5,341.38(+1.90%) → 저점 5,128.12 → 종가 5,223.94, 213.32p(4.16%) 왕복 외국인 −5,892억(2거래일 연속)·기관 −3,040억·개인 −14억, 기타법인 +8,917억 — 외국인·기관 합산 8,932억 매도를 기타법인이 받아냄 정보보안 테마 +14.14% (52종목 중 50↑) — 핀테크 +9.13%·양자암호 +8.42%. 반면 전기·전자 −1.52%, 삼성전자 −1.75%·SK하이닉스 −1.52% 장중 20% 이상 27개 → 종가 16개 (상한가 10개). 지니언스 70,700(+29.96%, 3,761억) ·한국정보인증 10,940(+29.93%, 2,856억) ·한컴위드 7,330(+24.24%, 2,425억) ·아톤 9,170(+29.89%, 2,370억) 원/달러 1,314.4원(−8.3원, −0.63%) — 2024년 9월 30일 이후 가장 낮은 주간 종가">
   <a class="card-link" href="posts/2026-12-07-aftermarket.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-07 16:00">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 18분</span>
     </div>
-    <h2>12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</h2>
+    <h2 class="card-title">12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</h2>
     <p class="card-summary">12월 7일 코스피는 17.61포인트(0.34%) 내린 5,223.94, 코스닥은 4.12포인트(0.58%) 내린 707.27에 마감했습니다. 1.90% 상승 출발해 장중 5,341.44까지 올랐던 코스피는 오전 10시 5분 5,128.12까지 밀리며 하루에 213.32포인트(4.16%)를 왕복했고, 종가로는 12월 4일 종가(5,241.55)를 되찾지 못했습니다. 외국인 5,892억원·기관 3,040억원 순매도, 개인 14억원 순매도였고 기타법인만 8,917억원을 샀습니다. 장중 20%를 넘었던 종목은 27개였지만 종가에 남은 것은 16개, 상한가는 10개였습니다. 그중 거래대금 1~3위인 지니언스(3,761억)·한국정보인증(2,856억)·한컴위드(2,425억)와, 네 번 풀린 끝에 다섯 번째 도달에서 잠긴 아톤(2,370억)의 종가·수급·지지선과 12월 8일 조건부 시나리오를 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 18분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="stock" data-search="정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검 12월 4일(금) 코스피가 5.01% 급락한 날에도 정규장 상한가는 9종목 나왔습니다. 그중 셋을 골라 무엇으로 올랐고 무엇이 남았는지 봤습니다. 부산산업은 부산시 국비 11조383억(가덕도신공항 4,411억)이라는 예산 재료로 코스피 유일 상한가를 냈지만 회사 공시는 없었고, 파인텍은 12월 5일 로봇 식당 &#x27;강가옥&#x27;을 열었지만 로봇 사업 매출은 아직 0이며, 라닉스는 12월 4일 자체 PQC 파트너십 발표로 상한가를 냈지만 시가총액 265억·거래대금 14억의 얇은 종목입니다. 여기에 12월 7일부터 엑스게이트와 드림시큐리티가 투자경고종목이 되면서 보안 테마의 매수 조건이 바뀝니다. 코스피200 야간선물 +1.60%, 나스닥 −2.37%, 원/달러 1,316~1,317원, FOMC(한국시간 12/10 새벽)까지 개장 전 변수를 정리했습니다. 종목 리서치 사업 구조·실적·수주 공시 정리 12/4 코스피 5,241.55(−5.01%) ·코스닥 711.39(−5.92%) , 그래도 정규장 상한가 9종목 (코스피 1·코스닥 8), 장중 20% 이상 23종목 부산산업 50,800원(+29.76%, 거래대금 41.6억) — 부산시 2027년 국비 11조383억·가덕도신공항 4,411억. 회사 공시는 없음, 유통물량 50.9만주 파인텍 1,474원(+29.98%, 14억) — 12/5 잠실 &#x27;강가옥&#x27; 개점. 3Q 매출 246억(+68.1%)·영업익 21억 흑자전환, 로봇 매출은 아직 0 라닉스 1,738원(+29.99%, 14억) — 12/4 PQC 밸류체인 파트너십 발표. 시총 265억, EPS −466원 12/7부터 엑스게이트·드림시큐리티 투자경고종목 — 위탁증거금 100%, 신용융자·대용 불가, 지정 후 2일 40% 상승 시 정지">
   <a class="card-link" href="posts/2026-12-07-premarket.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-stock">종목 리서치</span>
       <time datetime="2026-12-07 07:40">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 20분</span>
     </div>
-    <h2>정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</h2>
+    <h2 class="card-title">정책은 예산에, 실물은 매장에, 테마는 경고장에 — 12월 7일 월요일 개장 전 점검</h2>
     <p class="card-summary">12월 4일(금) 코스피가 5.01% 급락한 날에도 정규장 상한가는 9종목 나왔습니다. 그중 셋을 골라 무엇으로 올랐고 무엇이 남았는지 봤습니다. 부산산업은 부산시 국비 11조383억(가덕도신공항 4,411억)이라는 예산 재료로 코스피 유일 상한가를 냈지만 회사 공시는 없었고, 파인텍은 12월 5일 로봇 식당 '강가옥'을 열었지만 로봇 사업 매출은 아직 0이며, 라닉스는 12월 4일 자체 PQC 파트너십 발표로 상한가를 냈지만 시가총액 265억·거래대금 14억의 얇은 종목입니다. 여기에 12월 7일부터 엑스게이트와 드림시큐리티가 투자경고종목이 되면서 보안 테마의 매수 조건이 바뀝니다. 코스피200 야간선물 +1.60%, 나스닥 −2.37%, 원/달러 1,316~1,317원, FOMC(한국시간 12/10 새벽)까지 개장 전 변수를 정리했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 20분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다 12월 7일 코스피는 오후 2시 5,265.55(+0.46%)까지 올랐다가 마감을 앞두고 15시 7분 5,205.33(−36.22p, −0.69%)으로 밀렸습니다. 오전 저점 5,128.12와 12시 49분 고점 5,277.15 사이에서 다섯 번 방향을 바꾼 하루였고, 12월 4일 종가 5,241.55는 종가로 되찾지 못했습니다. 수급은 오후 2시 기관 순매수 1,044억원이 15시 −171억원으로 순매도로 돌아섰고 외국인은 8,387억원 순매도입니다. 반면 상한가는 13시 30분과 같은 9개로, 9개 전부가 코스닥 정보보안·인증입니다. 지니언스 70,700원(+29.96%)·한국정보인증 10,940원(+29.93%)이 가격제한폭을 지켰고, 지주사는 DL +16.96%·롯데지주 +14.13%로 마감까지 강했습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 15:07 5,205.33(−36.22p, −0.69%) — 14:00 5,265.55(+0.46%)에서 한 시간 만에 60p 반납, 12/4 종가 5,241.55 아래로 기관 +1,044억(14:00) → −171억(15:00) 순매도 전환 — 오후에 지수를 떠받친 쪽이 기관이었는데 마지막 한 시간에 팔자로 돌아섬 상한가 9개, 13:30과 동일 — 지니언스 70,700원 +29.96%(3,745억)·한국정보인증 10,940원 +29.93%(2,852억)가 가격제한폭 유지, 9개 중 8개가 정보보안·인증 지주사 DL +16.96%·롯데지주 +14.13%·하림지주 +13.86%·HD현대 +12.16% — 테마 +2.39%, 마감까지 상승 유지 반도체 삼성전자 −1.96%·SK하이닉스 −2.39% — 두 종목 대금 5조9,000억으로 상위 30종목(11조6,000억)의 절반, HBM −2.60%·반도체장비 −2.54% 투자경고 첫날 엑스게이트 +3.94%(3,789억)·드림시큐리티 +5.69% — 13:30 +7.6%·+7.8%에서 상승 폭은 줄었지만 플러스 유지">
   <a class="card-link" href="posts/2026-12-07-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 18분</span>
     </div>
-    <h2>15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</h2>
+    <h2 class="card-title">15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</h2>
     <p class="card-summary">12월 7일 코스피는 오후 2시 5,265.55(+0.46%)까지 올랐다가 마감을 앞두고 15시 7분 5,205.33(−36.22p, −0.69%)으로 밀렸습니다. 오전 저점 5,128.12와 12시 49분 고점 5,277.15 사이에서 다섯 번 방향을 바꾼 하루였고, 12월 4일 종가 5,241.55는 종가로 되찾지 못했습니다. 수급은 오후 2시 기관 순매수 1,044억원이 15시 −171억원으로 순매도로 돌아섰고 외국인은 8,387억원 순매도입니다. 반면 상한가는 13시 30분과 같은 9개로, 9개 전부가 코스닥 정보보안·인증입니다. 지니언스 70,700원(+29.96%)·한국정보인증 10,940원(+29.93%)이 가격제한폭을 지켰고, 지주사는 DL +16.96%·롯데지주 +14.13%로 마감까지 강했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 18분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로 12월 7일 코스피는 12시 49분 5,277.15(+0.68%)까지 올랐다가 오후에 다시 밀려 13시 35분 5,229.37(−0.23%)입니다. 12월 4일 종가 5,241.55를 다시 밑돌았고, 오전 저점 5,128.12에서 올라온 101포인트 가운데 48포인트를 반납했습니다. 외국인 순매도는 5,501억원에서 6,567억원으로 늘고 기관 순매수는 2,172억원에서 859억원으로 줄었습니다. 반면 상한가는 7개에서 9개로 늘었습니다. 지니언스가 13시 6분 상한가(70,700원, 거래대금 3,714억원)에 닿았고 9개 중 8개가 정보보안·인증입니다. 오후에 새로 붙은 축은 지주사로 DL +16.46%, GS +14.06%, 롯데지주 +13.90%, HD현대 +11.61%이고, 고려아연은 게르마늄 가격 급등 재료로 +12.96%입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 12:49 5,277.15(+0.68%) → 13:20 5,218.07(−0.45%) → 13:35 5,229.37(−0.23%) — 오전 저점 5,128.12에서 올라온 101p 중 48p 반납, 12/4 종가 5,241.55 아래로 수급은 외국인 −6,567억 vs 기관 +859억 — 11:38 대비 외국인 매도 1,066억 증가·기관 매수 1,313억 감소, 개인도 −882억으로 순매도 복귀 그런데 상한가는 7개 → 9개 — 지니언스 13:06 상한가(70,700원, 3,714억), 한국정보인증 상한가 유지(2,844억), 9개 중 8개가 정보보안·인증 오후 새 축은 지주사 : DL +16.46%·GS +14.06%·롯데지주 +13.90%·HD현대 +11.61% — 자본시장대전환위 출범·김용범 위원장, NAV 할인율 축소 고려아연 +12.96%(1,011,000원) — 재료는 금·은이 아니라 게르마늄. kg당 6,375달러로 1개월 +24%·1년 +118% 투자경고 첫날 엑스게이트 +7.6%(3,239억)·드림시큐리티 +7.8% — 오전 +0.2%·+1.9%에서 상승 폭 확대">
   <a class="card-link" href="posts/2026-12-07-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</h2>
     <p class="card-summary">12월 7일 코스피는 12시 49분 5,277.15(+0.68%)까지 올랐다가 오후에 다시 밀려 13시 35분 5,229.37(−0.23%)입니다. 12월 4일 종가 5,241.55를 다시 밑돌았고, 오전 저점 5,128.12에서 올라온 101포인트 가운데 48포인트를 반납했습니다. 외국인 순매도는 5,501억원에서 6,567억원으로 늘고 기관 순매수는 2,172억원에서 859억원으로 줄었습니다. 반면 상한가는 7개에서 9개로 늘었습니다. 지니언스가 13시 6분 상한가(70,700원, 거래대금 3,714억원)에 닿았고 9개 중 8개가 정보보안·인증입니다. 오후에 새로 붙은 축은 지주사로 DL +16.46%, GS +14.06%, 롯데지주 +13.90%, HD현대 +11.61%이고, 고려아연은 게르마늄 가격 급등 재료로 +12.96%입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다 12월 7일 코스피는 오전 10시 4분 5,146.18(−1.82%)까지 밀렸다가 11시 5분 5,283.42(+0.80%)로 반등했고, 11시 38분 5,250.28(+0.17%)입니다. 고점 5,341.44와 저점 5,128.12 사이를 213포인트(4.16%) 왕복한 뒤 12월 4일 종가(5,241.55) 위로 돌아왔습니다. 외국인은 5,501억원 순매도, 기관은 2,172억원 순매수입니다. 시장 폭은 9시 48분 상승 413·하락 443에서 594·270으로 뒤집혔습니다. 코스닥은 709.05(−0.33%)이고 상한가는 7개인데, 그중 4개가 정보보안·인증입니다(테마 +10.72%). 한국정보인증 상한가(+29.93%, 2,835억원), 지니언스 +21.88%(3,072억원), 엑스게이트 +2.05%(2,535억원)입니다. 오전 후반에는 금속(고려아연 +13.41%)·지주·통신·IT서비스(삼성에스디에스 +12.18%)가 지수를 끌어올렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,341.38 출발 → 10:04 5,146.18(−1.82%) → 11:05 5,283.42(+0.80%) → 11:38 5,250.28(+0.17%) , 고점·저점 213.32p(4.16%) 왕복 수급은 외국인 −5,501억 vs 기관 +2,172억 — 외국인 매도 속도는 30분당 370억 수준으로 줄었고 개인은 −114억으로 중립 시장 폭 상승 594 · 하락 270 (09:48은 413·443) — 10시 4분 상승 336·하락 514에서 1시간 만에 뒤집힘 코스닥 상한가 7개 중 4개가 정보보안·인증: 한국정보인증 +29.93%(2,835억) , 지니언스 +21.88%(3,072억), 파이오링크·휴네시온·인스피언 상한가 투자경고 첫날 엑스게이트 +2.05%(2,535억, 고가 +12.2%)·드림시큐리티 +6.25%(537억) — 제약 속에서도 플러스 오전 후반 새로 붙은 축 고려아연 +13.41%·GS +13.13%·삼성에스디에스 +12.18% — 금속·지주·SI로 자금이 넓어짐">
   <a class="card-link" href="posts/2026-12-07-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</h2>
     <p class="card-summary">12월 7일 코스피는 오전 10시 4분 5,146.18(−1.82%)까지 밀렸다가 11시 5분 5,283.42(+0.80%)로 반등했고, 11시 38분 5,250.28(+0.17%)입니다. 고점 5,341.44와 저점 5,128.12 사이를 213포인트(4.16%) 왕복한 뒤 12월 4일 종가(5,241.55) 위로 돌아왔습니다. 외국인은 5,501억원 순매도, 기관은 2,172억원 순매수입니다. 시장 폭은 9시 48분 상승 413·하락 443에서 594·270으로 뒤집혔습니다. 코스닥은 709.05(−0.33%)이고 상한가는 7개인데, 그중 4개가 정보보안·인증입니다(테마 +10.72%). 한국정보인증 상한가(+29.93%, 2,835억원), 지니언스 +21.88%(3,072억원), 엑스게이트 +2.05%(2,535억원)입니다. 오전 후반에는 금속(고려아연 +13.41%)·지주·통신·IT서비스(삼성에스디에스 +12.18%)가 지수를 끌어올렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다 12월 7일 코스피는 5,341.38(+1.90%)로 출발했지만 9시 30분 하락 전환해 9시 48분 5,178.86(−1.20%)까지 밀렸습니다. 48분 만에 3.1%포인트를 왕복한 것입니다. 외국인은 2,920억원 순매도, 기관은 3,473억원 순매수로 방향이 갈렸고, 삼성전자(−1.59%)·SK하이닉스(−2.55%)는 12월 4일 종가를 아래로 이탈했습니다. 반면 코스닥에서는 정보보안·인증 종목이 상한가 목록의 절반을 채웠습니다. 한국정보인증 +26.25%(거래대금 2,181억원, 코스닥 1위), 지니언스 +14.34%(1,460억원), 파이오링크·휴네시온·인스피언 상한가입니다. 재료는 주말 사이 LG에너지솔루션 랜섬웨어와 11번가 개인정보 유출, 그리고 NSA의 PQC 전환 권고입니다. 투자경고종목이 된 엑스게이트(+0.16%)와 드림시큐리티(+1.94%)는 테마 상승에서 소외됐습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,341.38(+1.90%) 출발 → 09:30 하락 전환 → 09:48 5,178.86(−1.20%) , 48분에 3.1%p 왕복 수급은 외국인 −2,920억 vs 기관 +3,473억 — 개장 초 개인·기관 매수에서 개인이 순매도로 돌아섬 삼성전자 185,800원(−1.59%)·SK하이닉스 1,221,000원(−2.55%) — 12/4 종가(188,800·1,253,000) 아래로 코스닥 상한가 목록 절반이 정보보안·인증: 한국정보인증 +26.25%(2,181억, 거래대금 1위) , 파이오링크 +30.00%, 휴네시온·인스피언 +29.88% 투자경고 첫날 엑스게이트 +0.16%·드림시큐리티 +1.94% — 테마는 오르는데 대표주는 멈춤">
   <a class="card-link" href="posts/2026-12-07-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 15분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</h2>
     <p class="card-summary">12월 7일 코스피는 5,341.38(+1.90%)로 출발했지만 9시 30분 하락 전환해 9시 48분 5,178.86(−1.20%)까지 밀렸습니다. 48분 만에 3.1%포인트를 왕복한 것입니다. 외국인은 2,920억원 순매도, 기관은 3,473억원 순매수로 방향이 갈렸고, 삼성전자(−1.59%)·SK하이닉스(−2.55%)는 12월 4일 종가를 아래로 이탈했습니다. 반면 코스닥에서는 정보보안·인증 종목이 상한가 목록의 절반을 채웠습니다. 한국정보인증 +26.25%(거래대금 2,181억원, 코스닥 1위), 지니언스 +14.34%(1,460억원), 파이오링크·휴네시온·인스피언 상한가입니다. 재료는 주말 사이 LG에너지솔루션 랜섬웨어와 11번가 개인정보 유출, 그리고 NSA의 PQC 전환 권고입니다. 투자경고종목이 된 엑스게이트(+0.16%)와 드림시큐리티(+1.94%)는 테마 상승에서 소외됐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 15분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간 지난주(11월 30일~12월 4일) 미국 3대 지수는 주간으로 0.3% 안에서 끝났습니다. 다우 50,760.79(−0.03%), S&amp;P500 7,297.07(−0.01%), 나스닥 24,186.78(+0.24%)이고 필라델피아 반도체는 +1.91% 올랐습니다. 그런데 그 안에서는 AI·클라우드가 팔리고(엔비디아 −7.76%, 마이크로소프트 −8.69%, 오라클 −8.97%) 사이버보안이 급등했습니다(팔로알토 +27.22%, 크라우드스트라이크 +23.07%). 원인은 오픈AI 매출 목표 미달 보도와 NSA의 양자내성암호 전환 권고였습니다. 다음 주는 12월 FOMC(한국시간 12월 10일 04:00), 11월 CPI(12월 10일 22:30), 브로드컴 실적, 국내 선물·옵션 동시만기가 한 주에 몰려 있습니다. 월요일 개장 전 확인할 세 가지를 함께 정리했습니다. 시장 동향 증시·금리·유가·환율 흐름 정리 S&amp;P500 7,297.07(주간 −0.01%) ·다우 50,760.79(−0.03%) ·나스닥 24,186.78(+0.24%) , 필라델피아 반도체 9,362.48(+1.91%) — 12/3 장중 10,093.44로 1만선을 넘었다가 12/4 하루 −6.40% AI에서 보안으로 — 엔비디아 −7.76% ·마이크로소프트 −8.69% ·오라클 −8.97% ↔ 팔로알토 +27.22% ·크라우드스트라이크 +23.07% ·센티넬원 +26.10% . 10년물은 4.94→5.02%(주간 +8bp) , 금은 +3.95% 다음 주 한 날에 몰림 — 12/10 04:00 FOMC (25bp 인상 87.5~95% 반영), 12/10 07:00 브로드컴 콜 , 12/10 동시만기 , 12/10 22:30 미국 11월 CPI (컨센서스 3.8%)">
   <a class="card-link" href="posts/2026-12-06-weekly.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-06 07:20">2026.12.06</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</h2>
+    <h2 class="card-title">지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</h2>
     <p class="card-summary">지난주(11월 30일~12월 4일) 미국 3대 지수는 주간으로 0.3% 안에서 끝났습니다. 다우 50,760.79(−0.03%), S&amp;P500 7,297.07(−0.01%), 나스닥 24,186.78(+0.24%)이고 필라델피아 반도체는 +1.91% 올랐습니다. 그런데 그 안에서는 AI·클라우드가 팔리고(엔비디아 −7.76%, 마이크로소프트 −8.69%, 오라클 −8.97%) 사이버보안이 급등했습니다(팔로알토 +27.22%, 크라우드스트라이크 +23.07%). 원인은 오픈AI 매출 목표 미달 보도와 NSA의 양자내성암호 전환 권고였습니다. 다음 주는 12월 FOMC(한국시간 12월 10일 04:00), 11월 CPI(12월 10일 22:30), 브로드컴 실적, 국내 선물·옵션 동시만기가 한 주에 몰려 있습니다. 월요일 개장 전 확인할 세 가지를 함께 정리했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="oversold" data-search="12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다 12월 4일 코스피 −5.01% 급락장에서 낙폭 상위에 오른 열 종목을 골라 전일 종가·장중 고가·외국인·기관 수급과 공시를 확인했습니다. 삼성전자 −6.07%·SK하이닉스 −6.28%는 오픈AI 매출 보도와 외국인 순매도가 만든 지수 동반형, HD현대일렉트릭 −10.81%·레인보우로보틱스 −14.09%는 급등 재료 소멸형, 프롬바이오 −18.78%는 유상증자 공시형입니다. 낙폭의 성격을 가르는 네 가지 확인 순서와 종목별 지지·저항 가격대를 정리합니다. 과대낙폭 분석 급락 종목의 낙폭 원인과 가격 구조 코스피 5,241.55(−5.01%) ·코스닥 711.39(−5.92%) — 오전 5,682.55(+2.98%)에서 오후 5,226.87까지 455.68p(8.02%) 왕복 , 14:13·14:43 매도 사이드카 외국인 코스피 −9,265억 (6거래일 만에 순매도) — 종목별로 SK하이닉스 −7,770억 ·삼성전자 −2,247억 ·삼성전기 −1,085억 에 집중, 기관은 삼성전자 +3,534억 으로 받아냄 낙폭 상위 10종목의 성격 — 지수·수급형 (삼성전자·SK하이닉스·삼성전기) / 급등 재료 소멸형 (HD현대일렉트릭 −10.81%·레인보우로보틱스 −14.09%) / 공시 희석형 (프롬바이오 −18.78%, 유상증자 신주 50%)">
   <a class="card-link" href="posts/2026-12-04-oversold-map.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-oversold">과대낙폭 분석</span>
       <time datetime="2026-12-05 18:30">2026.12.05</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다</h2>
+    <h2 class="card-title">12월 4일 과대낙폭 — 코스피 −5% 날 6~19% 빠진 열 종목, 원인은 셋으로 갈렸다</h2>
     <p class="card-summary">12월 4일 코스피 −5.01% 급락장에서 낙폭 상위에 오른 열 종목을 골라 전일 종가·장중 고가·외국인·기관 수급과 공시를 확인했습니다. 삼성전자 −6.07%·SK하이닉스 −6.28%는 오픈AI 매출 보도와 외국인 순매도가 만든 지수 동반형, HD현대일렉트릭 −10.81%·레인보우로보틱스 −14.09%는 급등 재료 소멸형, 프롬바이오 −18.78%는 유상증자 공시형입니다. 낙폭의 성격을 가르는 네 가지 확인 순서와 종목별 지지·저항 가격대를 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="stock" data-search="AI에서 팔고 보안에서 샀다 — 12월 5일 토요일, 간밤 뉴욕 마감과 다음 주 월요일 점검 12월 4일(현지) 뉴욕 3대 지수는 모두 내렸습니다. 다우 50,760.79(−0.77%), S&amp;P500 7,297.07(−1.47%), 나스닥 24,186.78(−2.37%)이고 필라델피아 반도체지수는 6.40% 급락했습니다. 엔비디아가 분기보고서(10-Q) 제출을 넘기고 −7.81%, 오픈AI 매출 목표 미달 보도에 오라클이 3년 6개월 만의 최저가(−9.44%)로 밀렸습니다. 반대편에서는 센티넬원이 실적 발표 후 +19.98% 올랐습니다. 같은 날 11월 비농업 고용은 6,000명 감소로 예상을 뒤집었고 10년물 금리는 5.016%로 7.3bp 내렸습니다. 엔비디아·오라클·센티넬원 세 종목의 가격 구조를 일봉 차트로 정리하고, 12월 4일 −5.01% 급락한 국내 증시와 다음 주 월요일(12/7) 연결점을 짚습니다. 종목 리서치 사업 구조·실적·수주 공시 정리 다우 50,760.79(−0.77%) ·S&amp;P500 7,297.07(−1.47%) ·나스닥 24,186.78(−2.37%) , 필라델피아 반도체 9,362.48(−6.40%) . 주간으로는 나스닥 +0.24%로 보합 11월 비농업 고용 −6,000명 (예상 +8.6만), 실업률 4.0% 로 하락, 9~10월 합산 −7.8만 명 수정. 미 10년물 5.016%(−7.3bp) ·2년물 4.804%, 달러인덱스 104.94 엔비디아 138.81달러(−7.81%) 10 Q 제출 지연 공시, 오라클 97.52달러(−9.44%) 2023년 5월 이후 최저, 센티넬원 31.89달러(+19.98%) 실적·가이던스 상회">
   <a class="card-link" href="posts/2026-12-05-pre-us.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-stock">종목 리서치</span>
       <time datetime="2026-12-05 07:20">2026.12.05</time>
-      <span class="dot">·</span>
-      <span>약 19분</span>
     </div>
-    <h2>AI에서 팔고 보안에서 샀다 — 12월 5일 토요일, 간밤 뉴욕 마감과 다음 주 월요일 점검</h2>
+    <h2 class="card-title">AI에서 팔고 보안에서 샀다 — 12월 5일 토요일, 간밤 뉴욕 마감과 다음 주 월요일 점검</h2>
     <p class="card-summary">12월 4일(현지) 뉴욕 3대 지수는 모두 내렸습니다. 다우 50,760.79(−0.77%), S&amp;P500 7,297.07(−1.47%), 나스닥 24,186.78(−2.37%)이고 필라델피아 반도체지수는 6.40% 급락했습니다. 엔비디아가 분기보고서(10-Q) 제출을 넘기고 −7.81%, 오픈AI 매출 목표 미달 보도에 오라클이 3년 6개월 만의 최저가(−9.44%)로 밀렸습니다. 반대편에서는 센티넬원이 실적 발표 후 +19.98% 올랐습니다. 같은 날 11월 비농업 고용은 6,000명 감소로 예상을 뒤집었고 10년물 금리는 5.016%로 7.3bp 내렸습니다. 엔비디아·오라클·센티넬원 세 종목의 가격 구조를 일봉 차트로 정리하고, 12월 4일 −5.01% 급락한 국내 증시와 다음 주 월요일(12/7) 연결점을 짚습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 19분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="미국 11월 고용보고서 — 신규 고용 −6,000명·실업률 4.0%, 12월 FOMC 앞두고 10년물 5.03%로 후퇴 미국 11월 비농업 신규 고용은 −6,000명으로 시장 예상(+8만 6,000~9만 명)을 크게 밑돌며 마이너스로 돌아섰습니다. 실업률은 4.1%에서 4.0%로 낮아졌고 시간당 평균임금은 전월비 +0.2%(전년비 +3.0%)로 둔화했습니다. 9월 +3,000명·10월 +14만 4,000명으로 두 달치가 7만 8,000명 하향 수정됐습니다. 발표 직후 미 10년물은 5.076%에서 5.03%로, 2년물은 4.86%에서 4.80%로 내렸고 달러인덱스는 21개월 최고(105.31)에서 104.70으로 밀렸습니다. 12월 FOMC(한국시간 12/10 04:00) 25bp 인상은 87.5%로 여전히 반영돼 있습니다. 12월 7일 국내 증시 시나리오와 12월 10일 CPI까지 정리했습니다. 시장 동향 증시·금리·유가·환율 흐름 정리 미 11월 비농업 신규 고용 −6,000명 (예상 +8만 6,000~9만 명, 10월 +16만 5,000→ +14만 4,000명 수정). 9월은 +6만→ +3,000명 으로 수정, 두 달 합계 −7만 8,000명 . 실업률 4.0% (예상 4.1%), 시간당 평균임금 +0.2% (전월비)· +3.0% (전년비) 발표 직후(22:35 KST) 미 10년물 5.03% (−4~5bp)· 2년물 4.80% (−6bp)·30년물 5.38~5.40%, 달러인덱스 104.70 (−0.33%, 21개월 최고 105.31에서 후퇴)· 달러/엔 160.52 (−0.22%) 12월 FOMC(한국시간 12/10 04:00 )는 25bp 인상 87.5% ·50bp 12.5% 로 인상 자체는 유지. 이 보고서로 50bp 명분은 줄었지만, 방향을 가르는 것은 여전히 2027년 점도표 와 12/10 22:30 11월 CPI 코스피는 12/4 5,241.55(−5.01%) 마감. 12/7(월) 첫 확인 가격은 5,226.87 (12/4 저가)과 20일선 5,103.21 , 코스닥은 711.39·20일선 685.08 . 원/달러는 1,322.7원(15:30 종가)">
   <a class="card-link" href="posts/2026-12-04-us-nfp-november.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-04 22:55">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 12분</span>
     </div>
-    <h2>미국 11월 고용보고서 — 신규 고용 −6,000명·실업률 4.0%, 12월 FOMC 앞두고 10년물 5.03%로 후퇴</h2>
+    <h2 class="card-title">미국 11월 고용보고서 — 신규 고용 −6,000명·실업률 4.0%, 12월 FOMC 앞두고 10년물 5.03%로 후퇴</h2>
     <p class="card-summary">미국 11월 비농업 신규 고용은 −6,000명으로 시장 예상(+8만 6,000~9만 명)을 크게 밑돌며 마이너스로 돌아섰습니다. 실업률은 4.1%에서 4.0%로 낮아졌고 시간당 평균임금은 전월비 +0.2%(전년비 +3.0%)로 둔화했습니다. 9월 +3,000명·10월 +14만 4,000명으로 두 달치가 7만 8,000명 하향 수정됐습니다. 발표 직후 미 10년물은 5.076%에서 5.03%로, 2년물은 4.86%에서 4.80%로 내렸고 달러인덱스는 21개월 최고(105.31)에서 104.70으로 밀렸습니다. 12월 FOMC(한국시간 12/10 04:00) 25bp 인상은 87.5%로 여전히 반영돼 있습니다. 12월 7일 국내 증시 시나리오와 12월 10일 CPI까지 정리했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 12분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="12월 4일 장 마감 — 코스피 5,241(−5.01%), 5,682에서 456p 왕복…20% 넘게 오른 종목은 23개 중 10개 12월 4일 코스피는 276.72포인트(5.01%) 내린 5,241.55, 코스닥은 44.74포인트(5.92%) 내린 711.39에 마감했습니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87까지 밀리며 하루에 455.68포인트를 왕복했고, 14시 13분 코스닥·14시 43분 코스피에 매도 사이드카가 나란히 걸렸습니다. 외국인은 코스피에서 9,264억원을 순매도하며 6거래일 만에 팔자로 돌아섰습니다. 장중 20% 이상에 닿은 종목은 23개였지만 종가까지 지킨 종목은 10개뿐이었습니다. 그중 거래대금이 가장 큰 엑스게이트(5,548억)·한컴위드(1,133억)와 상한가를 지킨 한국정보인증·신성델타테크 네 종목의 종가, 수급, 지지·저항과 다음 주 월요일 조건부 시나리오를 정리합니다. 시장 동향 증시·금리·유가·환율 흐름 정리 코스피 5,241.55(−5.01%) ·코스닥 711.39(−5.92%) — 6거래일 상승 마감, 오전 고점 5,682.55에서 저점 5,226.87까지 455.68p(8.0%) 왕복 , 14:13 코스닥·14:43 코스피 매도 사이드카 외국인 코스피 −9,264.8억 (6거래일 만에 순매도)·기관 +4,633.4억·개인 −4,441.6억·기타법인 +9,387.1억(자사주 포함). 코스닥은 외국인 +1,355.8억·기관 −4,323.4억 장중 20% 이상 23개 → 종가 20% 이상 10개 . 엑스게이트 31,700(+22.63%, 5,548억) ·한국정보인증 8,420(+29.94%, 상한가) ·한컴위드 5,900(+22.03%, 1,133억) ·신성델타테크 42,500(+29.97%, 상한가)">
   <a class="card-link" href="posts/2026-12-04-aftermarket.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-04 16:00">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 25분</span>
     </div>
-    <h2>12월 4일 장 마감 — 코스피 5,241(−5.01%), 5,682에서 456p 왕복…20% 넘게 오른 종목은 23개 중 10개</h2>
+    <h2 class="card-title">12월 4일 장 마감 — 코스피 5,241(−5.01%), 5,682에서 456p 왕복…20% 넘게 오른 종목은 23개 중 10개</h2>
     <p class="card-summary">12월 4일 코스피는 276.72포인트(5.01%) 내린 5,241.55, 코스닥은 44.74포인트(5.92%) 내린 711.39에 마감했습니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87까지 밀리며 하루에 455.68포인트를 왕복했고, 14시 13분 코스닥·14시 43분 코스피에 매도 사이드카가 나란히 걸렸습니다. 외국인은 코스피에서 9,264억원을 순매도하며 6거래일 만에 팔자로 돌아섰습니다. 장중 20% 이상에 닿은 종목은 23개였지만 종가까지 지킨 종목은 10개뿐이었습니다. 그중 거래대금이 가장 큰 엑스게이트(5,548억)·한컴위드(1,133억)와 상한가를 지킨 한국정보인증·신성델타테크 네 종목의 종가, 수급, 지지·저항과 다음 주 월요일 조건부 시나리오를 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 25분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="stock" data-search="양자보안 상한가 다음 날 — 미 NSA 경고가 만든 갭과 12월 4일 개장 전 점검 12월 3일 코스닥에서 상한가 16개가 나온 가운데 양자보안·보안주가 거래대금 상위를 채웠습니다. 간밤 미국에서는 NSA와 빅테크 8곳의 양자내성암호 전환 촉구로 팔로알토 +14.2%·아이온큐 +20.3%가 올랐고, 코스피200 야간선물은 868.85(+1.15%)로 마감했습니다. 엑스게이트·아이씨티케이·LG씨엔에스 세 종목의 12월 3일 종가와 수급, 오늘 지켜볼 가격대를 일봉 차트와 함께 정리합니다. 종목 리서치 사업 구조·실적·수주 공시 정리 코스피200 야간선물 868.85(+1.15%) — 장중 838.25까지 밀렸다가 상승 전환, 코스피 환산 약 5,590 간밤 미장은 혼조 — 다우 51,156.87(−0.20%) ·나스닥 24,773.02(+0.34%) ·필라델피아 반도체 +3.90% , 엔비디아만 −0.8% 12/4 시장경보 — 아이씨티케이 투자경고종목 지정 (증거금 100%·신용 불가), 엑스게이트·드림시큐리티는 투자주의">
   <a class="card-link" href="posts/2026-12-04-premarket.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-stock">종목 리서치</span>
       <time datetime="2026-12-04 07:50">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 18분</span>
     </div>
-    <h2>양자보안 상한가 다음 날 — 미 NSA 경고가 만든 갭과 12월 4일 개장 전 점검</h2>
+    <h2 class="card-title">양자보안 상한가 다음 날 — 미 NSA 경고가 만든 갭과 12월 4일 개장 전 점검</h2>
     <p class="card-summary">12월 3일 코스닥에서 상한가 16개가 나온 가운데 양자보안·보안주가 거래대금 상위를 채웠습니다. 간밤 미국에서는 NSA와 빅테크 8곳의 양자내성암호 전환 촉구로 팔로알토 +14.2%·아이온큐 +20.3%가 올랐고, 코스피200 야간선물은 868.85(+1.15%)로 마감했습니다. 엑스게이트·아이씨티케이·LG씨엔에스 세 종목의 12월 3일 종가와 수급, 오늘 지켜볼 가격대를 일봉 차트와 함께 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 18분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="macro" data-search="12월 FOMC 전망과 국내 증시 영향 — 12월 10일 새벽 4시, 25bp 인상보다 2027년 점도표가 변수 12월 FOMC는 12월 8~9일(미국 시간) 열려 결과가 한국시간 12월 10일 새벽 4시, 기자회견이 4시 30분에 나옵니다. 25bp 인상은 91.9% 반영된 가운데 2027년 점도표·워시 의장 발언·다음 날 CPI가 변수입니다. 한미 금리차와 달러, 외국인 수급, 오늘 코스피 −5.01% 급락까지 정리했습니다. 산업·매크로 산업 데이터와 거시 지표 FOMC는 12월 8~9일(미국 시간) , 성명서·점도표는 한국시간 12월 10일 04:00 , 워시 의장 기자회견은 04:30입니다. 오늘(12월 4일)이 아닙니다 25bp 인상(4.00~4.25%) 확률 91.9% , 50bp 8.1%, 동결·인하 0%. 오늘 밤 22:30 미국 11월 고용보고서 (컨센서스 +8만 6,000~9만 명)가 마지막 변수 진짜 승부처는 2027년 점도표 (9월 중앙값 4.1%)와 12월 10일 22:30 11월 CPI . 한미 금리차는 0.75%p에서 인상 시 1.00%p 로, 달러인덱스는 105.16으로 21개월 최고 오늘 코스피 5,241.55(−5.01%) , 코스닥 711.39(−5.92%), 양 시장 매도 사이드카. 외국인은 코스피에서 9,579억 원 순매도 로 전환">
   <a class="card-link" href="posts/2026-12-04-special-fomc-outlook.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-macro">산업·매크로</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 13분</span>
     </div>
-    <h2>12월 FOMC 전망과 국내 증시 영향 — 12월 10일 새벽 4시, 25bp 인상보다 2027년 점도표가 변수</h2>
+    <h2 class="card-title">12월 FOMC 전망과 국내 증시 영향 — 12월 10일 새벽 4시, 25bp 인상보다 2027년 점도표가 변수</h2>
     <p class="card-summary">12월 FOMC는 12월 8~9일(미국 시간) 열려 결과가 한국시간 12월 10일 새벽 4시, 기자회견이 4시 30분에 나옵니다. 25bp 인상은 91.9% 반영된 가운데 2027년 점도표·워시 의장 발언·다음 날 CPI가 변수입니다. 한미 금리차와 달러, 외국인 수급, 오늘 코스피 −5.01% 급락까지 정리했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 13분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도 12월 4일 15시 코스피는 5,253.57(−4.80%), 코스닥은 712.57(−5.76%)입니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87(−5.28%)까지 밀리며 하루 456포인트를 왕복했습니다. 14시 13분 코스닥, 14시 43분 코스피에 매도 사이드카가 잇따라 발동됐고, 외국인은 코스피에서 1조원 안팎 순매도로 돌아섰습니다. 상승 종목은 코스피 83개, 하락은 807개입니다. 살아남은 곳은 양자보안 테마(+13.86%)와 음식료·방어주 일부뿐입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,253.57(−4.80%) (15:05), 오전 고점 5,682.55(+2.98%) → 15:00 무렵 5,226.87(−5.28%), 고점 대비 −455.68p(−8.02%) . 코스닥 712.57(−5.76%) , 장중 저점 708.83(−6.26%) 14:13 코스닥·14:43 코스피 매도 사이드카 . 외국인 −1조원 안팎 순매도 (오전 +3,939억에서 전환), 기관 +7,000억대 방어, 기타법인 +8,428억(SK하이닉스 자사주 포함) 상승 83 · 하락 807 (코스피 15:03). 남은 강세는 양자보안(+13.86%) 과 음식료·방어주 일부, 테마성 소형주뿐">
   <a class="card-link" href="posts/2026-12-04-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 16분</span>
     </div>
-    <h2>15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</h2>
+    <h2 class="card-title">15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</h2>
     <p class="card-summary">12월 4일 15시 코스피는 5,253.57(−4.80%), 코스닥은 712.57(−5.76%)입니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87(−5.28%)까지 밀리며 하루 456포인트를 왕복했습니다. 14시 13분 코스닥, 14시 43분 코스피에 매도 사이드카가 잇따라 발동됐고, 외국인은 코스피에서 1조원 안팎 순매도로 돌아섰습니다. 상승 종목은 코스피 83개, 하락은 807개입니다. 살아남은 곳은 양자보안 테마(+13.86%)와 음식료·방어주 일부뿐입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 16분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝 12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다. 오전 5,682.55(+2.98%)까지 올랐던 코스피가 WSJ의 오픈AI 매출 부진 보도와 나스닥100 선물 급락으로 11시 42분 하락 전환해 장중 5,345선(−3.13%)까지 밀렸습니다. 외국인은 6거래일 만에 6,986억원 순매도로 돌아섰고, 기관이 7,541억원 순매수로 받았지만 지수는 2.5% 빠졌습니다. 상승 종목 143개, 하락 738개입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,379.60(−2.51%) , 오전 고점 5,682.55(+2.98%) → 13:11 5,345선(−3.13%), 고점 대비 −303p(−5.3%) . 상승 143 · 하락 738 외국인 −6,986억 순매도(6거래일 만에 전환) , 기관 +7,541억 (연기금 +3,432·금융투자 +4,418), 개인 −7,733억, 기타법인 +7,273억 코스닥 727.52(−3.78%) . 오른 업종은 통신(+1.65%)·섬유의복(+1.02%)·의료정밀(+0.98%) 셋뿐, 코스닥은 양자보안 테마(+15.99%) 만 남았다">
   <a class="card-link" href="posts/2026-12-04-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 14분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝</h2>
     <p class="card-summary">12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다. 오전 5,682.55(+2.98%)까지 올랐던 코스피가 WSJ의 오픈AI 매출 부진 보도와 나스닥100 선물 급락으로 11시 42분 하락 전환해 장중 5,345선(−3.13%)까지 밀렸습니다. 외국인은 6거래일 만에 6,986억원 순매도로 돌아섰고, 기관이 7,541억원 순매수로 받았지만 지수는 2.5% 빠졌습니다. 상승 종목 143개, 하락 738개입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 14분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환 12월 4일 11시 30분 코스피는 5,563(+0.82%), 코스닥은 743.32(−1.69%)입니다. 코스피는 11시 6분 무렵 5,682.55(+2.98%)까지 올랐다가 5,556.34까지 밀리며 상승분의 4분의 3을 반납했습니다. 지수를 버틴 것은 외국인이 6,242억원 순매수한 반도체(SK하이닉스 +3.07%·삼성전자 +1.62%)이고, 코스닥은 로봇·바이오 약세로 하락 전환했습니다. 외국인 순매수의 89%가 전기전자 한 업종에 몰렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,563.37(+0.82%) , 장중 고점 5,682.55(+2.98%) → 저점 5,556.34, 120p 반납 외국인 +6,242억 순매수(6일째) 중 전기전자에만 6,748억 — 순매수 합계의 89%. 기관 −1,377억, 개인 −8,150억 코스닥 743.32(−1.69%) , 상승 272 vs 하락 587 — 지수보다 종목이 먼저 무너졌다">
   <a class="card-link" href="posts/2026-12-04-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</h2>
     <p class="card-summary">12월 4일 11시 30분 코스피는 5,563(+0.82%), 코스닥은 743.32(−1.69%)입니다. 코스피는 11시 6분 무렵 5,682.55(+2.98%)까지 올랐다가 5,556.34까지 밀리며 상승분의 4분의 3을 반납했습니다. 지수를 버틴 것은 외국인이 6,242억원 순매수한 반도체(SK하이닉스 +3.07%·삼성전자 +1.62%)이고, 코스닥은 로봇·바이오 약세로 하락 전환했습니다. 외국인 순매수의 89%가 전기전자 한 업종에 몰렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다 12월 4일 오전 9시 35분 코스피는 5,651~5,656(+2.4~2.5%), 코스닥은 756.9(+0.11%)입니다. 코스피는 5,600선을 회복해 7거래일째 오르고 있지만 상승 361·하락 450으로 종목의 절반 이상은 내렸습니다. 지수를 끌어올린 것은 SK하이닉스 +4~5%(거래대금 4,567억)·삼성전자 +2%(4,113억)이고, 실제로 돈이 몰린 곳은 양자보안(엑스게이트 이틀째 상한가, 파수AI +19%)과 삼성에스디에스 +8%(장중 +15%)입니다. 어제 급등한 전력기기·전선·로봇은 차익 매물을 받았습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,651~5,656(+2.4~2.5%) , 5,600선 회복… 단 상승 361 vs 하락 450, 지수는 SK하이닉스·삼성전자 몫 수급은 외국인 +3,300~3,500억 순매수로 전환 — 9시 9분 −2,598억에서 뒤집혔고, 기관은 −2,712억 순매도 돈은 두 갈래 — 엑스게이트 이틀째 상한가(33,600원, 818억) , 파수AI +19.5% / 삼성에스디에스 +8.2% (장중 +15.0%)">
   <a class="card-link" href="posts/2026-12-04-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다</h2>
     <p class="card-summary">12월 4일 오전 9시 35분 코스피는 5,651~5,656(+2.4~2.5%), 코스닥은 756.9(+0.11%)입니다. 코스피는 5,600선을 회복해 7거래일째 오르고 있지만 상승 361·하락 450으로 종목의 절반 이상은 내렸습니다. 지수를 끌어올린 것은 SK하이닉스 +4~5%(거래대금 4,567억)·삼성전자 +2%(4,113억)이고, 실제로 돈이 몰린 곳은 양자보안(엑스게이트 이틀째 상한가, 파수AI +19%)과 삼성에스디에스 +8%(장중 +15%)입니다. 어제 급등한 전력기기·전선·로봇은 차익 매물을 받았습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="12월 3일 장 마감 — 코스피 5,518(+3.17%), 한 달 만에 5,500선…양자보안에 상한가 15개 12월 3일 코스피는 169.41포인트(3.17%) 오른 5,518.27, 코스닥은 23.93포인트(3.27%) 오른 756.13에 마감했습니다. 11월 4일 이후 처음으로 5,500선 위에서 끝났고 6거래일 연속 상승입니다. 외국인 7,466억·기관 7,321억 순매수, 개인은 2조4,043억 순매도였습니다. 업종은 기계(+7.02%)·건설(+6.31%)·철강금속(+4.73%) 순이었고, 코스닥에는 상한가 15개가 나왔습니다. 20% 이상 오른 종목 가운데 거래대금이 큰 엑스게이트(3,313억)·LG씨엔에스(3,216억)·아이씨티케이(2,412억) 세 종목의 상승 배경과 종가, 수급, 지지·저항 구간을 일봉 차트와 함께 정리합니다. 시장 동향 증시·금리·유가·환율 흐름 정리 코스피 5,518.27(+3.17%) ·코스닥 756.13(+3.27%) — 6거래일 연속 상승, 코스피는 11/4 이후 첫 5,500선 마감 외국인 +7,466억 ·기관 +7,321억 쌍끌이, 개인 2조4,043억 …외국인 순매수 1위 삼성전자 3,033억 코스닥 상한가 15개 , 20% 이상 20여 종목 — 양자보안 테마 +28.68% , 엑스게이트·아이씨티케이·LG씨엔에스가 거래대금 상위">
   <a class="card-link" href="posts/2026-12-03-aftermarket.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-03 16:00">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 20분</span>
     </div>
-    <h2>12월 3일 장 마감 — 코스피 5,518(+3.17%), 한 달 만에 5,500선…양자보안에 상한가 15개</h2>
+    <h2 class="card-title">12월 3일 장 마감 — 코스피 5,518(+3.17%), 한 달 만에 5,500선…양자보안에 상한가 15개</h2>
     <p class="card-summary">12월 3일 코스피는 169.41포인트(3.17%) 오른 5,518.27, 코스닥은 23.93포인트(3.27%) 오른 756.13에 마감했습니다. 11월 4일 이후 처음으로 5,500선 위에서 끝났고 6거래일 연속 상승입니다. 외국인 7,466억·기관 7,321억 순매수, 개인은 2조4,043억 순매도였습니다. 업종은 기계(+7.02%)·건설(+6.31%)·철강금속(+4.73%) 순이었고, 코스닥에는 상한가 15개가 나왔습니다. 20% 이상 오른 종목 가운데 거래대금이 큰 엑스게이트(3,313억)·LG씨엔에스(3,216억)·아이씨티케이(2,412억) 세 종목의 상승 배경과 종가, 수급, 지지·저항 구간을 일봉 차트와 함께 정리합니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 20분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="stock" data-search="전선 3종목 상한가의 근거와 간밤 미장 연결 — 12월 3일 개장 전 점검 12월 2일 코스피·코스닥에서 상한가 9종목이 나왔습니다. 대원전선·선도전기·KBI메탈의 종가와 거래대금, 미국 BAAJA 법안이라는 공통 재료, 이동평균 기준 지지·저항 구간을 정리하고, 12월 2일 미국 세션에서 강했던 헬스케어·유틸리티와 국내 연결 종목을 같은 표에 놓았습니다. 종목 리서치 사업 구조·실적·수주 공시 정리 12월 2일 정규장 상한가 9종목 — 코스피 3(대원전선·대원전선우·선도전기), 코스닥 6 공통 재료는 미국 에너지 인프라 법안( BAAJA ) — 전력망 인허가 권한 확대 간밤 미장은 갈렸다 — 반도체 약세, 헬스케어·유틸리티 강세">
   <a class="card-link" href="posts/2026-12-03-surge-and-us-link.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-stock">종목 리서치</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 16분</span>
     </div>
-    <h2>전선 3종목 상한가의 근거와 간밤 미장 연결 — 12월 3일 개장 전 점검</h2>
+    <h2 class="card-title">전선 3종목 상한가의 근거와 간밤 미장 연결 — 12월 3일 개장 전 점검</h2>
     <p class="card-summary">12월 2일 코스피·코스닥에서 상한가 9종목이 나왔습니다. 대원전선·선도전기·KBI메탈의 종가와 거래대금, 미국 BAAJA 법안이라는 공통 재료, 이동평균 기준 지지·저항 구간을 정리하고, 12월 2일 미국 세션에서 강했던 헬스케어·유틸리티와 국내 연결 종목을 같은 표에 놓았습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 16분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="stock" data-search="보안·로봇·방산 3분기 점검 — 수주잔고와 매출 구조로 본 공개 데이터 안랩·이글루코퍼레이션, 두산로보틱스·레인보우로보틱스, 한화에어로스페이스·LIG D&amp;A·KAI·쎄트렉아이의 2026년 3분기 실적과 수주잔고를 공시·보도 기준으로 나란히 정리했습니다. 매매 판단이 아닌 공개 데이터 기록입니다. 종목 리서치 사업 구조·실적·수주 공시 정리 안랩 3분기 매출 795억(+23.1%) ·영업이익 109억(+38.7%) — 보안 2사 중 수익성은 안랩 두산로보틱스 매출 161.8억(+59.1%) ·영업손실 134억, 레인보우로보틱스 매출 139.1억(+30.1%) 방산은 이익이 아니라 주문을 봐야 — 한화에어로 매출 −6.0% (4분기 인도 집중), KAI +51.6% (KF 21 양산)">
   <a class="card-link" href="posts/2026-12-03-security-robot-defense-q3.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-stock">종목 리서치</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>보안·로봇·방산 3분기 점검 — 수주잔고와 매출 구조로 본 공개 데이터</h2>
+    <h2 class="card-title">보안·로봇·방산 3분기 점검 — 수주잔고와 매출 구조로 본 공개 데이터</h2>
     <p class="card-summary">안랩·이글루코퍼레이션, 두산로보틱스·레인보우로보틱스, 한화에어로스페이스·LIG D&amp;A·KAI·쎄트렉아이의 2026년 3분기 실적과 수주잔고를 공시·보도 기준으로 나란히 정리했습니다. 매매 판단이 아닌 공개 데이터 기록입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="macro" data-search="11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다 산업통상부가 12월 1일 발표한 11월 수출입 동향을 품목·지역별로 정리했습니다. 수출은 1,216억달러로 월간 역대 최대, 반도체는 630억달러로 전체의 51.8%를 차지했습니다. 산업·매크로 산업 데이터와 거시 지표 11월 수출 1,216억달러 — 월간 역대 최대 반도체 630억달러 , 전체의 51.8% 로 처음 절반을 넘었다 고유가가 수입과 수출 양쪽에 흔적을 남겼다">
   <a class="card-link" href="posts/2026-12-03-november-exports.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-macro">산업·매크로</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 4분</span>
     </div>
-    <h2>11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다</h2>
+    <h2 class="card-title">11월 수출 1,216억달러 — 반도체가 처음으로 절반을 넘었다</h2>
     <p class="card-summary">산업통상부가 12월 1일 발표한 11월 수출입 동향을 품목·지역별로 정리했습니다. 수출은 1,216억달러로 월간 역대 최대, 반도체는 630억달러로 전체의 51.8%를 차지했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 4분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="market" data-search="미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검 12월 2일 코스피는 5,348.86으로 5거래일 연속 상승했고, 미국 10년물 금리는 5.08%로 올랐습니다. 유가·환율 마감 수치와 12월 9일 FOMC 전에 확인할 지표를 발표 시점 기준으로 정리했습니다. 시장 동향 증시·금리·유가·환율 흐름 정리">
   <a class="card-link" href="posts/2026-12-03-market-fomc-week.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-market">시장 동향</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 8분</span>
     </div>
-    <h2>미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검</h2>
+    <h2 class="card-title">미 10년물 5.08%·유가 87달러 — 12월 FOMC를 앞둔 첫 주 시장 점검</h2>
     <p class="card-summary">12월 2일 코스피는 5,348.86으로 5거래일 연속 상승했고, 미국 10년물 금리는 5.08%로 올랐습니다. 유가·환율 마감 수치와 12월 9일 FOMC 전에 확인할 지표를 발표 시점 기준으로 정리했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 8분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다 12월 3일 장 마감 30분 전인 오후 3시 코스피는 5,480~5,487(+2.5~2.6%), 코스닥은 751~753(+2.6~2.8%)입니다. 오후 1시 57분 장중 고점 5,548.02(+3.72%)에서 60포인트 넘게 물러섰고, 그 원인은 반도체입니다. SK하이닉스가 +3.99%에서 +2.71%로, 삼성전자가 20만원 아래(199,000원, +1.79%)로 내려왔습니다. 반면 기계(+6.2%)와 건설(+5.2%)은 상승을 지켰습니다. 두산에너빌리티 +11.29%, 대한전선 +16.54%, 현대건설 +8.32%, GS건설 +8.92%입니다. 수급은 기관 +9,823억으로 1조에 가깝고, 외국인은 집계처에 따라 +3,465억과 +7,349억으로 갈립니다. 최근 1시간으로 좁히면 기관이 -362억으로 순매도로 돌아섰습니다. 오후 막판의 새 흐름은 양자보안 확산으로, 엑스게이트에 이어 우리넷·케이씨에스·케이사인·아이티센피엔에스·아이씨티케이가 상한가에 올랐습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,484(+2.53%) — 13:57 고점 5,548.02에서 64p 반납, 5,500선 종가 회수 불확실 기관 +9,823억 ·외국인 +3,465억(토스 집계 +7,349억), 개인 2조2,645억 …최근 1시간 기관 362억 기계 +6.2% ·건설 +5.2% — 두산에너빌리티 +11.29% , 대한전선 +16.54% , 양자보안 상한가 6종목">
   <a class="card-link" href="posts/2026-12-03-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 13분</span>
     </div>
-    <h2>15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다</h2>
+    <h2 class="card-title">15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다</h2>
     <p class="card-summary">12월 3일 장 마감 30분 전인 오후 3시 코스피는 5,480~5,487(+2.5~2.6%), 코스닥은 751~753(+2.6~2.8%)입니다. 오후 1시 57분 장중 고점 5,548.02(+3.72%)에서 60포인트 넘게 물러섰고, 그 원인은 반도체입니다. SK하이닉스가 +3.99%에서 +2.71%로, 삼성전자가 20만원 아래(199,000원, +1.79%)로 내려왔습니다. 반면 기계(+6.2%)와 건설(+5.2%)은 상승을 지켰습니다. 두산에너빌리티 +11.29%, 대한전선 +16.54%, 현대건설 +8.32%, GS건설 +8.92%입니다. 수급은 기관 +9,823억으로 1조에 가깝고, 외국인은 집계처에 따라 +3,465억과 +7,349억으로 갈립니다. 최근 1시간으로 좁히면 기관이 -362억으로 순매도로 돌아섰습니다. 오후 막판의 새 흐름은 양자보안 확산으로, 엑스게이트에 이어 우리넷·케이씨에스·케이사인·아이티센피엔에스·아이씨티케이가 상한가에 올랐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 13분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가 12월 3일 오후 1시 30분 코스피는 5,526(+3.32%), 코스닥은 752(+2.7%)입니다. 12시 30분 5,500.26으로 21거래일 만에 5,500선을 되찾았고 장중 5,531.14까지 올랐습니다. 기관이 +1조258억(연기금 5,401억·증권 4,657억)으로 매수를 키웠고, 외국인도 +1,987억으로 순매수로 돌아섰습니다(개인 -1조7,620억). 오전 주도주였던 건설을 기계가 추월했습니다(기계 +6.7%, 건설 +6.6%). 두산에너빌리티 +11.70%(12:15 변동성완화장치), 대한전선 +19.01%, 삼성전기 +9.15%, SK하이닉스 +4.73%. 오후에 새로 붙은 테마는 양자보안으로 엑스게이트가 상한가(+29.90%, 거래대금 3,255억)입니다. 장전 리포트 3종목은 대원전선 +6.62%·KBI메탈 +2.55%가 이동평균선 위를 지켰고, 선도전기는 -1.83%로 120일선(4,047원)을 다시 이탈했습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,526(+3.32%) — 21거래일 만에 5,500선 재탈환, 장중 고점 5,531.14, 6거래일 연속 상승 기관 +1조258억 ·외국인 +1,987억(순매수 재전환), 개인 1조7,620억 기계 +6.7% ·건설 +6.6% — 두산에너빌리티 +11.70% , 대한전선 +19.01% , 새 테마 양자보안 엑스게이트 상한가">
   <a class="card-link" href="posts/2026-12-03-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 13분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가</h2>
     <p class="card-summary">12월 3일 오후 1시 30분 코스피는 5,526(+3.32%), 코스닥은 752(+2.7%)입니다. 12시 30분 5,500.26으로 21거래일 만에 5,500선을 되찾았고 장중 5,531.14까지 올랐습니다. 기관이 +1조258억(연기금 5,401억·증권 4,657억)으로 매수를 키웠고, 외국인도 +1,987억으로 순매수로 돌아섰습니다(개인 -1조7,620억). 오전 주도주였던 건설을 기계가 추월했습니다(기계 +6.7%, 건설 +6.6%). 두산에너빌리티 +11.70%(12:15 변동성완화장치), 대한전선 +19.01%, 삼성전기 +9.15%, SK하이닉스 +4.73%. 오후에 새로 붙은 테마는 양자보안으로 엑스게이트가 상한가(+29.90%, 거래대금 3,255억)입니다. 장전 리포트 3종목은 대원전선 +6.62%·KBI메탈 +2.55%가 이동평균선 위를 지켰고, 선도전기는 -1.83%로 120일선(4,047원)을 다시 이탈했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 13분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다 12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다. 오전 11시 12분 5,497.88(+2.79%)까지 올랐다가 40포인트가량 반납했습니다. 상승 주체는 외국인에서 기관으로 바뀌었습니다(기관 +6,866억, 외국인 +78억). 돈은 전력기기·전선(대한전선 +20.00%, 거래대금 2,137억), 건설·데이터센터(삼성E&amp;A +9.56%, 3조6,376억 수주 공시), 반도체(삼성전기 +4.42%, 삼성전자·SK하이닉스 2%대) 세 곳에 몰렸습니다. 09시 30분 상한가였던 코나아이는 상한가를 유지했고 유라클은 상한가가 풀렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,456(+2.0%) — 오전 고점 5,497.88에서 40p 반납, 오후 기준선은 5,450 상승 주체가 바뀌었다 — 기관 +6,866억 , 외국인 +78억(사실상 중립), 개인 −8,367억 돈은 세 곳으로 — 대한전선 +20.00% , 삼성E&amp;A +9.56% (3조6,376억 수주), 반도체 대형주 2%대">
   <a class="card-link" href="posts/2026-12-03-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다</h2>
     <p class="card-summary">12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다. 오전 11시 12분 5,497.88(+2.79%)까지 올랐다가 40포인트가량 반납했습니다. 상승 주체는 외국인에서 기관으로 바뀌었습니다(기관 +6,866억, 외국인 +78억). 돈은 전력기기·전선(대한전선 +20.00%, 거래대금 2,137억), 건설·데이터센터(삼성E&amp;A +9.56%, 3조6,376억 수주 공시), 반도체(삼성전기 +4.42%, 삼성전자·SK하이닉스 2%대) 세 곳에 몰렸습니다. 09시 30분 상한가였던 코나아이는 상한가를 유지했고 유라클은 상한가가 풀렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환 12월 3일 오전 9시 30분 코스피는 5,399.24(+0.94%), 코스닥은 741.02(+1.20%)입니다. 기관과 외국인이 코스피에서 순매수인 가운데 2027년 지역화폐 예산 확대와 디지털자산기본법 공청회를 재료로 핀테크·결제주가 상한가에 몰렸고, 전선은 어제 상한가 3종목 대신 LS일렉트릭·대한전선 등 대형주로 순환했습니다. OCI홀딩스는 SK실트론 8,065억원 공급계약 공시로 태양광·재생에너지와 함께 올랐습니다. 장중 시황 장중 수급·특징주·테마 흐름">
   <a class="card-link" href="posts/2026-12-03-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 9분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</h2>
     <p class="card-summary">12월 3일 오전 9시 30분 코스피는 5,399.24(+0.94%), 코스닥은 741.02(+1.20%)입니다. 기관과 외국인이 코스피에서 순매수인 가운데 2027년 지역화폐 예산 확대와 디지털자산기본법 공청회를 재료로 핀테크·결제주가 상한가에 몰렸고, 전선은 어제 상한가 3종목 대신 LS일렉트릭·대한전선 등 대형주로 순환했습니다. OCI홀딩스는 SK실트론 8,065억원 공급계약 공시로 태양광·재생에너지와 함께 올랐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 9분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
+      </div>
+      <div class="empty-state" id="noResults" hidden>
+        <strong>조건에 맞는 리포트가 없습니다</strong>
+        검색어를 줄이거나 다른 카테고리를 골라 보세요.
+      </div>
     </div>
     <aside class="listing-aside">
       <div class="aside-box">
@@ -628,7 +700,7 @@
       </div>
     </aside>
   </div>
-  <div class="wrap">
+  <div class="wrap listing-foot">
     <div class="src-badge " role="note" aria-label="데이터 기준과 출처">
   <span class="src-item"><span class="src-key">기준</span>2026-12-08 07:50</span>
   <span class="src-item"><span class="src-key">출처</span>KRX · DART · 야후 파이낸스</span>
@@ -663,5 +735,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="static/app.js?v=1796687631" defer></script>
 </body>
 </html>

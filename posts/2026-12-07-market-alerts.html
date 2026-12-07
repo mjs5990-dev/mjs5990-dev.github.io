@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목 | 수급맥</title>
 <meta name="description" content="12월 7일(월) 한국거래소 시장경보를 정리했습니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="12월 7일 시장경보 — 투자경고 신규 2종목(드림시큐리티·엑스게이트), 단기과열 10종목 단일가, 투자주의 17종목 | 수급맥">
 <meta property="og:description" content="12월 7일(월) 한국거래소 시장경보를 정리했습니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/posts/2026-12-07-market-alerts.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="page-post">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html" class="is-active">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html" class="is-active">시장 동향</a><a href="../category/intraday.html">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -64,6 +84,7 @@
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#시장경보는-세-단계-단기과열은-별도-제도">시장경보는 세 단계, 단기과열은 별도 제도</a></li><li class="toc-li"><a href="#1-투자경고-오늘-새로-붙은-두-종목">1. 투자경고 — 오늘 새로 붙은 두 종목</a></li><li class="toc-li"><a href="#2-단기과열-우선주-10종목이-30분-단위로-거래됐다">2. 단기과열 — 우선주 10종목이 30분 단위로 거래됐다</a></li><li class="toc-li"><a href="#3-투자주의-하루짜리-이름-17개-절반은-소수계좌">3. 투자주의 — 하루짜리 이름 17개, 절반은 '소수계좌'</a></li><li class="toc-li"><a href="#오늘-경보가-놓인-자리">오늘 경보가 놓인 자리</a></li><li class="toc-li"><a href="#12월-8일화에-확인할-것">12월 8일(화)에 확인할 것</a></li><li class="toc-li"><a href="#출처">출처</a></li></ol></details>
     <div class="key-box"><p class="key-box-title">핵심 포인트</p><ul><li><strong>투자경고 신규 2종목</strong> — 드림시큐리티 <strong>3,795원(+5.42%, 대금 815억)</strong>·엑스게이트 <strong>34,000원(+7.26%, 대금 3,913억, 장중 35,550원 52주 최고)</strong>. 지정일 12/7, 최초 해제 판단일 <strong>12/18</strong></li><li><strong>단기과열 10종목</strong>(전부 우선주, 가격괴리율 요건) — 30분 단위 단일가매매. 6종목은 <strong>오늘이 종료일</strong>이라 12/8 해제 예정, 한화갤러리아우·신풍제약우·흥국화재우는 <strong>12/9까지</strong> 연장</li><li><strong>투자주의 17종목·23사유</strong>(12/7 하루) — 소수계좌 관련 12건, 투자경고 지정예고 6건, 종가급변 1건. 파커스는 10개 계좌 매수 관여율 <strong>76.39%</strong></li></ul></div>
     
     <div class="post-body">
@@ -72,28 +93,28 @@
 <h2 id="시장경보는-세-단계-단기과열은-별도-제도">시장경보는 세 단계, 단기과열은 별도 제도</h2>
 <p>한국거래소 시장경보제도는 <strong>투자주의 → 투자경고 → 투자위험</strong> 3단계입니다. 단계가 올라갈수록 매매에 직접 제약이 붙고, 투자위험 단계에서는 매매거래가 정지될 수 있습니다. <strong>단기과열종목</strong>은 이 3단계와 별개로, 짧은 기간에 가격이 과열된 종목의 접속매매 방식을 30분 단위 단일가매매로 바꾸는 제도입니다.</p>
 <p class="table-caption">표 1. 제도별 지정 사유와 매매 제한</p>
-<div class="table-wrap"><table><thead><tr><th>구분</th><th>지정 사유(요약)</th><th>매매 제한</th><th>적용 기간</th></tr></thead><tbody><tr><td>투자주의</td><td>소수계좌 거래집중, 종가급변, 특정계좌 매매관여 과다, 투자경고 지정예고 등</td><td>없음(공표만)</td><td>원칙적으로 1거래일</td></tr><tr><td>투자경고</td><td>단기급등(5일 60%↑ 등), 중장기급등(15일 100%↑·1년 초과 200%↑ 등), 불건전 거래 요건</td><td>위탁증거금 <strong>100%</strong>, <strong>신용융자 불가</strong>, <strong>대용증권 불인정</strong></td><td>해제 판단 전까지</td></tr><tr><td>투자위험</td><td>투자경고 상태에서 추가 급등</td><td>투자경고 제한 + <strong>매매거래정지</strong> 가능</td><td>정지일 포함</td></tr><tr><td>단기과열</td><td>주가·회전율·변동성 요건 3회 적출, 또는 우선주 가격괴리율 50% 초과</td><td>정규장 <strong>30분 단위 단일가매매</strong>, 애프터마켓 대상 제외</td><td>3거래일(연장 가능)</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>구분</th><th>지정 사유(요약)</th><th>매매 제한</th><th>적용 기간</th></tr></thead><tbody><tr><td>투자주의</td><td>소수계좌 거래집중, 종가급변, 특정계좌 매매관여 과다, 투자경고 지정예고 등</td><td>없음(공표만)</td><td>원칙적으로 1거래일</td></tr><tr><td>투자경고</td><td>단기급등(5일 60%↑ 등), 중장기급등(15일 100%↑·1년 초과 200%↑ 등), 불건전 거래 요건</td><td>위탁증거금 <strong>100%</strong>, <strong>신용융자 불가</strong>, <strong>대용증권 불인정</strong></td><td>해제 판단 전까지</td></tr><tr><td>투자위험</td><td>투자경고 상태에서 추가 급등</td><td>투자경고 제한 + <strong>매매거래정지</strong> 가능</td><td>정지일 포함</td></tr><tr><td>단기과열</td><td>주가·회전율·변동성 요건 3회 적출, 또는 우선주 가격괴리율 50% 초과</td><td>정규장 <strong>30분 단위 단일가매매</strong>, 애프터마켓 대상 제외</td><td>3거래일(연장 가능)</td></tr></tbody></table></div>
 <p>투자경고종목은 여기에 하나가 더 붙습니다. 지정일 이후 <strong>2일 동안 주가가 40% 이상 오르고 지정 전일 종가보다 높으면 1회에 한해 매매거래가 정지</strong>될 수 있습니다. 지정 이후에도 계속 급등하면 투자위험종목으로 격상됩니다(<a href="https://kind.krx.co.kr/external/2026/12/04/000795/20261204001907/70804.htm" target="_blank" rel="noopener">KIND 투자경고 지정 공시</a>).</p>
 <h2 id="1-투자경고-오늘-새로-붙은-두-종목">1. 투자경고 — 오늘 새로 붙은 두 종목</h2>
 <p>12월 7일부터 효력이 발생하는 투자경고종목은 <strong>드림시큐리티와 엑스게이트</strong> 두 종목입니다. 두 종목 모두 12월 3일 투자경고 지정예고(12월 4일 하루 투자주의)를 거쳐, 12월 4일 종가가 지정 요건을 채우면서 지정됐습니다.</p>
 <p class="table-caption">표 2. 12월 7일 신규 투자경고종목</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>12월 7일 종가</th><th>등락률</th><th>장중 고가</th><th>거래대금</th><th>지정 사유</th></tr></thead><tbody><tr><td>드림시큐리티</td><td>3,795원</td><td>+5.42%</td><td>4,025원</td><td>815억원</td><td>단기급등(12/4 종가가 5일 전 대비 60%↑, 15일 최고가, 지수 대비 5배↑)</td></tr><tr><td>엑스게이트</td><td>34,000원</td><td>+7.26%</td><td>35,550원(52주 최고)</td><td>3,913억원</td><td>단기급등 + 초장기상승·불건전(1년 초과 상승률 200%↑, 매수관여율 상위 10계좌 4일 이상)</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>12월 7일 종가</th><th>등락률</th><th>장중 고가</th><th>거래대금</th><th>지정 사유</th></tr></thead><tbody><tr><td>드림시큐리티</td><td>3,795원</td><td>+5.42%</td><td>4,025원</td><td>815억원</td><td>단기급등(12/4 종가가 5일 전 대비 60%↑, 15일 최고가, 지수 대비 5배↑)</td></tr><tr><td>엑스게이트</td><td>34,000원</td><td>+7.26%</td><td>35,550원(52주 최고)</td><td>3,913억원</td><td>단기급등 + 초장기상승·불건전(1년 초과 상승률 200%↑, 매수관여율 상위 10계좌 4일 이상)</td></tr></tbody></table></div>
 <p>두 종목 모두 지정 첫날에도 올랐습니다. 엑스게이트는 장중 35,550원으로 <strong>52주 최고가를 새로 썼고</strong>, 드림시큐리티도 4,025원까지 올랐습니다. 투자경고로 위탁증거금 100%·신용융자 불가가 적용됐는데도 수급이 붙었다는 뜻입니다. 같은 날 정보보안 테마가 14.14% 오르며 상한가 10개 중 8개를 그 안에서 냈으니, <strong>제도 제약보다 테마 자금이 먼저 움직인 하루</strong>였습니다.</p>
 <p>두 종목의 <strong>최초 해제 판단일은 12월 18일</strong>(예정)입니다. 그날 ① 5일 전 종가 대비 60%(엑스게이트는 45%) 이상 상승 ② 15일 전 종가 대비 100%(75%) 이상 상승 ③ 최근 15일 종가 중 최고가 — 세 가지에 <strong>모두 해당하지 않으면</strong> 그 다음 날 해제됩니다. 하나라도 해당하면 하루씩 순연해 다시 판단합니다. 해제일 당일에는 '지정해제 및 재지정 예고' 사유로 투자주의종목이 됩니다.</p>
 <p class="table-caption">표 3. 투자경고 지정 중인 종목(12월 7일 기준 21종목)과 최초 해제 판단일</p>
-<div class="table-wrap"><table><thead><tr><th>최초 판단일</th><th>종목</th></tr></thead><tbody><tr><td>12월 8일</td><td>대한광통신</td></tr><tr><td>12월 9일</td><td>휴림로봇</td></tr><tr><td>12월 11일</td><td>휴림에이텍</td></tr><tr><td>12월 14일</td><td>RF머트리얼즈, 대성하이텍</td></tr><tr><td>12월 15일</td><td>라온시큐어, 안랩, 케이앤에스아이앤씨</td></tr><tr><td>12월 16일</td><td>에이전트AI</td></tr><tr><td>12월 17일</td><td>스피어, 아이씨티케이, 아이크래프트, 우리로, 퀀텀레일, 티앤이코리아</td></tr><tr><td>12월 18일</td><td>드림시큐리티, 엑스게이트</td></tr><tr><td>재확인 필요</td><td>에이엔피, 뉴인텍, 형지글로벌, 듀오백(매매거래정지 중)</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>최초 판단일</th><th>종목</th></tr></thead><tbody><tr><td>12월 8일</td><td>대한광통신</td></tr><tr><td>12월 9일</td><td>휴림로봇</td></tr><tr><td>12월 11일</td><td>휴림에이텍</td></tr><tr><td>12월 14일</td><td>RF머트리얼즈, 대성하이텍</td></tr><tr><td>12월 15일</td><td>라온시큐어, 안랩, 케이앤에스아이앤씨</td></tr><tr><td>12월 16일</td><td>에이전트AI</td></tr><tr><td>12월 17일</td><td>스피어, 아이씨티케이, 아이크래프트, 우리로, 퀀텀레일, 티앤이코리아</td></tr><tr><td>12월 18일</td><td>드림시큐리티, 엑스게이트</td></tr><tr><td>재확인 필요</td><td>에이엔피, 뉴인텍, 형지글로벌, 듀오백(매매거래정지 중)</td></tr></tbody></table></div>
 <p>'최초 판단일'은 각 지정 공시에 적힌 <strong>예정일</strong>이고 실제 해제 확정일이 아닙니다. 매매거래정지가 걸리면 날짜도 함께 밀립니다. 마지막 줄 네 종목은 상장폐지 관련 절차로 거래가 정지돼 있어, 경고 해제보다 거래재개 여부가 먼저인 종목입니다.</p>
 <h2 id="2-단기과열-우선주-10종목이-30분-단위로-거래됐다">2. 단기과열 — 우선주 10종목이 30분 단위로 거래됐다</h2>
 <p>12월 7일 단기과열종목으로 30분 단위 단일가매매가 적용된 종목은 <strong>10개, 전부 우선주</strong>입니다. 사유는 일반 종목의 주가·회전율·변동성 요건이 아니라 <strong>보통주와의 가격괴리율 50% 초과</strong>입니다(<a href="https://open.krx.co.kr/contents/MKD/04/0403/04031200/MKD04031200.jsp" target="_blank" rel="noopener">KRX 단기과열종목 조회</a>).</p>
 <p class="table-caption">표 4. 12월 7일 단기과열종목(가격괴리율 요건)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>종료일</th><th>12월 8일 상태</th></tr></thead><tbody><tr><td>SK증권우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>계양전기우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>덕성우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>성문전자우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>태영건설우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>티와이홀딩스우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>대상홀딩스우</td><td>12월 8일</td><td>단일가 계속</td></tr><tr><td>한화갤러리아우</td><td>12월 9일</td><td>단일가 계속</td></tr><tr><td>신풍제약우</td><td>12월 9일</td><td>단일가 계속</td></tr><tr><td>흥국화재우</td><td>12월 9일</td><td>단일가 계속</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>종료일</th><th>12월 8일 상태</th></tr></thead><tbody><tr><td>SK증권우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>계양전기우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>덕성우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>성문전자우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>태영건설우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>티와이홀딩스우</td><td>12월 7일</td><td>해제 예정</td></tr><tr><td>대상홀딩스우</td><td>12월 8일</td><td>단일가 계속</td></tr><tr><td>한화갤러리아우</td><td>12월 9일</td><td>단일가 계속</td></tr><tr><td>신풍제약우</td><td>12월 9일</td><td>단일가 계속</td></tr><tr><td>흥국화재우</td><td>12월 9일</td><td>단일가 계속</td></tr></tbody></table></div>
 <p>종료일이 12월 7일인 6종목은 <strong>종료일 종가 기준 괴리율이 다시 50%를 넘으면</strong> 3거래일 연장됩니다. 넘지 않으면 12월 8일부터 정상 접속매매로 돌아갑니다. 한화갤러리아우·신풍제약우·흥국화재우는 12월 4일 공시로 이미 12월 9일까지 연장됐습니다. 우선주 단기과열은 연장 횟수 제한이 없어, 괴리율이 유지되는 한 계속 이어질 수 있습니다(<a href="https://regulation.krx.co.kr/contents/RGL/03/03010408/RGL03010408.jsp" target="_blank" rel="noopener">KRX 단기과열완화제도</a>).</p>
 <p><strong>일반 종목 중에서는 우리넷이 지정예고 상태입니다.</strong> 12월 7일이 지정예고일이고 같은 날 지정 여부를 판단합니다. 조건은 ① 종가가 직전 거래일(11,380원)과 예고일 전일 종가보다 높을 것 ② 종가가 직전 40거래일 평균(8,217.5원)의 130%인 10,683원 이상 ③ 최근 2거래일 회전율이 40일 평균의 600% 이상 ④ 최근 2거래일 변동성이 40일 평균의 150% 이상입니다. 우리넷은 12월 7일 <strong>12,090원(+6.24%)</strong>에 마감해 종가 조건과 주가 조건을 충족했고, 장중 변동성도 12.9%로 기준(7.7%)을 넘었습니다. 남은 것은 회전율 요건이며, 이것까지 채우면 <strong>12월 8일부터 3거래일간 30분 단위 단일가매매</strong>가 적용됩니다. 최종 지정 여부는 장 마감 후 공시로 확정됩니다.</p>
 <p>반대로 스튜디오드래곤은 12월 7일이 지정 판단일이었지만, 종가 조건(33,050원 초과)에 못 미친 <strong>30,700원</strong>으로 마감해 지정 요건을 채우지 못했습니다. 지정예고가 곧 지정은 아니라는 것을 보여주는 사례입니다.</p>
 <h2 id="3-투자주의-하루짜리-이름-17개-절반은-소수계좌">3. 투자주의 — 하루짜리 이름 17개, 절반은 '소수계좌'</h2>
 <p>12월 7일 하루 투자주의종목으로 지정된 종목은 <strong>17종목, 23개 사유</strong>입니다. 가장 많은 사유는 소수계좌 거래집중이고, 투자경고 지정예고 6건, 종가급변 1건이 뒤를 잇습니다(한 종목이 여러 사유에 걸리면 중복 집계).</p>
 <p class="table-caption">표 5. 12월 7일 투자주의종목 17개</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>시장</th><th>지정 사유</th></tr></thead><tbody><tr><td>HDC현대EP</td><td>코스피</td><td>종가급변</td></tr><tr><td>대림통상</td><td>코스피</td><td>소수계좌 거래집중</td></tr><tr><td>미래아이앤지</td><td>코스피</td><td>소수계좌 거래집중(3일간 −16.10%, 10개 계좌 매도 관여율 67.83%)</td></tr><tr><td>누리플랜</td><td>코스닥</td><td>소수계좌 거래집중(3일간 +16.81%, 매수 관여율 57.69%)</td></tr><tr><td>라닉스</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>리센스메디컬</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>서울전자통신</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>스카이랩스</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>아이티센피엔에스</td><td>코스닥</td><td>소수계좌 매수관여 과다(15일 +78.0%, 상위 20계좌 33.82%) + 투자경고 지정예고</td></tr><tr><td>아티스트컴퍼니</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>엑세스바이오</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>엑스플러스</td><td>코스닥</td><td>소수계좌 거래집중(매도 우위)</td></tr><tr><td>엑시콘</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>파수AI</td><td>코스닥</td><td>소수계좌 매수관여 과다(15일 +112.2%, 상위 20계좌 31.11%) + 투자경고 지정예고</td></tr><tr><td>파인텍</td><td>코스닥</td><td>소수계좌 거래집중 + 단일계좌 거래량 + 소수계좌 매수관여 과다 + 투자경고 지정예고 (4개)</td></tr><tr><td>파커스</td><td>코스닥</td><td>소수계좌 거래집중(3일간 +15.25%, 10개 계좌 매수 관여율 76.39%)</td></tr><tr><td>한울소재과학</td><td>코스닥</td><td>소수계좌 거래집중</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>시장</th><th>지정 사유</th></tr></thead><tbody><tr><td>HDC현대EP</td><td>코스피</td><td>종가급변</td></tr><tr><td>대림통상</td><td>코스피</td><td>소수계좌 거래집중</td></tr><tr><td>미래아이앤지</td><td>코스피</td><td>소수계좌 거래집중(3일간 −16.10%, 10개 계좌 매도 관여율 67.83%)</td></tr><tr><td>누리플랜</td><td>코스닥</td><td>소수계좌 거래집중(3일간 +16.81%, 매수 관여율 57.69%)</td></tr><tr><td>라닉스</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>리센스메디컬</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>서울전자통신</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>스카이랩스</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>아이티센피엔에스</td><td>코스닥</td><td>소수계좌 매수관여 과다(15일 +78.0%, 상위 20계좌 33.82%) + 투자경고 지정예고</td></tr><tr><td>아티스트컴퍼니</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>엑세스바이오</td><td>코스닥</td><td>소수계좌 거래집중</td></tr><tr><td>엑스플러스</td><td>코스닥</td><td>소수계좌 거래집중(매도 우위)</td></tr><tr><td>엑시콘</td><td>코스닥</td><td>투자경고 지정예고</td></tr><tr><td>파수AI</td><td>코스닥</td><td>소수계좌 매수관여 과다(15일 +112.2%, 상위 20계좌 31.11%) + 투자경고 지정예고</td></tr><tr><td>파인텍</td><td>코스닥</td><td>소수계좌 거래집중 + 단일계좌 거래량 + 소수계좌 매수관여 과다 + 투자경고 지정예고 (4개)</td></tr><tr><td>파커스</td><td>코스닥</td><td>소수계좌 거래집중(3일간 +15.25%, 10개 계좌 매수 관여율 76.39%)</td></tr><tr><td>한울소재과학</td><td>코스닥</td><td>소수계좌 거래집중</td></tr></tbody></table></div>
 <p>투자주의 사유 가운데 가장 많은 것이 <strong>소수계좌 거래집중</strong>입니다. 조건은 ① 당일 종가가 3일 전 종가보다 15% 이상 상승(하락) ② 최근 3일 상위 10개 계좌의 매수(매도) 관여율 40% 이상 ③ 그 10개 계좌 중 5개 이상이 2일 이상 관여 ④ 최근 3일 일평균 거래량 3만주 이상입니다. 넷을 모두 채워야 하고, <strong>매수 관여율이 높으면서 오른 경우와 매도 관여율이 높으면서 빠진 경우</strong> 모두 지정됩니다(<a href="https://moc.krx.co.kr/contents/SVL/M/03010100/MOC03010100.jsp" target="_blank" rel="noopener">시장감시위원회 투자주의종목 안내</a>).</p>
 <p>오늘 지정된 17종목 가운데 6종목은 이미 투자경고 지정예고까지 받았습니다(라닉스·서울전자통신·아이티센피엔에스·엑시콘·파수AI·파인텍). 이들 6종목은 <strong>12월 8일 이후 10거래일 안에 투자경고 요건을 채우면 투자경고종목으로 격상</strong>됩니다. 투자주의는 하루로 끝나지만, 예고는 끝이 아니라 다음 단계의 시작입니다.</p>
 <p>지정 종목의 당일 주가도 갈렸습니다. 엑스플러스는 <strong>−25.51%</strong>로 투자주의 지정과 함께 52주 최저를 새로 썼고, 같은 날 엑시콘은 −11.09%였습니다. 반대로 라닉스는 +13.29%, 파수AI는 +7.73%, 아이티센피엔에스는 +6.18%로 올랐습니다. <strong>같은 '투자주의'라도 매수 쪽 사유(파커스·누리플랜·파수AI)와 매도 쪽 사유(미래아이앤지·엑스플러스)는 방향이 반대</strong>입니다.</p>
@@ -101,7 +122,7 @@
 <ul><li><strong>경보는 상승의 결과입니다.</strong> 오늘 신규 투자경고 2종목과 투자주의 17종목 대부분은 11월 말부터 이어진 급등이 만든 것입니다. 정보보안 테마는 11월 30일부터 여섯 번째 상승 거래일이었고, 투자주의에 오른 종목 상당수가 이 테마 안에 있습니다.</li><li><strong>제도는 매매를 막지 않습니다.</strong> 투자경고종목이 된 엑스게이트와 드림시큐리티는 지정 첫날에도 올랐습니다. 위탁증거금 100%는 '살 수 없다'가 아니라 '현금 100%로만 살 수 있다'입니다. 다만 신용·미수로 포지션을 키우던 자금에게는 같은 제약이 아닙니다.</li><li><strong>단기과열은 우선주에서만 돌고 있습니다.</strong> 오늘 단일가매매 10종목이 전부 우선주라는 것은, 일반 종목에서는 3회 적출 요건을 채운 종목이 없었다는 뜻입니다. 보안 테마가 6일 오르는 동안에도 단기과열 일반 종목이 나오지 않은 이유는, 요건이 '가격' 하나가 아니라 회전율·변동성까지 함께 보기 때문입니다.</li></ul>
 <h2 id="12월-8일화에-확인할-것">12월 8일(화)에 확인할 것</h2>
 <p class="table-caption">표 6. 12월 8일 시장경보 체크리스트</p>
-<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>우리넷</td><td>단기과열종목 지정 공시가 나오는지(3거래일 단일가매매), 회전율 요건 충족 여부</td></tr><tr><td>파수AI·아이티센피엔에스</td><td>12/7 종가가 투자경고 요건을 채워 12/8 지정되는지</td></tr><tr><td>우선주 6종목</td><td>SK증권우·계양전기우·덕성우·성문전자우·태영건설우·티와이홀딩스우의 해제 공시(괴리율 50% 미만)</td></tr><tr><td>드림시큐리티·엑스게이트</td><td>위탁증거금 100% 적용 2일째 거래대금, 지정 후 40% 급등 시 매매거래정지 예고</td></tr><tr><td>퀀텀레일·대성하이텍</td><td>12/4 공시로 예고된 12/8 하루 매매거래정지 확정 여부</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>항목</th><th>확인할 것</th></tr></thead><tbody><tr><td>우리넷</td><td>단기과열종목 지정 공시가 나오는지(3거래일 단일가매매), 회전율 요건 충족 여부</td></tr><tr><td>파수AI·아이티센피엔에스</td><td>12/7 종가가 투자경고 요건을 채워 12/8 지정되는지</td></tr><tr><td>우선주 6종목</td><td>SK증권우·계양전기우·덕성우·성문전자우·태영건설우·티와이홀딩스우의 해제 공시(괴리율 50% 미만)</td></tr><tr><td>드림시큐리티·엑스게이트</td><td>위탁증거금 100% 적용 2일째 거래대금, 지정 후 40% 급등 시 매매거래정지 예고</td></tr><tr><td>퀀텀레일·대성하이텍</td><td>12/4 공시로 예고된 12/8 하루 매매거래정지 확정 여부</td></tr></tbody></table></div>
 <p>12월 8~9일 미국 FOMC 결과(한국시간 12월 10일 새벽 4시)와 12월 10일 미국 11월 CPI·브로드컴 실적이 같은 주에 몰려 있습니다. 경보종목의 다음 갭은 제도가 아니라 이 일정이 만듭니다.</p>
 <h2 id="출처">출처</h2>
 <ul><li>한국거래소 KIND 시장조치 공시: <a href="https://kind.krx.co.kr/external/2026/12/04/000795/20261204001907/70804.htm" target="_blank" rel="noopener">투자경고종목 지정 — 드림시큐리티(2026-12-04 게시, 지정일 12/7)</a>, <a href="https://kind.krx.co.kr/external/2026/12/03/000732/20261203001920/70805.htm" target="_blank" rel="noopener">투자경고종목 지정예고 — 엑스게이트</a>, <a href="https://kind.krx.co.kr/external/2026/12/04/000814/20261204001927/70969.htm" target="_blank" rel="noopener">투자주의 소수계좌 거래집중 — 파커스</a>, <a href="https://kind.krx.co.kr/external/2026/12/04/000813/20261204001926/70969.htm" target="_blank" rel="noopener">누리플랜</a>, <a href="https://kind.krx.co.kr/external/2026/12/04/000797/20261204001909/70805.htm" target="_blank" rel="noopener">투자경고종목 지정예고 — 아이티센피엔에스</a></li><li>제도 안내: <a href="https://regulation.krx.co.kr/contents/RGL/03/03010408/RGL03010408.jsp" target="_blank" rel="noopener">KRX 단기과열완화제도</a>, <a href="https://open.krx.co.kr/contents/MKD/04/0403/04031200/MKD04031200.jsp" target="_blank" rel="noopener">KRX 단기과열종목 조회(2026-12-07)</a>, <a href="https://moc.krx.co.kr/contents/SVL/M/03010100/MOC03010100.jsp" target="_blank" rel="noopener">시장감시위원회 투자주의종목</a></li><li>시세·종가: 코스콤 정규장 종가(12/7 15:30), 한국거래소 일별 매매정보</li><li>공시 목록 대조: <a href="https://www.newstnt.com/news/articleView.html?idxno=732294" target="_blank" rel="noopener">뉴스티앤티 — 12월 4일 적용 투자유의종목 공시 56건</a></li></ul>
@@ -111,9 +132,10 @@
       <p>본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
     </div>
     <nav class="postnav" aria-label="글 이동"><a class="postnav-item" href="2026-12-08-premarket.html"><span>다음 글</span><strong>반도체에서 4%를 빼고 보안에서 8일을 세다 — 12월 8일 화요일 개장 전 점검</strong></a><a class="postnav-item is-prev" href="2026-12-07-oversold-map.html"><span>이전 글</span><strong>12월 7일 과대낙폭 — 코스피엔 두 자릿수 하락이 없던 날, 코스닥 급등주 9개가 10~25% 반납했다</strong></a></nav>
+    <section class="related" aria-labelledby="rel-title"><div class="related-head"><h2 id="rel-title">관련 리포트</h2><a class="related-more" href="../category/market.html">시장 동향 더 보기 →</a></div><div class="related-grid"><a class="rel-card" href="../posts/2026-12-07-aftermarket.html"><span class="tag tag-market">시장 동향</span><strong>12월 7일 장 마감 — 5,341에서 5,128로 213p 왕복, 5,200선 턱걸이…종가 20% 이상은 16개, 상한가 10개</strong><span class="rel-meta">2026.12.07 · 약 18분</span></a><a class="rel-card" href="../posts/2026-12-06-weekly.html"><span class="tag tag-market">시장 동향</span><strong>지수는 제자리, 속은 뒤바뀌었다 — 12월 6일 주간 결산과 FOMC·CPI 주간</strong><span class="rel-meta">2026.12.06 · 약 17분</span></a><a class="rel-card" href="../posts/2026-12-04-us-nfp-november.html"><span class="tag tag-market">시장 동향</span><strong>미국 11월 고용보고서 — 신규 고용 −6,000명·실업률 4.0%, 12월 FOMC 앞두고 10년물 5.03%로 후퇴</strong><span class="rel-meta">2026.12.04 · 약 12분</span></a></div></section>
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#시장경보는-세-단계-단기과열은-별도-제도">시장경보는 세 단계, 단기과열은 별도 제도</a></li><li><a href="#1-투자경고-오늘-새로-붙은-두-종목">1. 투자경고 — 오늘 새로 붙은 두 종목</a></li><li><a href="#2-단기과열-우선주-10종목이-30분-단위로-거래됐다">2. 단기과열 — 우선주 10종목이 30분 단위로 거래됐다</a></li><li><a href="#3-투자주의-하루짜리-이름-17개-절반은-소수계좌">3. 투자주의 — 하루짜리 이름 17개, 절반은 '소수계좌'</a></li><li><a href="#오늘-경보가-놓인-자리">오늘 경보가 놓인 자리</a></li><li><a href="#12월-8일화에-확인할-것">12월 8일(화)에 확인할 것</a></li><li><a href="#출처">출처</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#시장경보는-세-단계-단기과열은-별도-제도">시장경보는 세 단계, 단기과열은 별도 제도</a></li><li class="toc-li"><a href="#1-투자경고-오늘-새로-붙은-두-종목">1. 투자경고 — 오늘 새로 붙은 두 종목</a></li><li class="toc-li"><a href="#2-단기과열-우선주-10종목이-30분-단위로-거래됐다">2. 단기과열 — 우선주 10종목이 30분 단위로 거래됐다</a></li><li class="toc-li"><a href="#3-투자주의-하루짜리-이름-17개-절반은-소수계좌">3. 투자주의 — 하루짜리 이름 17개, 절반은 '소수계좌'</a></li><li class="toc-li"><a href="#오늘-경보가-놓인-자리">오늘 경보가 놓인 자리</a></li><li class="toc-li"><a href="#12월-8일화에-확인할-것">12월 8일(화)에 확인할 것</a></li><li class="toc-li"><a href="#출처">출처</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -143,5 +165,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

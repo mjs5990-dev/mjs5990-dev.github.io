@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다 | 수급맥</title>
 <meta name="description" content="12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다 | 수급맥">
 <meta property="og:description" content="12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/posts/2026-12-03-intraday-1130.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="page-post">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -64,6 +84,7 @@
   <span class="src-item is-rule"><span class="src-key">원칙</span>매수·매도 의견 없음</span>
 </div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#지수는-5500선을-두드렸다가-5450으로-상승-주체는-기관으로">지수는 5,500선을 두드렸다가 5,450으로, 상승 주체는 기관으로</a></li><li class="toc-li"><a href="#주도-섹터-1-전력기기전선-대한전선이-20로-앞장섰다">주도 섹터 1 — 전력기기·전선, 대한전선이 20%로 앞장섰다</a></li><li class="toc-li"><a href="#주도-섹터-2-건설데이터센터-삼성eampa는-공시-두-건이-재료">주도 섹터 2 — 건설·데이터센터, 삼성E&amp;amp;A는 공시 두 건이 재료</a></li><li class="toc-li"><a href="#주도-섹터-3-반도체-지수를-끌어올린-것은-결국-대형주였다">주도 섹터 3 — 반도체, 지수를 끌어올린 것은 결국 대형주였다</a></li><li class="toc-li"><a href="#09시-30분과-달라진-세-가지">09시 30분과 달라진 세 가지</a></li><li class="toc-li"><a href="#그-밖에-오전-후반-눈에-띈-것">그 밖에 오전 후반 눈에 띈 것</a></li><li class="toc-li"><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol></details>
     <div class="key-box"><p class="key-box-title">핵심 포인트</p><ul><li>코스피 <strong>5,456(+2.0%)</strong> — 오전 고점 5,497.88에서 40p 반납, 오후 기준선은 5,450</li><li>상승 주체가 바뀌었다 — 기관 <strong>+6,866억</strong>, 외국인 +78억(사실상 중립), 개인 −8,367억</li><li>돈은 세 곳으로 — 대한전선 <strong>+20.00%</strong>, 삼성E&amp;A <strong>+9.56%</strong>(3조6,376억 수주), 반도체 대형주 2%대</li></ul></div>
     <div class="followup">
   <p class="followup-text">이 글은 <strong>11:30 기준</strong> 기록입니다 · 같은 날 최신 흐름 보기</p>
@@ -75,31 +96,31 @@
 <h2 id="지수는-5500선을-두드렸다가-5450으로-상승-주체는-기관으로">지수는 5,500선을 두드렸다가 5,450으로, 상승 주체는 기관으로</h2>
 <p>12월 2일 종가(코스피 5,348.86, 코스닥 732.20)에서 출발한 코스피는 11시 12분 5,497.88(+2.79%)까지 올라 5,500선을 1포인트 차이로 남겨뒀다가, 11시 30분 5,456선으로 40포인트가량 물러났습니다. 오전 11시 3분 5,468.43(+2.24%)이던 지수가 8분 만에 30포인트를 더 올린 뒤 되돌린 흐름입니다.</p>
 <p class="table-caption">표 1. 12월 3일 오전 지수 흐름</p>
-<div class="table-wrap"><table><thead><tr><th>시각</th><th>코스피</th><th>등락률</th><th>코스닥</th><th>등락률</th></tr></thead><tbody><tr><td>09:30</td><td>5,399.24</td><td>+0.94%</td><td>741.02</td><td>+1.20%</td></tr><tr><td>10:50</td><td>5,462.78</td><td>+2.13%</td><td>—</td><td>—</td></tr><tr><td>11:03</td><td>5,468.43</td><td>+2.24%</td><td>750.43</td><td>+2.49%</td></tr><tr><td>11:11</td><td>5,495.36</td><td>+2.74%</td><td>750.22</td><td>+2.46%</td></tr><tr><td>11:12 (장중 고점)</td><td>5,497.88</td><td>+2.79%</td><td>750.08</td><td>+2.44%</td></tr><tr><td>11:30</td><td>5,456~5,458</td><td>약 +2.0%</td><td>747선</td><td>약 +2.0%</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시각</th><th>코스피</th><th>등락률</th><th>코스닥</th><th>등락률</th></tr></thead><tbody><tr><td>09:30</td><td>5,399.24</td><td>+0.94%</td><td>741.02</td><td>+1.20%</td></tr><tr><td>10:50</td><td>5,462.78</td><td>+2.13%</td><td>—</td><td>—</td></tr><tr><td>11:03</td><td>5,468.43</td><td>+2.24%</td><td>750.43</td><td>+2.49%</td></tr><tr><td>11:11</td><td>5,495.36</td><td>+2.74%</td><td>750.22</td><td>+2.46%</td></tr><tr><td>11:12 (장중 고점)</td><td>5,497.88</td><td>+2.79%</td><td>750.08</td><td>+2.44%</td></tr><tr><td>11:30</td><td>5,456~5,458</td><td>약 +2.0%</td><td>747선</td><td>약 +2.0%</td></tr></tbody></table></div>
 <p>코스닥은 09시 30분 741.02에서 11시대 750선까지 올라 지난 10월 29일 이후 약 한 달 만에 장중 750을 찍었고, 11시 30분에는 747선으로 내려왔습니다. 코스피는 상승 651개·하락 213개·보합 45개(11:33), 코스닥 상한가 종목은 5개 이상입니다. 코스피 쪽 상한가는 0개입니다.</p>
 <p>수급은 방향이 한 번 바뀌었습니다.</p>
 <p class="table-caption">표 2. 코스피 투자주체별 누적 순매수</p>
-<div class="table-wrap"><table><thead><tr><th>시각</th><th>외국인</th><th>기관</th><th>개인</th></tr></thead><tbody><tr><td>09:22</td><td>+350억</td><td>+660억</td><td>-1,200억</td></tr><tr><td>11:00</td><td>+118억</td><td>+4,671억</td><td>-5,730억</td></tr><tr><td>11:33</td><td>+78억</td><td>+6,866억</td><td>-8,367억</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시각</th><th>외국인</th><th>기관</th><th>개인</th></tr></thead><tbody><tr><td>09:22</td><td>+350억</td><td>+660억</td><td>-1,200억</td></tr><tr><td>11:00</td><td>+118억</td><td>+4,671억</td><td>-5,730억</td></tr><tr><td>11:33</td><td>+78억</td><td>+6,866억</td><td>-8,367억</td></tr></tbody></table></div>
 <p>11시 33분 기준 기관 순매수 6,866억원 가운데 연기금이 3,682억원, 증권이 2,929억원입니다. 외국인은 6거래일째 순매수이지만 규모가 78억원까지 줄어 사실상 중립입니다. 장 초반 600억원대였던 외국인 매수가 오전 중반 이후 사라지고, 그 자리를 연기금이 메운 셈입니다. 기관은 4거래일 만에 순매수로 돌아섰습니다. 코스피200 선물은 11시 11분 외국인 +4,200억원, 기관 -3,600억원으로 현물과 반대 방향입니다.</p>
 <p>업종은 건설이 눈에 띄게 달라졌습니다. 09시 6분 +2.54%였던 건설이 11시 33분 +6.38%로 오름폭을 세 배 가까이 키웠고, 기계 +5.18%, 철강금속 +4.62%, 증권 +3.84%, 서비스 +3.35%가 뒤를 이었습니다. 하위는 오락·문화 -1.16%, 음식료품 -0.94%, 의약품 -0.88%입니다.</p>
 <h2 id="주도-섹터-1-전력기기전선-대한전선이-20로-앞장섰다">주도 섹터 1 — 전력기기·전선, 대한전선이 20%로 앞장섰다</h2>
 <p>오전 후반 자금이 가장 많이 몰린 곳은 전력기기·전선입니다. 11시 32분 대한전선이 24,300원(+20.00%)으로 이날 최고 수준까지 올랐고, 같은 시각 거래대금 2,137억원입니다. 09시 6분 +6.42%(21,540원)였던 종목이 두 시간 반 만에 상승률을 세 배로 늘렸습니다. 대한전선은 지난달 27일부터 이날까지 6거래일 연속 오르는 중이고, 11월 27일~12월 2일 다섯 거래일 누적 상승률만 23.85%(같은 기간 코스피 13.53%)입니다.</p>
 <p class="table-caption">표 3. 전력기기·전선 (11:28~11:33)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th><th>비고</th></tr></thead><tbody><tr><td>대한전선</td><td>24,300원</td><td>+20.00%</td><td>2,137억원</td><td>섹터 대장주, 11:11 +13% → 11:28 +19.75%</td></tr><tr><td>LS ELECTRIC</td><td>168,300원</td><td>+10.94%</td><td>1,241억원</td><td>09:13 +5.01%에서 상승폭 확대</td></tr><tr><td>HD현대일렉트릭</td><td>554,000원</td><td>+12.37%</td><td>818억원</td><td>5거래일 연속 상승</td></tr><tr><td>효성중공업</td><td>2,284,000원</td><td>+7.94%</td><td>833억원</td><td></td></tr><tr><td>일진전기</td><td>—</td><td>+7.42%</td><td>541억원</td><td></td></tr><tr><td>LS</td><td>225,000원대</td><td>+7.53%</td><td>440억원</td><td></td></tr><tr><td>산일전기</td><td>149,900원</td><td>+6.39%</td><td>374억원</td><td></td></tr><tr><td>대원전선</td><td>11,810원</td><td>+7.17%</td><td>3,033억원</td><td>거래대금 섹터 1위, 120일선 돌파</td></tr><tr><td>대원전선우</td><td>12,380원</td><td>+26.84%</td><td>248억원</td><td></td></tr><tr><td>KBI메탈</td><td>5,290원대</td><td>+3.93%</td><td>700억원</td><td>60·120일선 위 유지</td></tr><tr><td>선도전기</td><td>4,125원</td><td>+0.73%</td><td>191억원</td><td>저가 3,715원 → 120일선 회복</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th><th>비고</th></tr></thead><tbody><tr><td>대한전선</td><td>24,300원</td><td>+20.00%</td><td>2,137억원</td><td>섹터 대장주, 11:11 +13% → 11:28 +19.75%</td></tr><tr><td>LS ELECTRIC</td><td>168,300원</td><td>+10.94%</td><td>1,241억원</td><td>09:13 +5.01%에서 상승폭 확대</td></tr><tr><td>HD현대일렉트릭</td><td>554,000원</td><td>+12.37%</td><td>818억원</td><td>5거래일 연속 상승</td></tr><tr><td>효성중공업</td><td>2,284,000원</td><td>+7.94%</td><td>833억원</td><td></td></tr><tr><td>일진전기</td><td>—</td><td>+7.42%</td><td>541억원</td><td></td></tr><tr><td>LS</td><td>225,000원대</td><td>+7.53%</td><td>440억원</td><td></td></tr><tr><td>산일전기</td><td>149,900원</td><td>+6.39%</td><td>374억원</td><td></td></tr><tr><td>대원전선</td><td>11,810원</td><td>+7.17%</td><td>3,033억원</td><td>거래대금 섹터 1위, 120일선 돌파</td></tr><tr><td>대원전선우</td><td>12,380원</td><td>+26.84%</td><td>248억원</td><td></td></tr><tr><td>KBI메탈</td><td>5,290원대</td><td>+3.93%</td><td>700억원</td><td>60·120일선 위 유지</td></tr><tr><td>선도전기</td><td>4,125원</td><td>+0.73%</td><td>191억원</td><td>저가 3,715원 → 120일선 회복</td></tr></tbody></table></div>
 <p>전력기기 10종목 합산 거래대금은 1조 3,165억원, 평균 등락률 +10.72%로 이날 오전 주도 섹터 1위입니다(알파패스 집계, 11시 30분 무렵). 특징은 순서입니다. 09시 30분에는 소형 3종목이 상한가·차익, 대형주가 4~6%였는데, 지금은 대형주가 7~20%, 소형주가 0~7%입니다. 자금이 대형으로 옮겨간 뒤 소형까지 다시 끌어올린 모습입니다.</p>
 <p>재료는 두 가지가 겹쳤습니다. 하나는 미국 에너지 인프라 인허가 간소화 법안(BAAJA)의 하원 통과입니다. 12월 1일(현지) 하원이 249대 176으로 가결했고, 상원안 그대로 넘어가 트럼프 대통령 서명만 남았습니다. 전력망 관련 5개 조항(Section 2101·2102·2107·2108·2109)이 그대로 살아 있어 연방에너지규제위원회(FERC)의 장거리 송전망 인허가 권한이 넓어지고, 초고압 변압기·차단기 발주 기반이 마련된다는 해석이 나옵니다.</p>
 <p>다른 하나는 구글의 조지아주 데이터센터 투자 공식화입니다. 170억 달러 규모로, 전력 인프라 비용을 사업자가 전액 부담하는 조건이 포함된 것으로 전해졌습니다(12월 3일 오전 시황 보도). 빅테크가 전력망 비용까지 떠안는다는 것은 송배전·변전 설비 발주로 직결되는 대목입니다.</p>
 <h2 id="주도-섹터-2-건설데이터센터-삼성eampa는-공시-두-건이-재료">주도 섹터 2 — 건설·데이터센터, 삼성E&amp;A는 공시 두 건이 재료</h2>
 <p>건설은 오전 후반 새로 힘을 받은 쪽입니다. 삼성E&amp;A가 67,600원(+9.56%, 거래대금 1,235억원)으로 업종을 끌었고, GS건설 32,000원(+9.78%), 현대건설 83,600원(+8.71%), 두산에너빌리티 53,200원(+9.24%, 968억원), LG씨엔에스 81,800원(+8.63%, 883억원)이 두 자릿수에 가까운 상승률을 냈습니다. 대우건설 +6.50%, DL이앤씨 +6.32%입니다.</p>
 <p class="table-caption">표 4. 건설·데이터센터 (11:32)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>삼성E&amp;A</td><td>67,600원</td><td>+9.56%</td><td>1,235억원</td></tr><tr><td>GS건설</td><td>32,000원</td><td>+9.78%</td><td>359억원</td></tr><tr><td>두산에너빌리티</td><td>53,200원</td><td>+9.24%</td><td>968억원</td></tr><tr><td>현대건설</td><td>83,600원</td><td>+8.71%</td><td>201억원</td></tr><tr><td>LG씨엔에스</td><td>81,800원</td><td>+8.63%</td><td>883억원</td></tr><tr><td>대우건설</td><td>12,290원</td><td>+6.50%</td><td>270억원</td></tr><tr><td>DL이앤씨</td><td>48,750원</td><td>+6.32%</td><td>78억원</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>삼성E&amp;A</td><td>67,600원</td><td>+9.56%</td><td>1,235억원</td></tr><tr><td>GS건설</td><td>32,000원</td><td>+9.78%</td><td>359억원</td></tr><tr><td>두산에너빌리티</td><td>53,200원</td><td>+9.24%</td><td>968억원</td></tr><tr><td>현대건설</td><td>83,600원</td><td>+8.71%</td><td>201억원</td></tr><tr><td>LG씨엔에스</td><td>81,800원</td><td>+8.63%</td><td>883억원</td></tr><tr><td>대우건설</td><td>12,290원</td><td>+6.50%</td><td>270억원</td></tr><tr><td>DL이앤씨</td><td>48,750원</td><td>+6.32%</td><td>78억원</td></tr></tbody></table></div>
 <p>삼성E&amp;A는 이날 공시 두 건이 겹쳤습니다. 3조6,376억원 규모 공사 계약을 체결했다고 밝혔는데, 지난해 연결 매출(9조287억원)의 40.29%에 해당합니다. 계약일은 12월 2일, 공사 기간은 2026년 3월 29일부터 2032년 3월 31일까지입니다. 발주처 비밀유지 요청으로 계약명·상대방·현장은 2027년 5월 28일까지 공시가 유보됐습니다. 지난 2월 받은 약 24억 달러 규모 화학플랜트 수주 통지서(LOA)가 정식 계약으로 확정된 건입니다.</p>
 <p>같은 날 한국신용평가와 NICE신용평가로부터 기업신용등급 'AA-(안정적)'을 받았습니다. 회사는 국내 건설업계 최고 수준이라고 설명했습니다. 3분기 누적 수주 17조 1,000억원, 영업이익 9,619억원으로 연간 목표를 이미 넘겨 연간 목표를 수주 19조원·영업이익 1조 4,000억원으로 올려둔 상태입니다.</p>
 <p>GS건설은 11월 28일 착공한 동해 AI 데이터센터(1단계 1.2GW, 전체 2.4GW)와 앤트로픽 임차 협상 보도가 배경으로 거론됩니다. 초기 100MW 시설 본공사는 2027년 1분기 시작 예정입니다. 현대건설은 포항 AI 데이터센터(수전용량 40MW, 2027년 11월 준공 목표)에 프리콘·패스트트랙을 적용한 사례가 있습니다. 업종 전체로는 해외 플랜트 발주 기대와 주택 원가율 개선 전망이 함께 붙었습니다.</p>
 <h2 id="주도-섹터-3-반도체-지수를-끌어올린-것은-결국-대형주였다">주도 섹터 3 — 반도체, 지수를 끌어올린 것은 결국 대형주였다</h2>
 <p>09시 30분 리포트에서 "지수를 끌어올린 주체가 반도체가 아니다"라고 적었는데, 두 시간 만에 상황이 바뀌었습니다. 반도체 업종은 -0.37%에서 +1.81%로 돌아섰고, 코스피 상승폭 확대의 상당 부분을 삼성전자·SK하이닉스가 담당했습니다.</p>
 <p class="table-caption">표 5. 반도체·부품 (11:32~11:33)</p>
-<div class="table-wrap"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>SK하이닉스</td><td>1,319,000원</td><td>+2.17%</td><td>1조 4,900억원</td></tr><tr><td>삼성전자</td><td>199,500원</td><td>+2.05%</td><td>1조 1,900억원</td></tr><tr><td>삼성전기</td><td>1,039,000원</td><td>+4.42%</td><td>4,555억원</td></tr><tr><td>SK스퀘어</td><td>853,000원</td><td>+2.03%</td><td>2,461억원</td></tr><tr><td>심텍</td><td>—</td><td>+5.02%</td><td>1,088억원</td></tr><tr><td>이수페타시스</td><td>85,300원</td><td>+7.16%</td><td>379억원</td></tr><tr><td>대덕전자</td><td>—</td><td>+7.45%</td><td>611억원</td></tr><tr><td>고영</td><td>—</td><td>+11.70%</td><td>517억원</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종목</th><th>가격</th><th>등락률</th><th>거래대금</th></tr></thead><tbody><tr><td>SK하이닉스</td><td>1,319,000원</td><td>+2.17%</td><td>1조 4,900억원</td></tr><tr><td>삼성전자</td><td>199,500원</td><td>+2.05%</td><td>1조 1,900억원</td></tr><tr><td>삼성전기</td><td>1,039,000원</td><td>+4.42%</td><td>4,555억원</td></tr><tr><td>SK스퀘어</td><td>853,000원</td><td>+2.03%</td><td>2,461억원</td></tr><tr><td>심텍</td><td>—</td><td>+5.02%</td><td>1,088억원</td></tr><tr><td>이수페타시스</td><td>85,300원</td><td>+7.16%</td><td>379억원</td></tr><tr><td>대덕전자</td><td>—</td><td>+7.45%</td><td>611억원</td></tr><tr><td>고영</td><td>—</td><td>+11.70%</td><td>517억원</td></tr></tbody></table></div>
 <p>간밤 뉴욕에서는 엔비디아 -3.00%, 필라델피아 반도체지수 -2.59%였습니다. 젠슨 황 CEO가 하원 비공개 청문회에서 엔비디아 칩 일부가 중국으로 우회 반출된 사실을 인정했다는 보도가 원인입니다. 그런데 국내는 반대로 갔습니다. SK하이닉스는 장중 '130만닉스'를 회복했고 삼성전자는 한때 20만원을 넘었다가 19만 9,500원으로 내려왔습니다.</p>
 <p>반도체 안의 대장주는 삼성전기입니다. MLCC·FC-BGA 가격 인상 효과로 4분기 실적 전망이 올라간 점이 재료입니다. SK증권은 삼성전기 4분기 영업이익 전망을 8,621억원에서 9,204억원(전년 대비 +284%)으로 상향했고, MLCC 평균판매단가가 사상 처음 6원대를 넘은 데 이어 내년 7원선을 넘을 것으로 봤습니다. FC-BGA도 4분기 매출이 전분기 대비 10% 늘고 영업이익률 30%를 넘길 것으로 전망했습니다.</p>
 <p>수요 쪽 근거도 함께 나왔습니다. 트렌드포스에 따르면 북미 빅테크는 메모리 업체와 장기공급계약(LTA)을 맺고도 서버 D램 주문을 더 늘리고 있고, 12월 현재 서버 D램 충족률은 50% 수준입니다. 샌디스크는 데이터센터용 낸드 수요가 견조해 하이퍼스케일 고객이 계약 물량 외 추가 주문을 하고 있다고 밝혔습니다. BAAJA로 전력 병목이 풀리면 GPU·HBM에서 서버 D램·기업용 SSD로 수요 저변이 넓어진다는 해석이 여기에 붙습니다.</p>
@@ -118,9 +139,10 @@
       <p>본 사이트(수급맥)의 모든 자료는 공시·뉴스·공개 데이터를 바탕으로 정리한 정보 제공 목적의 리서치 노트이며, 특정 종목의 매수·매도를 권유하거나 투자 자문을 제공하지 않습니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
     </div>
     <nav class="postnav" aria-label="글 이동"><a class="postnav-item" href="2026-12-03-intraday-1330.html"><span>다음 글</span><strong>13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가</strong></a><a class="postnav-item is-prev" href="2026-12-03-intraday-0930.html"><span>이전 글</span><strong>9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</strong></a></nav>
+    <section class="related" aria-labelledby="rel-title"><div class="related-head"><h2 id="rel-title">관련 리포트</h2><a class="related-more" href="../category/intraday.html">장중 시황 더 보기 →</a></div><div class="related-grid"><a class="rel-card" href="../posts/2026-12-07-intraday-1500.html"><span class="tag tag-intraday">장중 시황</span><strong>15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</strong><span class="rel-meta">2026.12.07 · 약 18분</span></a><a class="rel-card" href="../posts/2026-12-07-intraday-1330.html"><span class="tag tag-intraday">장중 시황</span><strong>13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</strong><span class="rel-meta">2026.12.07 · 약 17분</span></a><a class="rel-card" href="../posts/2026-12-07-intraday-1130.html"><span class="tag tag-intraday">장중 시황</span><strong>11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</strong><span class="rel-meta">2026.12.07 · 약 17분</span></a></div></section>
     <p class="back-link"><a href="../index.html">← 전체 글 목록으로</a></p>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#지수는-5500선을-두드렸다가-5450으로-상승-주체는-기관으로">지수는 5,500선을 두드렸다가 5,450으로, 상승 주체는 기관으로</a></li><li><a href="#주도-섹터-1-전력기기전선-대한전선이-20로-앞장섰다">주도 섹터 1 — 전력기기·전선, 대한전선이 20%로 앞장섰다</a></li><li><a href="#주도-섹터-2-건설데이터센터-삼성eampa는-공시-두-건이-재료">주도 섹터 2 — 건설·데이터센터, 삼성E&amp;amp;A는 공시 두 건이 재료</a></li><li><a href="#주도-섹터-3-반도체-지수를-끌어올린-것은-결국-대형주였다">주도 섹터 3 — 반도체, 지수를 끌어올린 것은 결국 대형주였다</a></li><li><a href="#09시-30분과-달라진-세-가지">09시 30분과 달라진 세 가지</a></li><li><a href="#그-밖에-오전-후반-눈에-띈-것">그 밖에 오전 후반 눈에 띈 것</a></li><li><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#지수는-5500선을-두드렸다가-5450으로-상승-주체는-기관으로">지수는 5,500선을 두드렸다가 5,450으로, 상승 주체는 기관으로</a></li><li class="toc-li"><a href="#주도-섹터-1-전력기기전선-대한전선이-20로-앞장섰다">주도 섹터 1 — 전력기기·전선, 대한전선이 20%로 앞장섰다</a></li><li class="toc-li"><a href="#주도-섹터-2-건설데이터센터-삼성eampa는-공시-두-건이-재료">주도 섹터 2 — 건설·데이터센터, 삼성E&amp;amp;A는 공시 두 건이 재료</a></li><li class="toc-li"><a href="#주도-섹터-3-반도체-지수를-끌어올린-것은-결국-대형주였다">주도 섹터 3 — 반도체, 지수를 끌어올린 것은 결국 대형주였다</a></li><li class="toc-li"><a href="#09시-30분과-달라진-세-가지">09시 30분과 달라진 세 가지</a></li><li class="toc-li"><a href="#그-밖에-오전-후반-눈에-띈-것">그 밖에 오전 후반 눈에 띈 것</a></li><li class="toc-li"><a href="#오늘-남은-확인-지점">오늘 남은 확인 지점</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -150,5 +172,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

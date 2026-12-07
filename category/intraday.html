@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>장중 시황 | 수급맥</title>
 <meta name="description" content="개장 전 점검과 장중 수급·특징주·테마 흐름을 시간대별로 정리합니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="장중 시황 | 수급맥">
 <meta property="og:description" content="개장 전 점검과 장중 수급·특징주·테마 흐름을 시간대별로 정리합니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/category/intraday.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="../feed.xml">
 </head>
 <body class="">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="../index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../category/market.html">시장 동향</a><a href="../category/intraday.html" class="is-active">장중 시황</a><a href="../category/stock.html">종목 리서치</a><a href="../category/macro.html">산업·매크로</a><a href="../category/oversold.html">과대낙폭 분석</a><a href="../about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -54,163 +74,190 @@
 </section>
 <section class="listing">
   <div class="wrap listing-narrow">
-    <div class="chips" role="group" aria-label="카테고리 필터"><a class="chip" href="../index.html">전체</a><a class="chip" href="market.html">시장 동향</a><a class="chip is-on" href="intraday.html">장중 시황</a><a class="chip" href="stock.html">종목 리서치</a><a class="chip" href="macro.html">산업·매크로</a><a class="chip" href="oversold.html">과대낙폭 분석</a></div>
-    <article class="card">
+    <div class="findbar">
+      <div class="search-field">
+        <svg class="search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.6 12.6 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="postSearch" class="search-input" placeholder="종목명·키워드·제목으로 검색" aria-label="장중 시황 검색" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="chips" role="group" aria-label="카테고리 필터"><a class="chip" href="../index.html">전체</a><a class="chip" href="market.html">시장 동향</a><a class="chip is-on" href="intraday.html">장중 시황</a><a class="chip" href="stock.html">종목 리서치</a><a class="chip" href="macro.html">산업·매크로</a><a class="chip" href="oversold.html">과대낙폭 분석</a></div>
+    </div>
+    <p class="filter-status" id="filterStatus" aria-live="polite">전체 12편</p>
+    <div class="post-grid" id="postGrid">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다 12월 7일 코스피는 오후 2시 5,265.55(+0.46%)까지 올랐다가 마감을 앞두고 15시 7분 5,205.33(−36.22p, −0.69%)으로 밀렸습니다. 오전 저점 5,128.12와 12시 49분 고점 5,277.15 사이에서 다섯 번 방향을 바꾼 하루였고, 12월 4일 종가 5,241.55는 종가로 되찾지 못했습니다. 수급은 오후 2시 기관 순매수 1,044억원이 15시 −171억원으로 순매도로 돌아섰고 외국인은 8,387억원 순매도입니다. 반면 상한가는 13시 30분과 같은 9개로, 9개 전부가 코스닥 정보보안·인증입니다. 지니언스 70,700원(+29.96%)·한국정보인증 10,940원(+29.93%)이 가격제한폭을 지켰고, 지주사는 DL +16.96%·롯데지주 +14.13%로 마감까지 강했습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 15:07 5,205.33(−36.22p, −0.69%) — 14:00 5,265.55(+0.46%)에서 한 시간 만에 60p 반납, 12/4 종가 5,241.55 아래로 기관 +1,044억(14:00) → −171억(15:00) 순매도 전환 — 오후에 지수를 떠받친 쪽이 기관이었는데 마지막 한 시간에 팔자로 돌아섬 상한가 9개, 13:30과 동일 — 지니언스 70,700원 +29.96%(3,745억)·한국정보인증 10,940원 +29.93%(2,852억)가 가격제한폭 유지, 9개 중 8개가 정보보안·인증 지주사 DL +16.96%·롯데지주 +14.13%·하림지주 +13.86%·HD현대 +12.16% — 테마 +2.39%, 마감까지 상승 유지 반도체 삼성전자 −1.96%·SK하이닉스 −2.39% — 두 종목 대금 5조9,000억으로 상위 30종목(11조6,000억)의 절반, HBM −2.60%·반도체장비 −2.54% 투자경고 첫날 엑스게이트 +3.94%(3,789억)·드림시큐리티 +5.69% — 13:30 +7.6%·+7.8%에서 상승 폭은 줄었지만 플러스 유지">
   <a class="card-link" href="../posts/2026-12-07-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 18분</span>
     </div>
-    <h2>15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</h2>
+    <h2 class="card-title">15시 장중 시황 — 5,205까지 밀린 코스피, 기관마저 순매도로…상한가 9개는 보안이 지켰다</h2>
     <p class="card-summary">12월 7일 코스피는 오후 2시 5,265.55(+0.46%)까지 올랐다가 마감을 앞두고 15시 7분 5,205.33(−36.22p, −0.69%)으로 밀렸습니다. 오전 저점 5,128.12와 12시 49분 고점 5,277.15 사이에서 다섯 번 방향을 바꾼 하루였고, 12월 4일 종가 5,241.55는 종가로 되찾지 못했습니다. 수급은 오후 2시 기관 순매수 1,044억원이 15시 −171억원으로 순매도로 돌아섰고 외국인은 8,387억원 순매도입니다. 반면 상한가는 13시 30분과 같은 9개로, 9개 전부가 코스닥 정보보안·인증입니다. 지니언스 70,700원(+29.96%)·한국정보인증 10,940원(+29.93%)이 가격제한폭을 지켰고, 지주사는 DL +16.96%·롯데지주 +14.13%로 마감까지 강했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 18분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로 12월 7일 코스피는 12시 49분 5,277.15(+0.68%)까지 올랐다가 오후에 다시 밀려 13시 35분 5,229.37(−0.23%)입니다. 12월 4일 종가 5,241.55를 다시 밑돌았고, 오전 저점 5,128.12에서 올라온 101포인트 가운데 48포인트를 반납했습니다. 외국인 순매도는 5,501억원에서 6,567억원으로 늘고 기관 순매수는 2,172억원에서 859억원으로 줄었습니다. 반면 상한가는 7개에서 9개로 늘었습니다. 지니언스가 13시 6분 상한가(70,700원, 거래대금 3,714억원)에 닿았고 9개 중 8개가 정보보안·인증입니다. 오후에 새로 붙은 축은 지주사로 DL +16.46%, GS +14.06%, 롯데지주 +13.90%, HD현대 +11.61%이고, 고려아연은 게르마늄 가격 급등 재료로 +12.96%입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 12:49 5,277.15(+0.68%) → 13:20 5,218.07(−0.45%) → 13:35 5,229.37(−0.23%) — 오전 저점 5,128.12에서 올라온 101p 중 48p 반납, 12/4 종가 5,241.55 아래로 수급은 외국인 −6,567억 vs 기관 +859억 — 11:38 대비 외국인 매도 1,066억 증가·기관 매수 1,313억 감소, 개인도 −882억으로 순매도 복귀 그런데 상한가는 7개 → 9개 — 지니언스 13:06 상한가(70,700원, 3,714억), 한국정보인증 상한가 유지(2,844억), 9개 중 8개가 정보보안·인증 오후 새 축은 지주사 : DL +16.46%·GS +14.06%·롯데지주 +13.90%·HD현대 +11.61% — 자본시장대전환위 출범·김용범 위원장, NAV 할인율 축소 고려아연 +12.96%(1,011,000원) — 재료는 금·은이 아니라 게르마늄. kg당 6,375달러로 1개월 +24%·1년 +118% 투자경고 첫날 엑스게이트 +7.6%(3,239억)·드림시큐리티 +7.8% — 오전 +0.2%·+1.9%에서 상승 폭 확대">
   <a class="card-link" href="../posts/2026-12-07-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 12시 49분 +0.68%를 다 반납한 코스피, 상한가는 7개에서 9개로</h2>
     <p class="card-summary">12월 7일 코스피는 12시 49분 5,277.15(+0.68%)까지 올랐다가 오후에 다시 밀려 13시 35분 5,229.37(−0.23%)입니다. 12월 4일 종가 5,241.55를 다시 밑돌았고, 오전 저점 5,128.12에서 올라온 101포인트 가운데 48포인트를 반납했습니다. 외국인 순매도는 5,501억원에서 6,567억원으로 늘고 기관 순매수는 2,172억원에서 859억원으로 줄었습니다. 반면 상한가는 7개에서 9개로 늘었습니다. 지니언스가 13시 6분 상한가(70,700원, 거래대금 3,714억원)에 닿았고 9개 중 8개가 정보보안·인증입니다. 오후에 새로 붙은 축은 지주사로 DL +16.46%, GS +14.06%, 롯데지주 +13.90%, HD현대 +11.61%이고, 고려아연은 게르마늄 가격 급등 재료로 +12.96%입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다 12월 7일 코스피는 오전 10시 4분 5,146.18(−1.82%)까지 밀렸다가 11시 5분 5,283.42(+0.80%)로 반등했고, 11시 38분 5,250.28(+0.17%)입니다. 고점 5,341.44와 저점 5,128.12 사이를 213포인트(4.16%) 왕복한 뒤 12월 4일 종가(5,241.55) 위로 돌아왔습니다. 외국인은 5,501억원 순매도, 기관은 2,172억원 순매수입니다. 시장 폭은 9시 48분 상승 413·하락 443에서 594·270으로 뒤집혔습니다. 코스닥은 709.05(−0.33%)이고 상한가는 7개인데, 그중 4개가 정보보안·인증입니다(테마 +10.72%). 한국정보인증 상한가(+29.93%, 2,835억원), 지니언스 +21.88%(3,072억원), 엑스게이트 +2.05%(2,535억원)입니다. 오전 후반에는 금속(고려아연 +13.41%)·지주·통신·IT서비스(삼성에스디에스 +12.18%)가 지수를 끌어올렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,341.38 출발 → 10:04 5,146.18(−1.82%) → 11:05 5,283.42(+0.80%) → 11:38 5,250.28(+0.17%) , 고점·저점 213.32p(4.16%) 왕복 수급은 외국인 −5,501억 vs 기관 +2,172억 — 외국인 매도 속도는 30분당 370억 수준으로 줄었고 개인은 −114억으로 중립 시장 폭 상승 594 · 하락 270 (09:48은 413·443) — 10시 4분 상승 336·하락 514에서 1시간 만에 뒤집힘 코스닥 상한가 7개 중 4개가 정보보안·인증: 한국정보인증 +29.93%(2,835억) , 지니언스 +21.88%(3,072억), 파이오링크·휴네시온·인스피언 상한가 투자경고 첫날 엑스게이트 +2.05%(2,535억, 고가 +12.2%)·드림시큐리티 +6.25%(537억) — 제약 속에서도 플러스 오전 후반 새로 붙은 축 고려아연 +13.41%·GS +13.13%·삼성에스디에스 +12.18% — 금속·지주·SI로 자금이 넓어짐">
   <a class="card-link" href="../posts/2026-12-07-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 17분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 5,128까지 밀렸던 코스피, 1시간 만에 12월 4일 종가를 되찾았다</h2>
     <p class="card-summary">12월 7일 코스피는 오전 10시 4분 5,146.18(−1.82%)까지 밀렸다가 11시 5분 5,283.42(+0.80%)로 반등했고, 11시 38분 5,250.28(+0.17%)입니다. 고점 5,341.44와 저점 5,128.12 사이를 213포인트(4.16%) 왕복한 뒤 12월 4일 종가(5,241.55) 위로 돌아왔습니다. 외국인은 5,501억원 순매도, 기관은 2,172억원 순매수입니다. 시장 폭은 9시 48분 상승 413·하락 443에서 594·270으로 뒤집혔습니다. 코스닥은 709.05(−0.33%)이고 상한가는 7개인데, 그중 4개가 정보보안·인증입니다(테마 +10.72%). 한국정보인증 상한가(+29.93%, 2,835억원), 지니언스 +21.88%(3,072억원), 엑스게이트 +2.05%(2,535억원)입니다. 오전 후반에는 금속(고려아연 +13.41%)·지주·통신·IT서비스(삼성에스디에스 +12.18%)가 지수를 끌어올렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 17분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다 12월 7일 코스피는 5,341.38(+1.90%)로 출발했지만 9시 30분 하락 전환해 9시 48분 5,178.86(−1.20%)까지 밀렸습니다. 48분 만에 3.1%포인트를 왕복한 것입니다. 외국인은 2,920억원 순매도, 기관은 3,473억원 순매수로 방향이 갈렸고, 삼성전자(−1.59%)·SK하이닉스(−2.55%)는 12월 4일 종가를 아래로 이탈했습니다. 반면 코스닥에서는 정보보안·인증 종목이 상한가 목록의 절반을 채웠습니다. 한국정보인증 +26.25%(거래대금 2,181억원, 코스닥 1위), 지니언스 +14.34%(1,460억원), 파이오링크·휴네시온·인스피언 상한가입니다. 재료는 주말 사이 LG에너지솔루션 랜섬웨어와 11번가 개인정보 유출, 그리고 NSA의 PQC 전환 권고입니다. 투자경고종목이 된 엑스게이트(+0.16%)와 드림시큐리티(+1.94%)는 테마 상승에서 소외됐습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,341.38(+1.90%) 출발 → 09:30 하락 전환 → 09:48 5,178.86(−1.20%) , 48분에 3.1%p 왕복 수급은 외국인 −2,920억 vs 기관 +3,473억 — 개장 초 개인·기관 매수에서 개인이 순매도로 돌아섬 삼성전자 185,800원(−1.59%)·SK하이닉스 1,221,000원(−2.55%) — 12/4 종가(188,800·1,253,000) 아래로 코스닥 상한가 목록 절반이 정보보안·인증: 한국정보인증 +26.25%(2,181억, 거래대금 1위) , 파이오링크 +30.00%, 휴네시온·인스피언 +29.88% 투자경고 첫날 엑스게이트 +0.16%·드림시큐리티 +1.94% — 테마는 오르는데 대표주는 멈춤">
   <a class="card-link" href="../posts/2026-12-07-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-07">2026.12.07</time>
-      <span class="dot">·</span>
-      <span>약 15분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 1.90% 갭상승을 40분에 다 토해낸 코스피, 상한가는 정보보안에 몰렸다</h2>
     <p class="card-summary">12월 7일 코스피는 5,341.38(+1.90%)로 출발했지만 9시 30분 하락 전환해 9시 48분 5,178.86(−1.20%)까지 밀렸습니다. 48분 만에 3.1%포인트를 왕복한 것입니다. 외국인은 2,920억원 순매도, 기관은 3,473억원 순매수로 방향이 갈렸고, 삼성전자(−1.59%)·SK하이닉스(−2.55%)는 12월 4일 종가를 아래로 이탈했습니다. 반면 코스닥에서는 정보보안·인증 종목이 상한가 목록의 절반을 채웠습니다. 한국정보인증 +26.25%(거래대금 2,181억원, 코스닥 1위), 지니언스 +14.34%(1,460억원), 파이오링크·휴네시온·인스피언 상한가입니다. 재료는 주말 사이 LG에너지솔루션 랜섬웨어와 11번가 개인정보 유출, 그리고 NSA의 PQC 전환 권고입니다. 투자경고종목이 된 엑스게이트(+0.16%)와 드림시큐리티(+1.94%)는 테마 상승에서 소외됐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 15분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도 12월 4일 15시 코스피는 5,253.57(−4.80%), 코스닥은 712.57(−5.76%)입니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87(−5.28%)까지 밀리며 하루 456포인트를 왕복했습니다. 14시 13분 코스닥, 14시 43분 코스피에 매도 사이드카가 잇따라 발동됐고, 외국인은 코스피에서 1조원 안팎 순매도로 돌아섰습니다. 상승 종목은 코스피 83개, 하락은 807개입니다. 살아남은 곳은 양자보안 테마(+13.86%)와 음식료·방어주 일부뿐입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,253.57(−4.80%) (15:05), 오전 고점 5,682.55(+2.98%) → 15:00 무렵 5,226.87(−5.28%), 고점 대비 −455.68p(−8.02%) . 코스닥 712.57(−5.76%) , 장중 저점 708.83(−6.26%) 14:13 코스닥·14:43 코스피 매도 사이드카 . 외국인 −1조원 안팎 순매도 (오전 +3,939억에서 전환), 기관 +7,000억대 방어, 기타법인 +8,428억(SK하이닉스 자사주 포함) 상승 83 · 하락 807 (코스피 15:03). 남은 강세는 양자보안(+13.86%) 과 음식료·방어주 일부, 테마성 소형주뿐">
   <a class="card-link" href="../posts/2026-12-04-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 16분</span>
     </div>
-    <h2>15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</h2>
+    <h2 class="card-title">15시 장중 시황 — 코스피 5,254(−4.8%), 코스닥 713(−5.8%)…양 시장 매도 사이드카, 외국인 1조 매도</h2>
     <p class="card-summary">12월 4일 15시 코스피는 5,253.57(−4.80%), 코스닥은 712.57(−5.76%)입니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87(−5.28%)까지 밀리며 하루 456포인트를 왕복했습니다. 14시 13분 코스닥, 14시 43분 코스피에 매도 사이드카가 잇따라 발동됐고, 외국인은 코스피에서 1조원 안팎 순매도로 돌아섰습니다. 상승 종목은 코스피 83개, 하락은 807개입니다. 살아남은 곳은 양자보안 테마(+13.86%)와 음식료·방어주 일부뿐입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 16분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝 12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다. 오전 5,682.55(+2.98%)까지 올랐던 코스피가 WSJ의 오픈AI 매출 부진 보도와 나스닥100 선물 급락으로 11시 42분 하락 전환해 장중 5,345선(−3.13%)까지 밀렸습니다. 외국인은 6거래일 만에 6,986억원 순매도로 돌아섰고, 기관이 7,541억원 순매수로 받았지만 지수는 2.5% 빠졌습니다. 상승 종목 143개, 하락 738개입니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,379.60(−2.51%) , 오전 고점 5,682.55(+2.98%) → 13:11 5,345선(−3.13%), 고점 대비 −303p(−5.3%) . 상승 143 · 하락 738 외국인 −6,986억 순매도(6거래일 만에 전환) , 기관 +7,541억 (연기금 +3,432·금융투자 +4,418), 개인 −7,733억, 기타법인 +7,273억 코스닥 727.52(−3.78%) . 오른 업종은 통신(+1.65%)·섬유의복(+1.02%)·의료정밀(+0.98%) 셋뿐, 코스닥은 양자보안 테마(+15.99%) 만 남았다">
   <a class="card-link" href="../posts/2026-12-04-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 14분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 코스피 5,379(−2.5%), 5,682 고점서 303p 반납…오픈AI 쇼크에 외국인 6일 매수 끝</h2>
     <p class="card-summary">12월 4일 13시 30분 코스피는 5,379.60(−2.51%), 코스닥은 727.52(−3.78%)입니다. 오전 5,682.55(+2.98%)까지 올랐던 코스피가 WSJ의 오픈AI 매출 부진 보도와 나스닥100 선물 급락으로 11시 42분 하락 전환해 장중 5,345선(−3.13%)까지 밀렸습니다. 외국인은 6거래일 만에 6,986억원 순매도로 돌아섰고, 기관이 7,541억원 순매수로 받았지만 지수는 2.5% 빠졌습니다. 상승 종목 143개, 하락 738개입니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 14분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환 12월 4일 11시 30분 코스피는 5,563(+0.82%), 코스닥은 743.32(−1.69%)입니다. 코스피는 11시 6분 무렵 5,682.55(+2.98%)까지 올랐다가 5,556.34까지 밀리며 상승분의 4분의 3을 반납했습니다. 지수를 버틴 것은 외국인이 6,242억원 순매수한 반도체(SK하이닉스 +3.07%·삼성전자 +1.62%)이고, 코스닥은 로봇·바이오 약세로 하락 전환했습니다. 외국인 순매수의 89%가 전기전자 한 업종에 몰렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,563.37(+0.82%) , 장중 고점 5,682.55(+2.98%) → 저점 5,556.34, 120p 반납 외국인 +6,242억 순매수(6일째) 중 전기전자에만 6,748억 — 순매수 합계의 89%. 기관 −1,377억, 개인 −8,150억 코스닥 743.32(−1.69%) , 상승 272 vs 하락 587 — 지수보다 종목이 먼저 무너졌다">
   <a class="card-link" href="../posts/2026-12-04-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 코스피 5,563(+0.8%), 5,682 고점에서 120p 반납…코스닥은 −1.7%로 하락 전환</h2>
     <p class="card-summary">12월 4일 11시 30분 코스피는 5,563(+0.82%), 코스닥은 743.32(−1.69%)입니다. 코스피는 11시 6분 무렵 5,682.55(+2.98%)까지 올랐다가 5,556.34까지 밀리며 상승분의 4분의 3을 반납했습니다. 지수를 버틴 것은 외국인이 6,242억원 순매수한 반도체(SK하이닉스 +3.07%·삼성전자 +1.62%)이고, 코스닥은 로봇·바이오 약세로 하락 전환했습니다. 외국인 순매수의 89%가 전기전자 한 업종에 몰렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다 12월 4일 오전 9시 35분 코스피는 5,651~5,656(+2.4~2.5%), 코스닥은 756.9(+0.11%)입니다. 코스피는 5,600선을 회복해 7거래일째 오르고 있지만 상승 361·하락 450으로 종목의 절반 이상은 내렸습니다. 지수를 끌어올린 것은 SK하이닉스 +4~5%(거래대금 4,567억)·삼성전자 +2%(4,113억)이고, 실제로 돈이 몰린 곳은 양자보안(엑스게이트 이틀째 상한가, 파수AI +19%)과 삼성에스디에스 +8%(장중 +15%)입니다. 어제 급등한 전력기기·전선·로봇은 차익 매물을 받았습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,651~5,656(+2.4~2.5%) , 5,600선 회복… 단 상승 361 vs 하락 450, 지수는 SK하이닉스·삼성전자 몫 수급은 외국인 +3,300~3,500억 순매수로 전환 — 9시 9분 −2,598억에서 뒤집혔고, 기관은 −2,712억 순매도 돈은 두 갈래 — 엑스게이트 이틀째 상한가(33,600원, 818억) , 파수AI +19.5% / 삼성에스디에스 +8.2% (장중 +15.0%)">
   <a class="card-link" href="../posts/2026-12-04-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-04">2026.12.04</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 코스피 5,655(+2.5%) 5,600선 회복, 지수는 반도체가 밀고 종목은 보안이 달렸다</h2>
     <p class="card-summary">12월 4일 오전 9시 35분 코스피는 5,651~5,656(+2.4~2.5%), 코스닥은 756.9(+0.11%)입니다. 코스피는 5,600선을 회복해 7거래일째 오르고 있지만 상승 361·하락 450으로 종목의 절반 이상은 내렸습니다. 지수를 끌어올린 것은 SK하이닉스 +4~5%(거래대금 4,567억)·삼성전자 +2%(4,113억)이고, 실제로 돈이 몰린 곳은 양자보안(엑스게이트 이틀째 상한가, 파수AI +19%)과 삼성에스디에스 +8%(장중 +15%)입니다. 어제 급등한 전력기기·전선·로봇은 차익 매물을 받았습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다 12월 3일 장 마감 30분 전인 오후 3시 코스피는 5,480~5,487(+2.5~2.6%), 코스닥은 751~753(+2.6~2.8%)입니다. 오후 1시 57분 장중 고점 5,548.02(+3.72%)에서 60포인트 넘게 물러섰고, 그 원인은 반도체입니다. SK하이닉스가 +3.99%에서 +2.71%로, 삼성전자가 20만원 아래(199,000원, +1.79%)로 내려왔습니다. 반면 기계(+6.2%)와 건설(+5.2%)은 상승을 지켰습니다. 두산에너빌리티 +11.29%, 대한전선 +16.54%, 현대건설 +8.32%, GS건설 +8.92%입니다. 수급은 기관 +9,823억으로 1조에 가깝고, 외국인은 집계처에 따라 +3,465억과 +7,349억으로 갈립니다. 최근 1시간으로 좁히면 기관이 -362억으로 순매도로 돌아섰습니다. 오후 막판의 새 흐름은 양자보안 확산으로, 엑스게이트에 이어 우리넷·케이씨에스·케이사인·아이티센피엔에스·아이씨티케이가 상한가에 올랐습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,484(+2.53%) — 13:57 고점 5,548.02에서 64p 반납, 5,500선 종가 회수 불확실 기관 +9,823억 ·외국인 +3,465억(토스 집계 +7,349억), 개인 2조2,645억 …최근 1시간 기관 362억 기계 +6.2% ·건설 +5.2% — 두산에너빌리티 +11.29% , 대한전선 +16.54% , 양자보안 상한가 6종목">
   <a class="card-link" href="../posts/2026-12-03-intraday-1500.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 13분</span>
     </div>
-    <h2>15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다</h2>
+    <h2 class="card-title">15시 장중 시황 — 코스피 5,484(+2.53%), 5,548 고점에서 64p 반납…전력기기·건설은 지키고 반도체는 밀렸다</h2>
     <p class="card-summary">12월 3일 장 마감 30분 전인 오후 3시 코스피는 5,480~5,487(+2.5~2.6%), 코스닥은 751~753(+2.6~2.8%)입니다. 오후 1시 57분 장중 고점 5,548.02(+3.72%)에서 60포인트 넘게 물러섰고, 그 원인은 반도체입니다. SK하이닉스가 +3.99%에서 +2.71%로, 삼성전자가 20만원 아래(199,000원, +1.79%)로 내려왔습니다. 반면 기계(+6.2%)와 건설(+5.2%)은 상승을 지켰습니다. 두산에너빌리티 +11.29%, 대한전선 +16.54%, 현대건설 +8.32%, GS건설 +8.92%입니다. 수급은 기관 +9,823억으로 1조에 가깝고, 외국인은 집계처에 따라 +3,465억과 +7,349억으로 갈립니다. 최근 1시간으로 좁히면 기관이 -362억으로 순매도로 돌아섰습니다. 오후 막판의 새 흐름은 양자보안 확산으로, 엑스게이트에 이어 우리넷·케이씨에스·케이사인·아이티센피엔에스·아이씨티케이가 상한가에 올랐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 13분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가 12월 3일 오후 1시 30분 코스피는 5,526(+3.32%), 코스닥은 752(+2.7%)입니다. 12시 30분 5,500.26으로 21거래일 만에 5,500선을 되찾았고 장중 5,531.14까지 올랐습니다. 기관이 +1조258억(연기금 5,401억·증권 4,657억)으로 매수를 키웠고, 외국인도 +1,987억으로 순매수로 돌아섰습니다(개인 -1조7,620억). 오전 주도주였던 건설을 기계가 추월했습니다(기계 +6.7%, 건설 +6.6%). 두산에너빌리티 +11.70%(12:15 변동성완화장치), 대한전선 +19.01%, 삼성전기 +9.15%, SK하이닉스 +4.73%. 오후에 새로 붙은 테마는 양자보안으로 엑스게이트가 상한가(+29.90%, 거래대금 3,255억)입니다. 장전 리포트 3종목은 대원전선 +6.62%·KBI메탈 +2.55%가 이동평균선 위를 지켰고, 선도전기는 -1.83%로 120일선(4,047원)을 다시 이탈했습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,526(+3.32%) — 21거래일 만에 5,500선 재탈환, 장중 고점 5,531.14, 6거래일 연속 상승 기관 +1조258억 ·외국인 +1,987억(순매수 재전환), 개인 1조7,620억 기계 +6.7% ·건설 +6.6% — 두산에너빌리티 +11.70% , 대한전선 +19.01% , 새 테마 양자보안 엑스게이트 상한가">
   <a class="card-link" href="../posts/2026-12-03-intraday-1330.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 13분</span>
     </div>
-    <h2>13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가</h2>
+    <h2 class="card-title">13시 30분 장중 시황 — 코스피 5,526(+3.32%), 5,500선 재탈환… 기관 1조 매수에 두산에너빌리티 11%·엑스게이트 상한가</h2>
     <p class="card-summary">12월 3일 오후 1시 30분 코스피는 5,526(+3.32%), 코스닥은 752(+2.7%)입니다. 12시 30분 5,500.26으로 21거래일 만에 5,500선을 되찾았고 장중 5,531.14까지 올랐습니다. 기관이 +1조258억(연기금 5,401억·증권 4,657억)으로 매수를 키웠고, 외국인도 +1,987억으로 순매수로 돌아섰습니다(개인 -1조7,620억). 오전 주도주였던 건설을 기계가 추월했습니다(기계 +6.7%, 건설 +6.6%). 두산에너빌리티 +11.70%(12:15 변동성완화장치), 대한전선 +19.01%, 삼성전기 +9.15%, SK하이닉스 +4.73%. 오후에 새로 붙은 테마는 양자보안으로 엑스게이트가 상한가(+29.90%, 거래대금 3,255억)입니다. 장전 리포트 3종목은 대원전선 +6.62%·KBI메탈 +2.55%가 이동평균선 위를 지켰고, 선도전기는 -1.83%로 120일선(4,047원)을 다시 이탈했습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 13분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다 12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다. 오전 11시 12분 5,497.88(+2.79%)까지 올랐다가 40포인트가량 반납했습니다. 상승 주체는 외국인에서 기관으로 바뀌었습니다(기관 +6,866억, 외국인 +78억). 돈은 전력기기·전선(대한전선 +20.00%, 거래대금 2,137억), 건설·데이터센터(삼성E&amp;A +9.56%, 3조6,376억 수주 공시), 반도체(삼성전기 +4.42%, 삼성전자·SK하이닉스 2%대) 세 곳에 몰렸습니다. 09시 30분 상한가였던 코나아이는 상한가를 유지했고 유라클은 상한가가 풀렸습니다. 장중 시황 장중 수급·특징주·테마 흐름 코스피 5,456(+2.0%) — 오전 고점 5,497.88에서 40p 반납, 오후 기준선은 5,450 상승 주체가 바뀌었다 — 기관 +6,866억 , 외국인 +78억(사실상 중립), 개인 −8,367억 돈은 세 곳으로 — 대한전선 +20.00% , 삼성E&amp;A +9.56% (3조6,376억 수주), 반도체 대형주 2%대">
   <a class="card-link" href="../posts/2026-12-03-intraday-1130.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 11분</span>
     </div>
-    <h2>11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다</h2>
+    <h2 class="card-title">11시 30분 장중 시황 — 대한전선 20%, 삼성E&amp;A 9%대… 돈이 전력기기와 건설로 옮겨갔다</h2>
     <p class="card-summary">12월 3일 오전 11시 30분 코스피는 5,456~5,458(+2.0%), 코스닥은 747선(+2.0%)입니다. 오전 11시 12분 5,497.88(+2.79%)까지 올랐다가 40포인트가량 반납했습니다. 상승 주체는 외국인에서 기관으로 바뀌었습니다(기관 +6,866억, 외국인 +78억). 돈은 전력기기·전선(대한전선 +20.00%, 거래대금 2,137억), 건설·데이터센터(삼성E&amp;A +9.56%, 3조6,376억 수주 공시), 반도체(삼성전기 +4.42%, 삼성전자·SK하이닉스 2%대) 세 곳에 몰렸습니다. 09시 30분 상한가였던 코나아이는 상한가를 유지했고 유라클은 상한가가 풀렸습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 11분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
-<article class="card">
+<article class="card" data-cat="intraday" data-search="9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환 12월 3일 오전 9시 30분 코스피는 5,399.24(+0.94%), 코스닥은 741.02(+1.20%)입니다. 기관과 외국인이 코스피에서 순매수인 가운데 2027년 지역화폐 예산 확대와 디지털자산기본법 공청회를 재료로 핀테크·결제주가 상한가에 몰렸고, 전선은 어제 상한가 3종목 대신 LS일렉트릭·대한전선 등 대형주로 순환했습니다. OCI홀딩스는 SK실트론 8,065억원 공급계약 공시로 태양광·재생에너지와 함께 올랐습니다. 장중 시황 장중 수급·특징주·테마 흐름">
   <a class="card-link" href="../posts/2026-12-03-intraday-0930.html">
-    <div class="card-meta">
+    <div class="card-top">
       <span class="tag tag-intraday">장중 시황</span>
       <time datetime="2026-12-03">2026.12.03</time>
-      <span class="dot">·</span>
-      <span>약 9분</span>
     </div>
-    <h2>9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</h2>
+    <h2 class="card-title">9시 30분 장중 시황 — 지역화폐·스테이블코인에 결제주 상한가, 전선은 대형주로 순환</h2>
     <p class="card-summary">12월 3일 오전 9시 30분 코스피는 5,399.24(+0.94%), 코스닥은 741.02(+1.20%)입니다. 기관과 외국인이 코스피에서 순매수인 가운데 2027년 지역화폐 예산 확대와 디지털자산기본법 공청회를 재료로 핀테크·결제주가 상한가에 몰렸고, 전선은 어제 상한가 3종목 대신 LS일렉트릭·대한전선 등 대형주로 순환했습니다. OCI홀딩스는 SK실트론 8,065억원 공급계약 공시로 태양광·재생에너지와 함께 올랐습니다.</p>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+    <div class="card-foot">
+      <span>약 9분 읽기</span>
+      <span class="card-go" aria-hidden="true">→</span>
+    </div>
   </a>
 </article>
+    </div>
+    <div class="empty-state" id="noResults" hidden>
+      <strong>조건에 맞는 리포트가 없습니다</strong>
+      검색어를 줄이거나 다른 카테고리를 골라 보세요.
+    </div>
   </div>
 </section>
 </main>
@@ -240,5 +287,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="../static/app.js?v=1796687631" defer></script>
 </body>
 </html>

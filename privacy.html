@@ -14,6 +14,17 @@
      crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('sm-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <title>개인정보처리방침 | 수급맥</title>
 <meta name="description" content="수급맥의 개인정보처리방침입니다. 수집 항목, 쿠키와 제3자 광고(Google AdSense) 사용, 이용자의 선택권을 안내합니다.">
 <meta name="author" content="수급맥 편집실">
@@ -24,23 +35,32 @@
 <meta property="og:title" content="개인정보처리방침 | 수급맥">
 <meta property="og:description" content="수급맥의 개인정보처리방침입니다. 수집 항목, 쿠키와 제3자 광고(Google AdSense) 사용, 이용자의 선택권을 안내합니다.">
 <meta property="og:url" content="https://mjs5990-dev.github.io/privacy.html">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" id="metaTheme" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/style.css?v=1796596319">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="static/style.css?v=1796687631">
 <link rel="alternate" type="application/rss+xml" title="수급맥" href="feed.xml">
 </head>
 <body class="">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
-<header class="site-header">
+<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="수급맥 홈">
-      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V14M13.5 22V9M18 22V16M22.5 22V12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" role="img" aria-label="수급맥 로고"><defs><linearGradient id="smMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2ae"/><stop offset="1" stop-color="#1c6fd0"/></linearGradient></defs><rect width="32" height="32" rx="9.5" fill="url(#smMark)"/><path d="M9 22.5V15M13.7 22.5V9.5M18.4 22.5V17M23.1 22.5V12.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span class="brand-text">
         <strong>수급맥</strong>
         <span class="brand-latin">SUGEUP MAEK</span>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="category/market.html">시장 동향</a><a href="category/intraday.html">장중 시황</a><a href="category/stock.html">종목 리서치</a><a href="category/macro.html">산업·매크로</a><a href="category/oversold.html">과대낙폭 분석</a><a href="about.html">소개</a></nav>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="category/market.html">시장 동향</a><a href="category/intraday.html">장중 시황</a><a href="category/stock.html">종목 리서치</a><a href="category/macro.html">산업·매크로</a><a href="category/oversold.html">과대낙폭 분석</a><a href="about.html">소개</a></nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" title="다크 모드로 전환"><svg class="ico ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10h1.8M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.4A6.7 6.7 0 0 1 7.6 3.8 7.1 7.1 0 1 0 16.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -53,6 +73,7 @@
       <p class="post-lede">이 사이트는 회원가입 없이 운영되며, 이름·전화번호 같은 개인정보를 직접 수집하지 않습니다. 다만 접속 과정에서 자동으로 생성되는 정보와 쿠키는 사용됩니다.</p>
       <div class="post-meta"><span>최종 정리 2026년 12월 3일</span></div>
     </header>
+    <details class="toc-mobile" id="tocMobile"><summary><span class="toc-mlabel">목차</span><span class="toc-current" id="tocCurrent">이 글의 목차</span><span class="toc-chev" aria-hidden="true"></span></summary><ol class="toc-list"><li class="toc-li"><a href="#1-수집하는-정보">1. 수집하는 정보</a></li><li class="toc-li"><a href="#2-이용-목적">2. 이용 목적</a></li><li class="toc-li"><a href="#3-쿠키-사용과-거부-방법">3. 쿠키 사용과 거부 방법</a></li><li class="toc-li"><a href="#4-제3자-광고와-통계-도구">4. 제3자 광고와 통계 도구</a></li><li class="toc-li"><a href="#5-제3자-제공과-처리-위탁">5. 제3자 제공과 처리 위탁</a></li><li class="toc-li"><a href="#6-보유-기간">6. 보유 기간</a></li><li class="toc-li"><a href="#7-이용자의-권리">7. 이용자의 권리</a></li><li class="toc-li"><a href="#8-아동의-개인정보">8. 아동의 개인정보</a></li><li class="toc-li"><a href="#9-방침의-변경">9. 방침의 변경</a></li><li class="toc-li"><a href="#10-문의">10. 문의</a></li></ol></details>
     <div class="post-body">
 <p>시행일: 2026년 12월 3일</p>
 <h2 id="1-수집하는-정보">1. 수집하는 정보</h2>
@@ -84,7 +105,7 @@
 <p>개인정보 처리와 관련한 문의나 정정 요청은 사이트 저장소의 이슈로 접수합니다. 확인 후 처리 결과를 해당 이슈에 남깁니다.</p>
     </div>
    </div>
-   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol><li><a href="#1-수집하는-정보">1. 수집하는 정보</a></li><li><a href="#2-이용-목적">2. 이용 목적</a></li><li><a href="#3-쿠키-사용과-거부-방법">3. 쿠키 사용과 거부 방법</a></li><li><a href="#4-제3자-광고와-통계-도구">4. 제3자 광고와 통계 도구</a></li><li><a href="#5-제3자-제공과-처리-위탁">5. 제3자 제공과 처리 위탁</a></li><li><a href="#6-보유-기간">6. 보유 기간</a></li><li><a href="#7-이용자의-권리">7. 이용자의 권리</a></li><li><a href="#8-아동의-개인정보">8. 아동의 개인정보</a></li><li><a href="#9-방침의-변경">9. 방침의 변경</a></li><li><a href="#10-문의">10. 문의</a></li></ol></aside>
+   <aside class="post-toc" aria-label="목차"><p class="toc-title">이 글의 목차</p><ol class="toc-list"><li class="toc-li"><a href="#1-수집하는-정보">1. 수집하는 정보</a></li><li class="toc-li"><a href="#2-이용-목적">2. 이용 목적</a></li><li class="toc-li"><a href="#3-쿠키-사용과-거부-방법">3. 쿠키 사용과 거부 방법</a></li><li class="toc-li"><a href="#4-제3자-광고와-통계-도구">4. 제3자 광고와 통계 도구</a></li><li class="toc-li"><a href="#5-제3자-제공과-처리-위탁">5. 제3자 제공과 처리 위탁</a></li><li class="toc-li"><a href="#6-보유-기간">6. 보유 기간</a></li><li class="toc-li"><a href="#7-이용자의-권리">7. 이용자의 권리</a></li><li class="toc-li"><a href="#8-아동의-개인정보">8. 아동의 개인정보</a></li><li class="toc-li"><a href="#9-방침의-변경">9. 방침의 변경</a></li><li class="toc-li"><a href="#10-문의">10. 문의</a></li></ol><p class="toc-foot"><span id="tocPct">0%</span> 읽음</p></aside>
   </div>
 </article>
 </main>
@@ -114,5 +135,13 @@
     <p class="copyright">© 2026 수급맥. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5 10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+  <img id="lightboxImg" alt="">
+</div>
+<script src="static/app.js?v=1796687631" defer></script>
 </body>
 </html>
