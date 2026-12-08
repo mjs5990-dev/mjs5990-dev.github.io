@@ -6,6 +6,13 @@
   <description>수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)</description>
   <language>ko</language>
   <item>
+    <title>반도체를 팔고 소프트웨어·보안을 다시 샀다 — 12월 9일 수요일 개장 전 점검</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-09-premarket.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-09-premarket.html</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <description>12월 8일(화) 코스피는 104.47포인트(2.00%) 오른 5,328.41, 코스닥은 22.26포인트(3.15%) 오른 729.53에 마감했습니다. 2.11% 하락 출발해 장 초반 5,105.98까지 밀렸던 코스피가 종가를 장중 최고가로 맞춘 하루였고, 20% 이상 오른 종목은 16개, 상한가는 9개였습니다. 간밤 뉴욕은 그 반대의 순서로 움직였습니다. 필라델피아 반도체지수는 0.65% 더 빠져 8,933.82로 내려앉고 엔비디아가 5거래일 연속 밀린 반면, 소프트웨어와 보안에는 돈이 돌아왔습니다. 포티넷 +9.60%, 데이터독 +8.15%, 옥타 +7.06%, IBM +6.76%였고 보안 ETF(CIBR·HACK)는 나란히 4.55% 올랐습니다. 코스피200 야간선물은 813.75(−0.85%)로 마감했습니다. 이 글은 12월 8일 20% 이상 오른 세 종목(이글루·휴네시온·카페24)의 재료와 지지·저항을 실사하고, 12월 9일부터 효력이 붙는 투자주의 5종목과 단기과열 예고 1종목, 그리고 오늘 밤 FOMC와 엔비디아 10-Q 기한까지 한 표로 정리합니다.</description>
+  </item>
+  <item>
     <title>12월 8일 장 마감 — 5,106에서 5,328로 222p 왕복, 종가가 곧 고가…20% 이상은 16개, 상한가 9개</title>
     <link>https://mjs5990-dev.github.io/posts/2026-12-08-aftermarket.html</link>
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-08-aftermarket.html</guid>
@@ -137,13 +144,6 @@
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-04-premarket.html</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
     <description>12월 3일 코스닥에서 상한가 16개가 나온 가운데 양자보안·보안주가 거래대금 상위를 채웠습니다. 간밤 미국에서는 NSA와 빅테크 8곳의 양자내성암호 전환 촉구로 팔로알토 +14.2%·아이온큐 +20.3%가 올랐고, 코스피200 야간선물은 868.85(+1.15%)로 마감했습니다. 엑스게이트·아이씨티케이·LG씨엔에스 세 종목의 12월 3일 종가와 수급, 오늘 지켜볼 가격대를 일봉 차트와 함께 정리합니다.</description>
-  </item>
-  <item>
-    <title>12월 FOMC 전망과 국내 증시 영향 — 12월 10일 새벽 4시, 25bp 인상보다 2027년 점도표가 변수</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-04-special-fomc-outlook.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-04-special-fomc-outlook.html</guid>
-    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-    <description>12월 FOMC는 12월 8~9일(미국 시간) 열려 결과가 한국시간 12월 10일 새벽 4시, 기자회견이 4시 30분에 나옵니다. 25bp 인상은 91.9% 반영된 가운데 2027년 점도표·워시 의장 발언·다음 날 CPI가 변수입니다. 한미 금리차와 달러, 외국인 수급, 오늘 코스피 −5.01% 급락까지 정리했습니다.</description>
   </item>
 </channel>
 </rss>
