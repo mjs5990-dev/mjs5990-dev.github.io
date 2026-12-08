@@ -6,6 +6,13 @@
   <description>수급맥은 장전·장중·장후 시황과 급등주 수급·지지·저항, 공시·실적을 매일 기록하는 주식 리서치 아카이브입니다. (정보 제공 목적)</description>
   <language>ko</language>
   <item>
+    <title>삼성전자, 19조 199억원에 미국 모덱서스 인수 — 하만을 넘은 역대 최대 M&amp;A</title>
+    <link>https://mjs5990-dev.github.io/posts/2026-12-09-breaking-0835.html</link>
+    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-09-breaking-0835.html</guid>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <description>삼성전자가 12월 9일 07:56 공시로 미국 데이터센터 냉각·공조업체 모덱서스 솔루션스 지분 100%를 19조 199억원(144.6억 달러)에 현금 인수한다고 밝혔습니다. 2017년 하만(80억 달러)의 1.8배로 삼성전자 역대 최대 M&amp;A입니다. 주당 267.35달러, 종결 예정은 2027년 3분기이며, 취득가는 연결자산의 3.4%·자기자본의 4.4%입니다.</description>
+  </item>
+  <item>
     <title>반도체를 팔고 소프트웨어·보안을 다시 샀다 — 12월 9일 수요일 개장 전 점검</title>
     <link>https://mjs5990-dev.github.io/posts/2026-12-09-premarket.html</link>
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-09-premarket.html</guid>
@@ -137,13 +144,6 @@
     <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-04-aftermarket.html</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
     <description>12월 4일 코스피는 276.72포인트(5.01%) 내린 5,241.55, 코스닥은 44.74포인트(5.92%) 내린 711.39에 마감했습니다. 오전 10시 59분 5,682.55(+2.98%)까지 올랐던 코스피가 오후에 5,226.87까지 밀리며 하루에 455.68포인트를 왕복했고, 14시 13분 코스닥·14시 43분 코스피에 매도 사이드카가 나란히 걸렸습니다. 외국인은 코스피에서 9,264억원을 순매도하며 6거래일 만에 팔자로 돌아섰습니다. 장중 20% 이상에 닿은 종목은 23개였지만 종가까지 지킨 종목은 10개뿐이었습니다. 그중 거래대금이 가장 큰 엑스게이트(5,548억)·한컴위드(1,133억)와 상한가를 지킨 한국정보인증·신성델타테크 네 종목의 종가, 수급, 지지·저항과 다음 주 월요일 조건부 시나리오를 정리합니다.</description>
-  </item>
-  <item>
-    <title>양자보안 상한가 다음 날 — 미 NSA 경고가 만든 갭과 12월 4일 개장 전 점검</title>
-    <link>https://mjs5990-dev.github.io/posts/2026-12-04-premarket.html</link>
-    <guid isPermaLink="true">https://mjs5990-dev.github.io/posts/2026-12-04-premarket.html</guid>
-    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-    <description>12월 3일 코스닥에서 상한가 16개가 나온 가운데 양자보안·보안주가 거래대금 상위를 채웠습니다. 간밤 미국에서는 NSA와 빅테크 8곳의 양자내성암호 전환 촉구로 팔로알토 +14.2%·아이온큐 +20.3%가 올랐고, 코스피200 야간선물은 868.85(+1.15%)로 마감했습니다. 엑스게이트·아이씨티케이·LG씨엔에스 세 종목의 12월 3일 종가와 수급, 오늘 지켜볼 가격대를 일봉 차트와 함께 정리합니다.</description>
   </item>
 </channel>
 </rss>
