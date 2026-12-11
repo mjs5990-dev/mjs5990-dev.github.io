@@ -122,7 +122,7 @@ def chart_index():
     ax1.set_axisbelow(True)
     for spine in ("top", "right"):
         ax1.spines[spine].set_visible(False)
-    ax1.set_title("코스피 — 3.95% 갭으로 5,139.76 출발, 09:12 5,109.02까지 밀린 뒤 27분 만에 43포인트 회복",
+    ax1.set_title("코스피 — 3.95% 갭으로 5,139.76 출발, 09:12 5,109.02까지 밀린 뒤 17분 만에 43.90포인트 회복",
                   fontsize=12.8, color=NAVY, fontweight="bold", pad=12, loc="left")
 
     x2 = [t for t, _ in kosdaq]
