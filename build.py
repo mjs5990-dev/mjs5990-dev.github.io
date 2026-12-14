@@ -536,7 +536,7 @@ def static_version():
 SITE["version"] = static_version()
 
 
-def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website"):
+def page_html(title, description, body, rel, active="", canonical="", extra_head="", body_class="", og_type="website", robots="index,follow"):
     full_title = title if title.startswith(SITE["name"]) else "%s | %s" % (title, SITE["name"])
     canonical_url = (SITE["base_url"] + "/" + canonical) if canonical else SITE["base_url"] + "/"
     description = clip_meta(description)
@@ -560,7 +560,7 @@ def page_html(title, description, body, rel, active="", canonical="", extra_head
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="{esc(SITE["editor"])}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical_url}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{esc(SITE["name"])}">
@@ -1716,6 +1716,17 @@ def related_html(post, posts, rel="../"):
     )
 
 
+def is_index_quiet(post):
+    """검색·광고 심사 봇에서 잠시 빼 둘 글.
+
+    하루 여러 번 올라가는 장중 시황(`category: intraday`)은 장이 끝나면 시의성이
+    빠르게 떨어지고 템플릿이 반복돼 '가치가 별로 없는 콘텐츠' 판정을 받기 쉽다.
+    사이트 안에서는 그대로 보이게 두되, meta robots 를 noindex,follow 로 두고
+    sitemap·RSS 에서는 빼서 장전·장후·종목·산업·과대낙폭 글에 크롤링이 집중되게 한다.
+    """
+    return post.get("category") == "intraday"
+
+
 def build_posts(posts):
     files = []
     days = series_days(posts)
@@ -1788,6 +1799,7 @@ def build_posts(posts):
             "posts/%s.html" % post["slug"],
             body_class="page-post",
             og_type="article",
+            robots="noindex,follow" if is_index_quiet(post) else "index,follow",
         )
         files.append(("posts/%s.html" % post["slug"], html_doc))
     return files
@@ -1829,6 +1841,8 @@ def build_sitemap(posts, pages):
     for cat in CATEGORIES:
         urls.append(("category/%s.html" % cat["key"], today, "0.7"))
     for p in posts:
+        if is_index_quiet(p):
+            continue
         urls.append(("posts/%s.html" % p["slug"], p["updated"] or p["date"], "0.8"))
     for p in pages:
         if p["slug"] in ("about", "privacy"):
@@ -1865,7 +1879,8 @@ def build_robots():
 
 def build_feed(posts):
     entries = []
-    for p in posts[:20]:
+    feed_posts = [p for p in posts if not is_index_quiet(p)][:20]
+    for p in feed_posts:
         url = "%s/posts/%s.html" % (SITE["base_url"], p["slug"])
         entries.append(
             "  <item>\n"
@@ -1914,7 +1929,15 @@ def build_404():
     <p class="back-link"><a href="/index.html">← 홈으로</a></p>
   </div>
 </section>"""
-    return page_html("페이지를 찾을 수 없습니다", "요청한 페이지를 찾을 수 없습니다.", body, "/", "", "404.html")
+    return page_html(
+        "페이지를 찾을 수 없습니다",
+        "요청한 페이지를 찾을 수 없습니다.",
+        body,
+        "/",
+        "",
+        "404.html",
+        robots="noindex,follow",
+    )
 
 
 def copy_assets():
