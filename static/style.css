@@ -1590,6 +1590,12 @@ img { max-width: 100%; }
 }
 .post-ebook-cta:hover { color: #ffffff; text-decoration: none; }
 
+/* 다크 테마: 밝은 청록 배경 위에서는 어두운 글자 */
+[data-theme="dark"] .ebook-cta,
+[data-theme="dark"] .ebook-cta:hover,
+[data-theme="dark"] .post-ebook-cta,
+[data-theme="dark"] .post-ebook-cta:hover { color: #04211d; }
+
 @media (max-width: 760px) {
   .ebook-card { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; gap: 18px; }
   .ebook-card h2 { font-size: 18.5px; }
