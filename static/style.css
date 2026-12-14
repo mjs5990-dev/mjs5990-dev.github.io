@@ -1524,3 +1524,82 @@ img { max-width: 100%; }
 
 /* 홈 하단 데이터 기준 배지 */
 .listing-foot { margin-top: 30px; }
+
+/* ---------- 전자책 (크몽) 배너 ---------- */
+
+.nav a.nav-ebook {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+}
+.nav a.nav-ebook:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.nav-ebook-arrow { font-size: 11px; line-height: 1; opacity: .8; }
+
+.ebook-band { padding: 0 0 60px; background: var(--bg); }
+.ebook-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
+  padding: 28px 30px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--hero-glow-1), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, var(--hero-glow-2), transparent 62%),
+    var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.ebook-kicker {
+  margin: 0 0 8px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink);
+}
+.ebook-card h2 {
+  margin: 0 0 8px; font-size: 21px; font-weight: 800;
+  letter-spacing: -.035em; line-height: 1.4; color: var(--heading);
+}
+.ebook-desc { margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-2); max-width: 62ch; }
+.ebook-meta { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.ebook-action { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+.ebook-cta {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 13px 22px; border-radius: 999px;
+  background: var(--accent); color: #ffffff;
+  font-size: 14.5px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 10px 22px -14px rgba(10, 143, 131, .9);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ebook-cta:hover { color: #ffffff; text-decoration: none; transform: translateY(-1px); box-shadow: 0 14px 26px -14px rgba(10, 143, 131, 1); }
+.ebook-note { font-size: 11.5px; color: var(--ink-3); }
+
+.post-ebook {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  margin: 30px 0 0; padding: 18px 20px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+.post-ebook-kicker {
+  margin: 0 0 4px; font-size: 11px; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink);
+}
+.post-ebook-title { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; color: var(--heading); letter-spacing: -.02em; }
+.post-ebook-desc { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.post-ebook-cta {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--accent); color: #ffffff; font-size: 13px; font-weight: 800; white-space: nowrap;
+}
+.post-ebook-cta:hover { color: #ffffff; text-decoration: none; }
+
+@media (max-width: 760px) {
+  .ebook-card { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; gap: 18px; }
+  .ebook-card h2 { font-size: 18.5px; }
+  .ebook-action { align-items: stretch; }
+  .ebook-cta { justify-content: center; }
+  .ebook-note { text-align: center; }
+  .post-ebook { flex-direction: column; align-items: stretch; }
+  .post-ebook-cta { justify-content: center; }
+}
+
+@media print {
+  .ebook-band, .post-ebook, .nav a.nav-ebook { display: none !important; }
+}

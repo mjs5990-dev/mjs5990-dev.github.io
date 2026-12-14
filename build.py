@@ -45,6 +45,19 @@ DISCLAIMER = (
     "투자의 최종 판단과 책임은 투자자 본인에게 있습니다."
 )
 
+EBOOK = {
+    "name": "ChatGPT로 키움 검색기 2종 만드는 전자책 PDF",
+    "label": "전자책",
+    "headline": "직접 키움 검색기를 만들고 싶다면?",
+    "blurb": (
+        "코딩을 몰라도 ChatGPT에 프롬프트를 붙여넣는 것만으로 키움 조건검색기와 "
+        "종가배팅 스캐너 2종을 만드는 43쪽 PDF 가이드입니다."
+    ),
+    "meta": "A4 43쪽 PDF · 프롬프트 모음·예제 CSV 포함 · 25,000원",
+    "price": "25,000원",
+    "url": "https://kmong.com/self-marketing/892698/m63HsBVmoP",
+}
+
 CATEGORIES = [
     {
         "key": "market",
@@ -421,6 +434,10 @@ def nav_html(rel, active=""):
     for href, label, key in items:
         cls = ' class="is-active"' if key == active else ""
         out.append('<a href="%s%s"%s>%s</a>' % (rel, href, cls, label))
+    out.append(
+        '<a class="nav-ebook" href="%s" target="_blank" rel="noopener">%s'
+        '<span class="nav-ebook-arrow" aria-hidden="true">↗</span></a>' % (EBOOK["url"], EBOOK["label"])
+    )
     return "".join(out)
 
 
@@ -492,6 +509,7 @@ def footer_html(rel):
       <div>
         <h3>사이트</h3>
         <a href="{rel}about.html">사이트 소개</a>
+        <a href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 (크몽)</a>
         <a href="{rel}privacy.html">개인정보처리방침</a>
         <a href="{rel}feed.xml">RSS</a>
         <a href="{SITE["repo"]}/issues" target="_blank" rel="noopener">정정 요청</a>
@@ -1434,6 +1452,38 @@ def livedash_html(posts, by_slug):
 </section>"""
 
 
+def ebook_band_html(rel=""):
+    """메인 하단 전자책 배너 — 크몽 셀프마케팅 링크로 새 창 이동."""
+    return f"""<section class="ebook-band" aria-labelledby="ebookTitle">
+  <div class="wrap">
+    <div class="ebook-card">
+      <div class="ebook-copy">
+        <p class="ebook-kicker">{esc(EBOOK["label"])} · 크몽</p>
+        <h2 id="ebookTitle">{esc(EBOOK["headline"])}</h2>
+        <p class="ebook-desc">{esc(EBOOK["blurb"])}</p>
+        <p class="ebook-meta">{esc(EBOOK["meta"])}</p>
+      </div>
+      <div class="ebook-action">
+        <a class="ebook-cta" href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 보기<span aria-hidden="true"> →</span></a>
+        <span class="ebook-note">크몽에서 바로 결제·다운로드</span>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def post_ebook_html():
+    """글 하단 안내 박스 — 투자 유의사항 위에 한 블록."""
+    return f"""<aside class="post-ebook" aria-label="전자책 안내">
+  <div class="post-ebook-copy">
+    <p class="post-ebook-kicker">{esc(EBOOK["label"])}</p>
+    <p class="post-ebook-title">직접 키움 검색기를 만들고 싶다면?</p>
+    <p class="post-ebook-desc">{esc(EBOOK["name"])} · {esc(EBOOK["price"])}</p>
+  </div>
+  <a class="post-ebook-cta" href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 보기<span aria-hidden="true"> →</span></a>
+</aside>"""
+
+
 def build_index(posts):
     card_items = []
     for idx, post_item in enumerate(posts):
@@ -1531,7 +1581,9 @@ def build_index(posts):
   <div class="wrap listing-foot">
     {home_badge}
   </div>
-</section>"""
+</section>
+
+{ebook_band_html("")}"""
     return page_html(
         "수급맥 | 공시와 공개 데이터로 정리하는 주식 리서치 아카이브",
         SITE["description"],
@@ -1715,6 +1767,7 @@ def build_posts(posts):
     <div class="post-body">
 {post["body_html"].replace(REL_IMAGE, "../")}
     </div>
+    {post_ebook_html()}
     <div class="post-disclaimer">
       <h2>투자 유의사항</h2>
       <p>{esc(DISCLAIMER)}</p>
