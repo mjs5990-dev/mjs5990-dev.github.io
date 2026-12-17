@@ -356,7 +356,7 @@ def chart_leaders():
     ax.set_axisbelow(True)
     for spine in ("top", "right", "left"):
         ax.spines[spine].set_visible(False)
-    ax.set_title("15:10 상한가 6종과 상승률 상위 — 주황이 상한가, 엔키화이트햇 대금 9,598억은 코스닥의 14.3%",
+    ax.set_title("15:10 상한가 6종과 상승률 상위 — 주황이 상한가, 엔키화이트햇 대금 9,598억은 코스닥의 14.2%",
                  fontsize=11.8, color=NAVY, fontweight="bold", pad=12, loc="left")
     fig.text(0.01, -0.02,
              "등락률은 전일 종가 대비, 거래대금은 정규장 누적(한국거래소 집계·네이버금융). "
