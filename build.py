@@ -288,17 +288,44 @@ def _chart_wrap(spec, svg, height):
     )
 
 
+def _text_w(text, size=17, bold=False):
+    """SVG 텍스트 폭 추정(px). 한글은 전각, 숫자·기호는 반각으로 본다."""
+    w = 0.0
+    for ch in str(text):
+        if ord(ch) >= 0x1100:  # 한글·전각
+            w += size
+        elif ch == " ":
+            w += size * 0.3
+        elif ch == "%":
+            w += size * 0.9
+        else:
+            w += size * 0.58
+    return w * (1.06 if bold else 1.0)
+
+
 def _chart_bar(spec):
     data = spec.get("data") or []
     unit = spec.get("unit", "")
     decimals = spec.get("decimals")
-    label_w = int(spec.get("label_width", 150))
     row_h, bar_h, pad = 44, 26, 8
     height = pad * 2 + row_h * max(len(data), 1)
     vals = [_num(d.get("value")) for d in data] or [0]
     lo, hi = min(min(vals), 0), max(max(vals), 0)
     span = (hi - lo) or 1
-    x0, x1 = label_w, CHART_W - 118  # 오른쪽 값 라벨 공간
+    # 카테고리 라벨 열 폭은 실제 라벨 길이에 맞추고,
+    # 값 라벨이 막대 바깥에 들어갈 공간을 양쪽(음수=왼쪽, 양수=오른쪽)에 예약한다.
+    # (예전에는 왼쪽 공간을 예약하지 않아 음수 값 라벨이 카테고리 라벨과 겹쳤다)
+    cat_w = max([_text_w(d.get("label", "")) for d in data] + [40]) + 14
+    if spec.get("label_width"):
+        cat_w = max(cat_w, int(spec["label_width"]))
+    val_w = max(
+        [_text_w(d.get("value_label") or _fmt_val(_num(d.get("value")), unit, decimals), bold=True)
+         for d in data] + [40]
+    ) + 20
+    x0 = cat_w + (val_w if lo < 0 else 0)
+    x1 = CHART_W - (val_w if hi > 0 else 8)
+    if x1 - x0 < 120:  # 라벨이 아주 길면 플롯 최소 폭을 지키며 양쪽을 줄인다
+        x0, x1 = cat_w + 60, CHART_W - 60
     zero_x = x0 + (0 - lo) / span * (x1 - x0)
     parts = []
     if lo < 0 < hi:
@@ -314,30 +341,27 @@ def _chart_bar(spec):
         color = d.get("color") or ("var(--up)" if v > 0 else "var(--down)" if v < 0 else "var(--ink-3)")
         val_text = d.get("value_label") or _fmt_val(v, unit, decimals)
         parts.append(
-            '<text x="%d" y="%.1f" text-anchor="end" font-size="17" fill="var(--ink)">%s</text>'
-            % (label_w - 12, y + bar_h / 2 + 6, esc(d.get("label", "")))
+            '<text x="%.1f" y="%.1f" text-anchor="end" font-size="17" fill="var(--ink)">%s</text>'
+            % (cat_w - 12, y + bar_h / 2 + 6, esc(d.get("label", "")))
         )
         parts.append(
             '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="5" fill="%s"/>'
             % (bx, y, bw, bar_h, esc(color))
         )
-        # 값 라벨: 막대 끝 바깥쪽, 공간이 없으면 안쪽 흰 글씨
+        # 값 라벨: 항상 막대 끝 바깥쪽 (양수=오른쪽, 음수=왼쪽).
+        # 양쪽에 val_w만큼 예약해 뒀으므로 카테고리 라벨·차트 경계와 겹치지 않는다.
         if v >= 0:
             tx, anchor, fill = vx + 9, "start", "var(--up-deep)"
-            if tx > CHART_W - 8:
-                tx, anchor, fill = vx - 9, "end", "#fff"
         else:
             tx, anchor, fill = vx - 9, "end", "var(--down-deep)"
-            if tx < label_w + 4:
-                tx, anchor, fill = vx + 9, "start", "#fff"
         parts.append(
             '<text x="%.1f" y="%.1f" text-anchor="%s" font-size="17" font-weight="700" fill="%s">%s</text>'
             % (tx, y + bar_h / 2 + 6, anchor, fill, esc(val_text))
         )
         if d.get("note"):
             parts.append(
-                '<text x="%d" y="%.1f" font-size="13.5" fill="var(--ink-3)">%s</text>'
-                % (label_w, y + bar_h + 15, esc(d["note"]))
+                '<text x="%.1f" y="%.1f" font-size="13.5" fill="var(--ink-3)">%s</text>'
+                % (cat_w, y + bar_h + 15, esc(d["note"]))
             )
     return _chart_wrap(spec, "".join(parts), height)
 
@@ -348,7 +372,19 @@ def _chart_line(spec):
     decimals = spec.get("decimals", 2)
     labels = spec.get("labels") or []
     height, top, bottom = 320, 34, 44
-    left, right = 14, CHART_W - 128  # 오른쪽 끝값 라벨 공간
+    # 오른쪽 끝값 라벨 공간은 실제 라벨 길이에 맞춰 예약 (잘림 방지)
+    end_w = 128
+    for s in series:
+        pts = s.get("points") or s.get("values") or []
+        if pts:
+            last = pts[-1]
+            lv = _num(last[1] if isinstance(last, (list, tuple)) else
+                      last.get("value") if isinstance(last, dict) else last)
+            lab = s.get("end_label") or (
+                "%s %s" % (s.get("name", ""), format(lv, ",.%df" % decimals) + unit)
+            ).strip()
+            end_w = max(end_w, _text_w(lab, 16.5, bold=True) + 24)
+    left, right = 14, CHART_W - end_w
     all_vals = []
     norm = []
     for s in series:
@@ -464,13 +500,17 @@ def _chart_heatmap(spec):
             '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="10" fill="%s" fill-opacity="%.2f"/>'
             % (x, y, tile_w, tile_h, color, opacity)
         )
+        # 타일보다 긴 라벨은 글자를 줄여 타일 밖으로 넘치지 않게 한다
+        lab, vlab = d.get("label", ""), d.get("value_label") or _fmt_val(v, unit, decimals)
+        lab_fs = min(16, 16 * (tile_w - 12) / max(_text_w(lab, 16, bold=True), 1))
+        val_fs = min(21, 21 * (tile_w - 12) / max(_text_w(vlab, 21, bold=True), 1))
         parts.append(
-            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="16" font-weight="600" fill="%s">%s</text>'
-            % (x + tile_w / 2, y + 32, ink, esc(d.get("label", "")))
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="%.1f" font-weight="600" fill="%s">%s</text>'
+            % (x + tile_w / 2, y + 32, lab_fs, ink, esc(lab))
         )
         parts.append(
-            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="21" font-weight="800" fill="%s">%s</text>'
-            % (x + tile_w / 2, y + 60, ink, esc(d.get("value_label") or _fmt_val(v, unit, decimals)))
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="%.1f" font-weight="800" fill="%s">%s</text>'
+            % (x + tile_w / 2, y + 60, val_fs, ink, esc(vlab))
         )
         if d.get("sub"):
             parts.append(
@@ -493,7 +533,8 @@ def _chart_breadth(spec):
             '<text x="0" y="%.1f" font-size="17" font-weight="700" fill="var(--ink)">%s</text>'
             % (y + 20, esc(r.get("label", "")))
         )
-        if r.get("note"):
+        # 행 라벨과 겹칠 만큼 긴 note는 생략 (겹쳐 읽을 수 없는 것보다 낫다)
+        if r.get("note") and _text_w(r.get("label", ""), 17, bold=True) + 16 + _text_w(r["note"], 14.5) <= CHART_W:
             parts.append(
                 '<text x="%d" y="%.1f" text-anchor="end" font-size="14.5" fill="var(--ink-3)">%s</text>'
                 % (CHART_W, y + 20, esc(r["note"]))
@@ -513,7 +554,7 @@ def _chart_breadth(spec):
                     '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="%d" fill="%s" fill-opacity="%s"/>'
                     % (x, by, max(w - 2, 0), bar_h, rx, color, "0.45" if j == 1 else "0.92")
                 )
-                if w > 92:
+                if w > _text_w(text, 16, bold=True) + 14:
                     parts.append(
                         '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="16" '
                         'font-weight="700" fill="#fff">%s</text>'
