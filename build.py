@@ -738,6 +738,7 @@ def load_content():
             "lede": meta.get("lede", ""),
             "key_points": meta.get("key_points", ""),
             "kind": meta.get("type", "post"),
+            "body_md": body,
             "body_html": md_to_html(body),
             "body_text": strip_tags(md_to_html(body)),
         }
@@ -1874,7 +1875,7 @@ def ebook_band_html(rel=""):
       </div>
       <div class="ebook-action">
         <a class="ebook-cta" href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 보기<span aria-hidden="true"> →</span></a>
-        <span class="ebook-note">크몽에서 바로 결제·다운로드</span>
+        <span class="ebook-note">크몽에서 바로 결제·다운로드</span><a class="ebook-cta ebook-cta--sub" href="https://www.youtube.com/@bankers-eye" target="_blank" rel="noopener">트레이딩 교육 유튜브 →</a>
       </div>
     </div>
   </div>
@@ -1894,6 +1895,63 @@ def post_ebook_html():
     <a class="post-ebook-cta is-ghost" href="{YOUTUBE_URL}" target="_blank" rel="noopener">수급맥 유튜브<span aria-hidden="true"> →</span></a>
   </div>
 </aside>"""
+
+
+def today_timeline_html(posts):
+    """홈 — 오늘 시간대별 갱신(장전·장중·장후) 타임라인."""
+    if not posts:
+        return ""
+    day = posts[0]["date"][:10]
+    todays = [p for p in posts if p["date"][:10] == day]
+    todays = sorted(todays, key=lambda p: p["date"])
+    if not todays:
+        return ""
+    items = "".join(
+        '<a class="tl-item" href="posts/%s.html"><span class="tl-time">%s</span><span class="tl-title">%s</span></a>'
+        % (p["slug"], esc(p["date"][11:16] or "—"), esc(p["title"]))
+        for p in todays
+    )
+    return f"""<section class="timeline-band" aria-labelledby="tlTitle">
+  <div class="wrap">
+    <div class="band-head"><h2 id="tlTitle">오늘 시간대별 갱신</h2><span class="band-sub">{esc(day)} · 장전 → 장중 → 장후</span></div>
+    <div class="tl-list">{items}</div>
+  </div>
+</section>"""
+
+
+def watchlist_preview_html(posts):
+    """홈 — 최신 장전 글의 오늘의 관심종목·조용한 매집 미리보기."""
+    target = None
+    for p in posts:
+        if "premarket" in p["slug"]:
+            target = p
+            break
+    if not target:
+        return ""
+    body = target.get("body_md") or ""
+    def names_after(marker):
+        i = body.find(marker)
+        if i < 0:
+            return []
+        seg = body[i:i+4000]
+        return re.findall(r"\| \*\*([^*|]+)\*\* \|", seg)[:8]
+    watch = names_after("오늘의 관심종목")
+    quiet = names_after("조용한 매집")
+    if not watch and not quiet:
+        return ""
+    def chips(ns):
+        return "".join('<span class="wl-chip">%s</span>' % esc(n.strip()) for n in ns)
+    return f"""<section class="watchlist-band" aria-labelledby="wlTitle">
+  <div class="wrap">
+    <div class="band-head"><h2 id="wlTitle">오늘 관심종목</h2><a class="text-link" href="posts/{target["slug"]}.html">수급·이슈 표 전체 보기 →</a></div>
+    <div class="wl-grid">
+      <div class="wl-box"><h3>수급 × 이슈</h3><div class="wl-chips">{chips(watch)}</div></div>
+      <div class="wl-box"><h3>조용한 매집</h3><div class="wl-chips">{chips(quiet)}</div></div>
+    </div>
+    <p class="wl-note">관찰 리스트이며 매수·매도 권유가 아닙니다. 선정 기준과 수급 숫자는 장전 글 표에 공개돼 있습니다.</p>
+  </div>
+</section>"""
+
 
 
 def build_index(posts):
@@ -1943,6 +2001,10 @@ def build_index(posts):
 </section>
 
 {snap_section}
+
+{today_timeline_html(posts)}
+
+{watchlist_preview_html(posts)}
 
 {theme_section}
 
