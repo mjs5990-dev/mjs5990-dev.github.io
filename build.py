@@ -70,31 +70,31 @@ CATEGORIES = [
         "key": "market",
         "name": "시장 동향",
         "short": "증시·금리·유가·환율 흐름 정리",
-        "desc": "국내외 주요 지수, 금리, 유가, 환율을 마감 수치와 함께 정리합니다. 지표 발표 일정과 다음 이벤트를 함께 기록합니다.",
+        "desc": "국내외 주요 지수, 금리, 유가, 환율을 마감 수치와 함께 정리합니다. 지표 발표 일정과 다음 이벤트를 함께 기록합니다. 장후 평가와 주간 결산이 이 섹션에 쌓이며, 하루의 등락보다 주 단위 흐름과 이벤트 전후의 변화를 같은 기준으로 비교할 수 있게 정리합니다.",
     },
     {
         "key": "intraday",
         "name": "장중 시황",
         "short": "장중 수급·특징주·테마 흐름",
-        "desc": "개장 전 점검과 장중 수급·특징주·테마 흐름을 시간대별로 정리합니다. 상한가·급등 종목의 가격 구조와 거래대금, 오늘 확인할 지표를 함께 기록합니다.",
+        "desc": "개장 전 점검과 장중 수급·특징주·테마 흐름을 시간대별로 정리합니다. 상한가·급등 종목의 가격 구조와 거래대금, 오늘 확인할 지표를 함께 기록합니다. 장중 수치는 잠정치라 기준 시각과 출처를 글마다 명시하고, 마감 후 확정 수치는 장후 평가에서 다시 기록합니다.",
     },
     {
         "key": "stock",
         "name": "종목 리서치",
         "short": "사업 구조·실적·수주 공시 정리",
-        "desc": "상장사의 사업 구조와 분기 실적, 수주·계약 공시 등 공개된 자료를 같은 기준으로 정리합니다.",
+        "desc": "상장사의 사업 구조와 분기 실적, 수주·계약 공시 등 공개된 자료를 같은 기준으로 정리합니다. 공시 원문과 회사 발표를 구분해 표기하고, 잠정치와 확정치를 나눠 적으며, 목표주가나 매매 의견은 담지 않습니다.",
     },
     {
         "key": "macro",
         "name": "산업·매크로",
         "short": "산업 데이터와 거시 지표",
-        "desc": "산업별 수출입·생산 데이터와 주요 거시 지표를 공개 통계 기준으로 정리합니다.",
+        "desc": "산업별 수출입·생산 데이터와 주요 거시 지표를 공개 통계 기준으로 정리합니다. 통계의 발표 기관과 기준 기간, 전년 대비와 전월 대비를 구분해 적고, 국내 상장사 실적과의 연결은 확인된 범위에서만 기록합니다.",
     },
     {
         "key": "oversold",
         "name": "과대낙폭 분석",
         "short": "급락 종목의 낙폭 원인과 가격 구조",
-        "desc": "거래일마다 크게 밀린 종목을 골라 낙폭의 원인(공시·수급·지수 동반)을 구분하고, 거래대금과 투자자별 수급, 지지·저항 가격대를 공개 데이터로 정리합니다.",
+        "desc": "거래일마다 크게 밀린 종목을 골라 낙폭의 원인(공시·수급·지수 동반)을 구분하고, 거래대금과 투자자별 수급, 지지·저항 가격대를 공개 데이터로 정리합니다. 반등을 전망하는 글이 아니라, 왜 밀렸는지를 기록해 다음에 같은 패턴이 나올 때 비교할 수 있게 하는 아카이브입니다.",
     },
 ]
 CAT_BY_KEY = {c["key"]: c for c in CATEGORIES}
@@ -789,6 +789,7 @@ def nav_html(rel, active=""):
     items = [("index.html", "홈", "home")]
     for cat in CATEGORIES:
         items.append(("category/%s.html" % cat["key"], cat["name"], cat["key"]))
+    items.append(("guide.html", "수급 가이드", "guide"))
     items.append(("about.html", "소개", "about"))
     out = []
     for href, label, key in items:
@@ -869,6 +870,7 @@ def footer_html(rel):
       <div>
         <h3>사이트</h3>
         <a href="{rel}about.html">사이트 소개</a>
+        <a href="{rel}guide.html">수급 읽는 법 가이드</a>
         <a href="{rel}archive.html">전체 아카이브</a>
         <a href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 (크몽)</a>
         <a href="{YOUTUBE_URL}" target="_blank" rel="noopener">수급맥 유튜브</a>
@@ -2322,6 +2324,13 @@ def build_robots():
         "\n"
         "# Naver search crawler (Yeti)\n"
         "User-agent: Yeti\n"
+        "Allow: /\n"
+        "\n"
+        "# Google search and AdSense crawlers\n"
+        "User-agent: Googlebot\n"
+        "Allow: /\n"
+        "\n"
+        "User-agent: Mediapartners-Google\n"
         "Allow: /\n"
         "\n"
         "Sitemap: %s/sitemap.xml\n" % SITE["base_url"]
