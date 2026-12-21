@@ -1609,3 +1609,46 @@ img { max-width: 100%; }
 @media print {
   .ebook-band, .post-ebook, .nav a.nav-ebook { display: none !important; }
 }
+
+/* AI 활용 표기 · 글 하단 CTA 보조 버튼 · 아카이브 링크 */
+.footer-note .ai-note { margin: 8px 0 0; font-size: 12px; line-height: 1.72; color: var(--footer-ink-2); max-width: 66em; }
+.post-ebook-actions { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+.post-ebook-cta.is-ghost { background: transparent; color: var(--accent-ink); border: 1px solid var(--accent-line); }
+.post-ebook-cta.is-ghost:hover { color: var(--accent-ink); border-color: var(--accent); }
+.archive-more { margin: 22px 0 0; text-align: center; font-size: 14px; font-weight: 700; }
+@media (max-width: 760px) {
+  .post-ebook-actions { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- 인라인 SVG 차트 (```chart 블록) ---------- */
+.chart {
+  margin: 1.4rem 0;
+  padding: 18px 18px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+.chart svg { display: block; width: 100%; height: auto; }
+.chart-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+  margin-bottom: 12px;
+}
+.chart-title { font-size: 1.08rem; font-weight: 800; color: var(--heading); letter-spacing: -.01em; }
+.chart-asof { font-size: .86rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.chart-note { margin: 10px 2px 4px; font-size: .88rem; line-height: 1.55; color: var(--ink-3); }
+.chart text { font-variant-numeric: tabular-nums; }
+
+/* 홈 스냅샷 차트 */
+.snap-charts { display: grid; gap: 16px; margin: 18px 0; }
+.snap-charts .chart { margin: 0; }
+.snap-charts--grid { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .snap-charts--grid { grid-template-columns: 1fr 1fr; }
+  .snap-charts--grid .chart:first-child { grid-column: 1 / -1; }
+}
+.flow .snap-charts { margin: 14px 0 4px; }
+@media (max-width: 560px) {
+  .chart { padding: 14px 10px 8px; border-radius: var(--radius); }
+  .chart-title { font-size: 1rem; }
+}

@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://mjs5990-dev.github.io/archive.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mjs5990-dev.github.io/about.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
