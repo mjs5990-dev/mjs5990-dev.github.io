@@ -5,4 +5,11 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
+# Google search and AdSense crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
 Sitemap: https://mjs5990-dev.github.io/sitemap.xml
