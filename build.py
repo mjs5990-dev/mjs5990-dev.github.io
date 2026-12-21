@@ -1929,14 +1929,29 @@ def watchlist_preview_html(posts):
     if not target:
         return ""
     body = target.get("body_md") or ""
-    def names_after(marker):
+    def names_after(marker, cap=8):
         i = body.find(marker)
         if i < 0:
             return []
-        seg = body[i:i+4000]
-        return re.findall(r"\| \*\*([^*|]+)\*\* \|", seg)[:8]
+        seg = body[i:]
+        # 표 시작 이후 연속된 표 행만 수집
+        lines = seg.splitlines()
+        rows, started = [], False
+        for ln in lines:
+            if ln.strip().startswith("|"):
+                started = True
+                rows.append(ln)
+            elif started:
+                break
+        names = []
+        for r in rows:
+            m = re.match(r"\| \*\*([^*|]+)\*\*", r.strip())
+            if m and m.group(1).strip() not in names:
+                names.append(m.group(1).strip())
+        return names[:cap]
+    focus = names_after("집중관찰", 3)
     watch = names_after("오늘의 관심종목")
-    quiet = names_after("조용한 매집")
+    quiet = names_after("조용한 매집 —", 5)
     if not watch and not quiet:
         return ""
     def chips(ns):
@@ -1945,6 +1960,7 @@ def watchlist_preview_html(posts):
   <div class="wrap">
     <div class="band-head"><h2 id="wlTitle">오늘 관심종목</h2><a class="text-link" href="posts/{target["slug"]}.html">수급·이슈 표 전체 보기 →</a></div>
     <div class="wl-grid">
+      <div class="wl-box"><h3>집중관찰</h3><div class="wl-chips">{chips(focus)}</div></div>
       <div class="wl-box"><h3>수급 × 이슈</h3><div class="wl-chips">{chips(watch)}</div></div>
       <div class="wl-box"><h3>조용한 매집</h3><div class="wl-chips">{chips(quiet)}</div></div>
     </div>
