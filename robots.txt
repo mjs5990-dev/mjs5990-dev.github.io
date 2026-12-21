@@ -12,4 +12,32 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
+# AI search crawlers (allowed for AI search exposure, 2026-12-22)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://mjs5990-dev.github.io/sitemap.xml
