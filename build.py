@@ -2289,6 +2289,19 @@ def build_pages(pages):
     return files
 
 
+def _sitemap_lastmod(value):
+    """사이트맵 <lastmod>를 W3C Datetime(ISO 8601) 형식으로 정규화한다.
+
+    프런트매터의 "YYYY-MM-DD HH:MM"을 그대로 넣으면 공백과 시간대 누락으로
+    구글이 날짜를 무효로 처리하므로, "YYYY-MM-DDTHH:MM:00+09:00"으로 바꾼다.
+    날짜만 있는 값과 이미 ISO 형식인 값은 그대로 둔다."""
+    value = (value or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})[ ](\d{2}:\d{2})(?::(\d{2}))?$", value)
+    if m:
+        return "%sT%s:%s+09:00" % (m.group(1), m.group(2), m.group(3) or "00")
+    return value
+
+
 def build_sitemap(posts, pages):
     today = date.today().isoformat()
     urls = [("", today, "1.0"), ("archive.html", today, "0.7"), ("about.html", today, "0.6"), ("privacy.html", today, "0.4")]
@@ -2308,7 +2321,7 @@ def build_sitemap(posts, pages):
         loc = SITE["base_url"] + ("/" + path if path else "/")
         items.append(
             "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>%s</priority>\n  </url>"
-            % (loc, lastmod, prio)
+            % (loc, _sitemap_lastmod(lastmod), prio)
         )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
