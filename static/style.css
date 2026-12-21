@@ -1652,3 +1652,13 @@ img { max-width: 100%; }
   .chart { padding: 14px 10px 8px; border-radius: var(--radius); }
   .chart-title { font-size: 1rem; }
 }
+
+/* ---------- 표·그래프 중심 개편 (2026-12-22) ---------- */
+.post-body table { font-variant-numeric: tabular-nums; }
+.post-body tbody tr:hover td { background: var(--surface-2); }
+.post-body td:first-child { font-weight: 600; color: var(--heading); }
+@media (max-width: 640px) {
+  .post-body table { font-size: 13px; min-width: 460px; }
+  .post-body thead th, .post-body tbody td { padding: 8px 10px; line-height: 1.5; }
+  .table-wrap { margin: 1em 0 1.2em; }
+}
