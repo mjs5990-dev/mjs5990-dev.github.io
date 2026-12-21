@@ -871,6 +871,7 @@ def footer_html(rel):
         <h3>사이트</h3>
         <a href="{rel}about.html">사이트 소개</a>
         <a href="{rel}guide.html">수급 읽는 법 가이드</a>
+        <a href="{rel}indicators.html">시장 지표 읽는 법</a>
         <a href="{rel}archive.html">전체 아카이브</a>
         <a href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 (크몽)</a>
         <a href="{YOUTUBE_URL}" target="_blank" rel="noopener">수급맥 유튜브</a>
