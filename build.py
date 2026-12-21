@@ -45,8 +45,15 @@ DISCLAIMER = (
     "투자의 최종 판단과 책임은 투자자 본인에게 있습니다."
 )
 
+AI_NOTE = (
+    "이 사이트의 글은 AI 도구를 활용해 공시·뉴스·공개 데이터를 수집·정리하고, "
+    "운영자가 검수해 발행합니다."
+)
+
+YOUTUBE_URL = "https://www.youtube.com/@bankers-eye"
+
 EBOOK = {
-    "name": "ChatGPT로 키움 검색기 2종 만드는 전자책 PDF",
+    "name": "코딩없이 ChatGPT로 키움 조건검색기 2종 전자책",
     "label": "전자책",
     "headline": "직접 키움 검색기를 만들고 싶다면?",
     "blurb": (
@@ -55,7 +62,7 @@ EBOOK = {
     ),
     "meta": "A4 43쪽 PDF · 프롬프트 모음·예제 CSV 포함 · 25,000원",
     "price": "25,000원",
-    "url": "https://kmong.com/self-marketing/892698/m63HsBVmoP",
+    "url": "https://kmong.com/gig/892698",
 }
 
 CATEGORIES = [
@@ -100,14 +107,16 @@ MONTHS = None
 # ---------------------------------------------------------------------------
 
 def read(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read()
+    # utf-8-sig: BOM 이 섞여 들어와도 첫 글자가 깨지지 않게 한다.
+    # U+FFFD(�)는 인코딩이 이미 깨진 자리라, 화면에 그대로 내보내지 않고 제거한다.
+    with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
+        return f.read().replace("\ufffd", "")
 
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(text.replace("\ufffd", ""))
 
 
 def esc(text):
@@ -234,6 +243,312 @@ def _parse_table(lines, i):
     return "".join(parts), i
 
 
+# ---------------------------------------------------------------------------
+# 인라인 SVG 차트 (```chart 블록의 JSON -> SVG)
+#   외부 라이브러리 없이 순수 SVG. 색은 CSS 변수(--up 빨강/--down 파랑 등)를
+#   써서 라이트·다크 모두 가독성을 유지한다. 사용법은 README "차트 넣기" 참고.
+#   종류: bar(막대) · line(라인) · heatmap(업종 타일) · breadth(시장 폭)
+# ---------------------------------------------------------------------------
+
+CHART_W = 680
+CHART_FONT = "inherit"
+
+
+def _num(v, default=0.0):
+    try:
+        return float(str(v).replace(",", "").replace("−", "-").replace("+", ""))
+    except (TypeError, ValueError):
+        return default
+
+
+def _fmt_val(v, unit="", decimals=None):
+    if decimals is None:
+        decimals = 0 if float(v) == int(v) else 2
+    sign = "+" if v > 0 else ("−" if v < 0 else "")
+    return "%s%s%s" % (sign, format(abs(v), ",.%df" % decimals), unit)
+
+
+def _chart_wrap(spec, svg, height):
+    title = esc(spec.get("title", ""))
+    as_of = esc(spec.get("as_of", ""))
+    note = esc(spec.get("note", ""))
+    head = ""
+    if title or as_of:
+        head = '<figcaption class="chart-head"><span class="chart-title">%s</span>%s</figcaption>' % (
+            title,
+            '<span class="chart-asof">%s</span>' % as_of if as_of else "",
+        )
+    foot = '<p class="chart-note">%s</p>' % note if note else ""
+    label = esc((spec.get("title") or "차트") + ((" " + spec["as_of"]) if spec.get("as_of") else ""))
+    return (
+        '<figure class="chart chart-%s" role="img" aria-label="%s">%s'
+        '<svg viewBox="0 0 %d %d" width="100%%" role="presentation" '
+        'font-family="%s">%s</svg>%s</figure>'
+        % (esc(spec.get("type", "")), label, head, CHART_W, height, CHART_FONT, svg, foot)
+    )
+
+
+def _chart_bar(spec):
+    data = spec.get("data") or []
+    unit = spec.get("unit", "")
+    decimals = spec.get("decimals")
+    label_w = int(spec.get("label_width", 150))
+    row_h, bar_h, pad = 44, 26, 8
+    height = pad * 2 + row_h * max(len(data), 1)
+    vals = [_num(d.get("value")) for d in data] or [0]
+    lo, hi = min(min(vals), 0), max(max(vals), 0)
+    span = (hi - lo) or 1
+    x0, x1 = label_w, CHART_W - 118  # 오른쪽 값 라벨 공간
+    zero_x = x0 + (0 - lo) / span * (x1 - x0)
+    parts = []
+    if lo < 0 < hi:
+        parts.append(
+            '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="var(--line-2)" stroke-width="1.5"/>'
+            % (zero_x, pad - 2, zero_x, height - pad + 2)
+        )
+    for i, d in enumerate(data):
+        v = _num(d.get("value"))
+        y = pad + i * row_h + (row_h - bar_h) / 2
+        vx = x0 + (v - lo) / span * (x1 - x0)
+        bx, bw = min(zero_x, vx), max(abs(vx - zero_x), 2)
+        color = d.get("color") or ("var(--up)" if v > 0 else "var(--down)" if v < 0 else "var(--ink-3)")
+        val_text = d.get("value_label") or _fmt_val(v, unit, decimals)
+        parts.append(
+            '<text x="%d" y="%.1f" text-anchor="end" font-size="17" fill="var(--ink)">%s</text>'
+            % (label_w - 12, y + bar_h / 2 + 6, esc(d.get("label", "")))
+        )
+        parts.append(
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="5" fill="%s"/>'
+            % (bx, y, bw, bar_h, esc(color))
+        )
+        # 값 라벨: 막대 끝 바깥쪽, 공간이 없으면 안쪽 흰 글씨
+        if v >= 0:
+            tx, anchor, fill = vx + 9, "start", "var(--up-deep)"
+            if tx > CHART_W - 8:
+                tx, anchor, fill = vx - 9, "end", "#fff"
+        else:
+            tx, anchor, fill = vx - 9, "end", "var(--down-deep)"
+            if tx < label_w + 4:
+                tx, anchor, fill = vx + 9, "start", "#fff"
+        parts.append(
+            '<text x="%.1f" y="%.1f" text-anchor="%s" font-size="17" font-weight="700" fill="%s">%s</text>'
+            % (tx, y + bar_h / 2 + 6, anchor, fill, esc(val_text))
+        )
+        if d.get("note"):
+            parts.append(
+                '<text x="%d" y="%.1f" font-size="13.5" fill="var(--ink-3)">%s</text>'
+                % (label_w, y + bar_h + 15, esc(d["note"]))
+            )
+    return _chart_wrap(spec, "".join(parts), height)
+
+
+def _chart_line(spec):
+    series = spec.get("series") or []
+    unit = spec.get("unit", "")
+    decimals = spec.get("decimals", 2)
+    labels = spec.get("labels") or []
+    height, top, bottom = 320, 34, 44
+    left, right = 14, CHART_W - 128  # 오른쪽 끝값 라벨 공간
+    all_vals = []
+    norm = []
+    for s in series:
+        pts = s.get("points") or s.get("values") or []
+        vals, labs = [], []
+        for p in pts:
+            if isinstance(p, (list, tuple)):
+                labs.append(str(p[0])); vals.append(_num(p[1]))
+            elif isinstance(p, dict):
+                labs.append(str(p.get("label", ""))); vals.append(_num(p.get("value")))
+            else:
+                vals.append(_num(p))
+        if labs and not labels:
+            labels = labs
+        norm.append((s, vals))
+        all_vals += vals
+    if spec.get("baseline") is not None:
+        all_vals.append(_num(spec["baseline"]))
+    if not all_vals:
+        return _chart_wrap(spec, "", height)
+    lo, hi = min(all_vals), max(all_vals)
+    pad_v = (hi - lo) * 0.12 or 1
+    lo, hi = lo - pad_v, hi + pad_v
+    plot_h = height - top - bottom
+    colors = ["var(--accent-2)", "var(--gold)", "var(--accent)", "var(--up)"]
+
+    def X(i, n):
+        return left + (i / max(n - 1, 1)) * (right - left)
+
+    def Y(v):
+        return top + (hi - v) / (hi - lo) * plot_h
+
+    parts = []
+    if spec.get("baseline") is not None:
+        by = Y(_num(spec["baseline"]))
+        parts.append(
+            '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="var(--ink-3)" '
+            'stroke-width="1.5" stroke-dasharray="6 5"/>' % (left, by, right, by)
+        )
+        if spec.get("baseline_label"):
+            parts.append(
+                '<text x="%d" y="%.1f" font-size="14" fill="var(--ink-3)">%s</text>'
+                % (left + 2, by - 7, esc(spec["baseline_label"]))
+            )
+    # 고점·저점 눈금
+    for v in (max(all_vals), min(all_vals)):
+        parts.append(
+            '<text x="%d" y="%.1f" font-size="14" fill="var(--ink-3)">%s</text>'
+            % (left + 2, Y(v) - 8 if v == max(all_vals) else Y(v) + 20,
+               esc(format(v, ",.%df" % decimals) + unit))
+        )
+    for si, (s, vals) in enumerate(norm):
+        if not vals:
+            continue
+        color = s.get("color") or colors[si % len(colors)]
+        pts = " ".join("%.1f,%.1f" % (X(i, len(vals)), Y(v)) for i, v in enumerate(vals))
+        if len(norm) == 1 and spec.get("area", True):
+            parts.append(
+                '<polygon points="%s %.1f,%d %.1f,%d" fill="%s" fill-opacity="0.13"/>'
+                % (pts, X(len(vals) - 1, len(vals)), height - bottom, X(0, len(vals)), height - bottom, esc(color))
+            )
+        parts.append(
+            '<polyline points="%s" fill="none" stroke="%s" stroke-width="3" '
+            'stroke-linejoin="round" stroke-linecap="round"/>' % (pts, esc(color))
+        )
+        for i, v in enumerate(vals):
+            if v in (max(vals), min(vals)) or i in (0, len(vals) - 1):
+                parts.append(
+                    '<circle cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>' % (X(i, len(vals)), Y(v), esc(color))
+                )
+        end_label = s.get("end_label") or (
+            "%s %s" % (s.get("name", ""), format(vals[-1], ",.%df" % decimals) + unit)
+        ).strip()
+        parts.append(
+            '<text x="%.1f" y="%.1f" font-size="16.5" font-weight="700" fill="%s">%s</text>'
+            % (right + 12, Y(vals[-1]) + 6, esc(color), esc(end_label))
+        )
+    if labels:
+        n = len(labels)
+        step = max(1, (n + 5) // 6)
+        for i, lab in enumerate(labels):
+            if i % step and i != n - 1:
+                continue
+            anchor = "start" if i == 0 else "end" if i == n - 1 else "middle"
+            parts.append(
+                '<text x="%.1f" y="%d" text-anchor="%s" font-size="14.5" fill="var(--ink-3)">%s</text>'
+                % (X(i, n), height - 14, anchor, esc(lab))
+            )
+    return _chart_wrap(spec, "".join(parts), height)
+
+
+def _chart_heatmap(spec):
+    data = spec.get("data") or []
+    unit = spec.get("unit", "%")
+    decimals = spec.get("decimals", 2)
+    cols = int(spec.get("cols", 4))
+    gap, tile_h = 8, 86
+    rows = (len(data) + cols - 1) // cols or 1
+    height = rows * tile_h + (rows - 1) * gap
+    tile_w = (CHART_W - gap * (cols - 1)) / cols
+    max_abs = max([abs(_num(d.get("value"))) for d in data] + [1])
+    parts = []
+    for i, d in enumerate(data):
+        v = _num(d.get("value"))
+        x = (i % cols) * (tile_w + gap)
+        y = (i // cols) * (tile_h + gap)
+        opacity = 0.14 + 0.76 * min(abs(v) / max_abs, 1)
+        color = "var(--up)" if v > 0 else "var(--down)" if v < 0 else "var(--ink-3)"
+        strong = opacity > 0.55
+        ink = "#fff" if strong else "var(--ink)"
+        sub_ink = "rgba(255,255,255,.85)" if strong else "var(--ink-3)"
+        parts.append(
+            '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="10" fill="%s" fill-opacity="%.2f"/>'
+            % (x, y, tile_w, tile_h, color, opacity)
+        )
+        parts.append(
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="16" font-weight="600" fill="%s">%s</text>'
+            % (x + tile_w / 2, y + 32, ink, esc(d.get("label", "")))
+        )
+        parts.append(
+            '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="21" font-weight="800" fill="%s">%s</text>'
+            % (x + tile_w / 2, y + 60, ink, esc(d.get("value_label") or _fmt_val(v, unit, decimals)))
+        )
+        if d.get("sub"):
+            parts.append(
+                '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="13" fill="%s">%s</text>'
+                % (x + tile_w / 2, y + 78, sub_ink, esc(d["sub"]))
+            )
+    return _chart_wrap(spec, "".join(parts), height)
+
+
+def _chart_breadth(spec):
+    rows = spec.get("rows") or spec.get("data") or []
+    row_h, bar_h, pad = 76, 34, 6
+    height = pad * 2 + row_h * max(len(rows), 1)
+    parts = []
+    for i, r in enumerate(rows):
+        up, flat, down = _num(r.get("up")), _num(r.get("flat")), _num(r.get("down"))
+        total = up + flat + down or 1
+        y = pad + i * row_h
+        parts.append(
+            '<text x="0" y="%.1f" font-size="17" font-weight="700" fill="var(--ink)">%s</text>'
+            % (y + 20, esc(r.get("label", "")))
+        )
+        if r.get("note"):
+            parts.append(
+                '<text x="%d" y="%.1f" text-anchor="end" font-size="14.5" fill="var(--ink-3)">%s</text>'
+                % (CHART_W, y + 20, esc(r["note"]))
+            )
+        by = y + 30
+        x = 0.0
+        segs = [
+            (up, "var(--up)", "상승 %s" % format(int(up), ",")),
+            (flat, "var(--ink-3)", "보합 %s" % format(int(flat), ",")),
+            (down, "var(--down)", "하락 %s" % format(int(down), ",")),
+        ]
+        for j, (v, color, text) in enumerate(segs):
+            w = v / total * CHART_W
+            if w > 0:
+                rx = 7 if j in (0, 2) else 0
+                parts.append(
+                    '<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="%d" fill="%s" fill-opacity="%s"/>'
+                    % (x, by, max(w - 2, 0), bar_h, rx, color, "0.45" if j == 1 else "0.92")
+                )
+                if w > 92:
+                    parts.append(
+                        '<text x="%.1f" y="%.1f" text-anchor="middle" font-size="16" '
+                        'font-weight="700" fill="#fff">%s</text>'
+                        % (x + w / 2, by + bar_h / 2 + 6, esc(text))
+                    )
+            x += w
+    return _chart_wrap(spec, "".join(parts), height)
+
+
+CHART_RENDERERS = {
+    "bar": _chart_bar,
+    "line": _chart_line,
+    "heatmap": _chart_heatmap,
+    "breadth": _chart_breadth,
+}
+
+
+def chart_html(spec):
+    """차트 스펙 dict -> figure HTML. 잘못된 스펙은 경고와 함께 원문을 남긴다."""
+    renderer = CHART_RENDERERS.get((spec or {}).get("type", ""))
+    if not renderer:
+        print("경고: 알 수 없는 차트 종류 %r" % (spec or {}).get("type"))
+        return '<pre><code>%s</code></pre>' % esc(json.dumps(spec, ensure_ascii=False, indent=1))
+    return renderer(spec)
+
+
+def chart_block_html(raw):
+    try:
+        spec = json.loads(raw)
+    except ValueError as e:
+        print("경고: chart 블록 JSON 파싱 실패: %s" % e)
+        return '<pre><code>%s</code></pre>' % esc(raw)
+    return chart_html(spec)
+
+
 def md_to_html(md):
     lines = md.split("\n")
     out = []
@@ -245,15 +560,19 @@ def md_to_html(md):
             i += 1
             continue
 
-        # 코드블록
+        # 코드블록 (```chart 는 JSON 스펙을 인라인 SVG 차트로 렌더링)
         if s.startswith("```"):
+            lang = s[3:].strip().lower()
             i += 1
             buf = []
             while i < n and not lines[i].strip().startswith("```"):
-                buf.append(esc(lines[i]))
+                buf.append(lines[i])
                 i += 1
             i += 1
-            out.append("<pre><code>%s</code></pre>" % "\n".join(buf))
+            if lang in ("chart", "chart-json"):
+                out.append(chart_block_html("\n".join(buf)))
+            else:
+                out.append("<pre><code>%s</code></pre>" % "\n".join(esc(b) for b in buf))
             continue
 
         # 이미지 (한 줄짜리 ![설명](경로) → 캡션 포함 figure)
@@ -509,7 +828,9 @@ def footer_html(rel):
       <div>
         <h3>사이트</h3>
         <a href="{rel}about.html">사이트 소개</a>
+        <a href="{rel}archive.html">전체 아카이브</a>
         <a href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 (크몽)</a>
+        <a href="{YOUTUBE_URL}" target="_blank" rel="noopener">수급맥 유튜브</a>
         <a href="{rel}privacy.html">개인정보처리방침</a>
         <a href="{rel}feed.xml">RSS</a>
         <a href="{SITE["repo"]}/issues" target="_blank" rel="noopener">정정 요청</a>
@@ -518,6 +839,7 @@ def footer_html(rel):
   </div>
   <div class="wrap footer-note">
     <p class="disclaimer">{esc(DISCLAIMER)}</p>
+    <p class="ai-note">{esc(AI_NOTE)}</p>
     <p class="copyright">© {SITE["since"]} {esc(SITE["name"])}. 자체 제작 정적 사이트 · GitHub Pages.</p>
   </div>
 </footer>"""
@@ -612,7 +934,7 @@ def post_card(post, rel, extra_class="", is_new=False):
       <time datetime="{post["date"]}">{fmt_date_short(post["date"])}</time>
     </div>
     <h2 class="card-title">{esc(post["title"])}</h2>
-    <p class="card-summary">{esc(post["summary"])}</p>
+    <p class="card-summary">{esc(one_line(post["summary"], 150 if "is-featured" in extra_class else 110))}</p>
     <div class="card-foot">
       <span>약 {reading_time(post["body_text"])}분 읽기</span>
       <span class="card-go" aria-hidden="true">→</span>
@@ -913,6 +1235,43 @@ def load_snapshot():
         return json.load(f)
 
 
+
+def _flow_charts_html(flow):
+    """스냅샷 flow 데이터에서 수급 막대·시장 폭 차트를 자동 생성한다."""
+    items = flow.get("items") or []
+    bar_data, breadth_rows = [], []
+    for it in items:
+        who = it.get("who", "")
+        value = str(it.get("value", ""))
+        if who == "시장 폭":
+            m = re.findall(r"[\d,]+", value)
+            if len(m) >= 3:
+                breadth_rows.append({
+                    "label": (it.get("tag", "").split()[0] or "시장") + " 시장 폭",
+                    "up": _num(m[0]), "flat": _num(m[1]), "down": _num(m[2]),
+                    "note": it.get("sub", ""),
+                })
+            continue
+        m = re.match(r"^([+\-−]?[\d,]+)억$", value.strip())
+        if m and who:
+            bar_data.append({"label": who, "value": _num(m.group(1)), "value_label": value})
+    out = ""
+    if len(bar_data) >= 2:
+        out += chart_html({
+            "type": "bar",
+            "title": "%s 투자자별 수급" % flow.get("market", "코스피"),
+            "as_of": flow.get("as_of", ""),
+            "unit": "억",
+            "data": bar_data,
+        })
+    if breadth_rows:
+        out += chart_html({
+            "type": "breadth", "title": "시장 폭", "as_of": flow.get("as_of", ""),
+            "rows": breadth_rows,
+        })
+    return ('<div class="snap-charts">%s</div>' % out) if out else ""
+
+
 def _snap_card_html(card):
     cid = card.get("id", "card")
     kind = card.get("status_kind", "closed")
@@ -970,12 +1329,14 @@ def _snap_card_html(card):
             '<span class="flow-asof" data-snap="%s|flow|as_of">%s</span></div>'
             '<ul class="flow-list">%s</ul>'
             '<p class="flow-note">%s</p>'
+            "%s"
             "</div>"
             % (
                 esc(flow.get("market", "코스피")),
                 cid, esc(flow.get("as_of", "")),
                 items,
                 esc(flow.get("note", "")),
+            _flow_charts_html(flow),
             )
         )
 
@@ -1001,17 +1362,21 @@ def snapshot_html(snap):
     if not snap or not snap.get("cards"):
         return ""
     cards = "".join(_snap_card_html(c) for c in snap["cards"])
+    charts = "".join(chart_html(c) for c in snap.get("charts") or [])
+    charts_html = '<div class="snap-charts snap-charts--grid">%s</div>' % charts if charts else ""
     return """<section class="snapshot" aria-labelledby="snap-title">
   <div class="wrap">
     <div class="snapshot-head">
       <h2 id="snap-title">시장 스냅샷</h2>
       <p>오늘 장중 흐름과 직전 거래일 마감을 위에서부터 함께 봅니다. 모든 수치에 기준 시각을 함께 적었습니다.</p>
     </div>
+    %s
     <div class="snap-stack">%s</div>
     <p class="snapshot-foot">%s <span class="snap-sync">장중에는 60초마다 스냅샷 파일을 다시 확인해 숫자를 갱신합니다 · 마지막 갱신 <span data-snap-updated>%s KST</span></span></p>
   </div>
 </section>
 %s""" % (
+        charts_html,
         cards,
         esc(snap.get("footnote", "")),
         esc(snap.get("updated", "")),
@@ -1453,7 +1818,7 @@ def livedash_html(posts, by_slug):
 
 
 def ebook_band_html(rel=""):
-    """메인 하단 전자책 배너 — 크몽 셀프마케팅 링크로 새 창 이동."""
+    """메인 하단 전자책 배너 — 크몽 상품 페이지로 새 창 이동."""
     return f"""<section class="ebook-band" aria-labelledby="ebookTitle">
   <div class="wrap">
     <div class="ebook-card">
@@ -1480,13 +1845,16 @@ def post_ebook_html():
     <p class="post-ebook-title">직접 키움 검색기를 만들고 싶다면?</p>
     <p class="post-ebook-desc">{esc(EBOOK["name"])} · {esc(EBOOK["price"])}</p>
   </div>
-  <a class="post-ebook-cta" href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 보기<span aria-hidden="true"> →</span></a>
+  <div class="post-ebook-actions">
+    <a class="post-ebook-cta" href="{EBOOK["url"]}" target="_blank" rel="noopener">전자책 보기<span aria-hidden="true"> →</span></a>
+    <a class="post-ebook-cta is-ghost" href="{YOUTUBE_URL}" target="_blank" rel="noopener">수급맥 유튜브<span aria-hidden="true"> →</span></a>
+  </div>
 </aside>"""
 
 
 def build_index(posts):
     card_items = []
-    for idx, post_item in enumerate(posts):
+    for idx, post_item in enumerate(posts[:10]):
         card_items.append(
             post_card(
                 post_item,
@@ -1551,10 +1919,11 @@ def build_index(posts):
         {search_html()}
         <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
       </div>
-      <p class="filter-status" id="filterStatus" aria-live="polite">전체 {len(posts)}편</p>
+      <p class="filter-status" id="filterStatus" aria-live="polite">최근 10편 · 전체 {len(posts)}편</p>
       <div class="post-grid" id="postGrid" data-filter-cats="true">
 {cards}
       </div>
+      <p class="archive-more"><a class="text-link" href="archive.html">전체 아카이브에서 모든 글 보기 →</a></p>
       <div class="empty-state" id="noResults" hidden>
         <strong>조건에 맞는 리포트가 없습니다</strong>
         검색어를 줄이거나 다른 카테고리를 골라 보세요.
@@ -1592,6 +1961,47 @@ def build_index(posts):
         "home",
         "",
         body_class="page-home",
+    )
+
+
+def build_archive(posts):
+    """전체 글 아카이브 — 홈은 최근 10편만 보여주고, 나머지는 여기서 검색한다."""
+    cards = "\n".join(post_card(p, "") for p in posts) or '<p class="empty">아직 발행된 글이 없습니다.</p>'
+    chips = '<a class="chip is-on" href="archive.html">전체</a>' + "".join(
+        '<a class="chip" href="category/%s.html">%s</a>' % (c["key"], c["name"])
+        for c in CATEGORIES
+    )
+    body = f"""<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">홈</a> <span aria-hidden="true">/</span> 전체 아카이브</p>
+    <h1>전체 아카이브</h1>
+    <p class="lede">발행된 모든 리서치 노트를 한 곳에서 검색할 수 있습니다.</p>
+    <p class="count">글 {len(posts)}편</p>
+  </div>
+</section>
+<section class="listing">
+  <div class="wrap listing-narrow">
+    <div class="findbar">
+      {search_html(label="전체 아카이브 검색")}
+      <div class="chips" role="group" aria-label="카테고리 필터">{chips}</div>
+    </div>
+    <p class="filter-status" id="filterStatus" aria-live="polite">전체 {len(posts)}편</p>
+    <div class="post-grid" id="postGrid">
+{cards}
+    </div>
+    <div class="empty-state" id="noResults" hidden>
+      <strong>조건에 맞는 리포트가 없습니다</strong>
+      검색어를 줄이거나 다른 카테고리를 골라 보세요.
+    </div>
+  </div>
+</section>"""
+    return page_html(
+        "전체 아카이브",
+        "수급맥에 발행된 모든 리서치 노트 목록입니다.",
+        body,
+        "",
+        "",
+        "archive.html",
     )
 
 
@@ -1837,7 +2247,7 @@ def build_pages(pages):
 
 def build_sitemap(posts, pages):
     today = date.today().isoformat()
-    urls = [("", today, "1.0"), ("about.html", today, "0.6"), ("privacy.html", today, "0.4")]
+    urls = [("", today, "1.0"), ("archive.html", today, "0.7"), ("about.html", today, "0.6"), ("privacy.html", today, "0.4")]
     for cat in CATEGORIES:
         urls.append(("category/%s.html" % cat["key"], today, "0.7"))
     for p in posts:
@@ -1877,6 +2287,18 @@ def build_robots():
     )
 
 
+def _feed_pubdate(post):
+    """RSS 발행 시각 — 프런트매터/슬러그에서 실제 발행 시각을 가져온다.
+
+    시각 정보가 전혀 없는 글만 09:00으로 둔다(과거 글 호환)."""
+    stamp = post_stamp(post)
+    day = stamp["day"]
+    time = stamp["time"] or "09:00"
+    return datetime.strptime("%s %s" % (day, time), "%Y-%m-%d %H:%M").strftime(
+        "%a, %d %b %Y %H:%M:00 +0900"
+    )
+
+
 def build_feed(posts):
     entries = []
     feed_posts = [p for p in posts if not is_index_quiet(p)][:20]
@@ -1894,7 +2316,7 @@ def build_feed(posts):
                 html.escape(p["title"]),
                 url,
                 url,
-                datetime.strptime(date_only(p["date"]), "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"),
+                _feed_pubdate(p),
                 html.escape(p["summary"]),
             )
         )
@@ -1953,6 +2375,7 @@ def main():
         raise SystemExit("content/ 에 글이 없습니다.")
 
     write(os.path.join(ROOT, "index.html"), build_index(posts))
+    write(os.path.join(ROOT, "archive.html"), build_archive(posts))
     for cat in CATEGORIES:
         write(os.path.join(ROOT, "category", "%s.html" % cat["key"]), build_category(posts, cat))
     for path, doc in build_posts(posts):
