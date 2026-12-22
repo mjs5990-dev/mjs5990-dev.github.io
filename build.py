@@ -2249,12 +2249,11 @@ def related_html(post, posts, rel="../"):
 
 
 def is_index_quiet(post):
-    """검색·광고 심사 봇에서 잠시 빼 둘 글.
+    """RSS 피드에서만 빼 둘 글.
 
-    하루 여러 번 올라가는 장중 시황(`category: intraday`)은 장이 끝나면 시의성이
-    빠르게 떨어지고 템플릿이 반복돼 '가치가 별로 없는 콘텐츠' 판정을 받기 쉽다.
-    사이트 안에서는 그대로 보이게 두되, meta robots 를 noindex,follow 로 두고
-    sitemap·RSS 에서는 빼서 장전·장후·종목·산업·과대낙폭 글에 크롤링이 집중되게 한다.
+    하루 여러 번 올라가는 장중 시황(`category: intraday`)도 2026-12-22 사용자
+    결정으로 검색 색인 대상이다. meta robots 는 index,follow 로 두고 sitemap 에도
+    넣는다. 다만 RSS 최신 20건이 장중 글로만 채워지지 않게 피드에서만 제외한다.
     """
     return post.get("category") == "intraday"
 
@@ -2331,7 +2330,7 @@ def build_posts(posts):
             "posts/%s.html" % post["slug"],
             body_class="page-post",
             og_type="article",
-            robots="noindex,follow" if is_index_quiet(post) else "index,follow",
+            robots="index,follow",
         )
         files.append(("posts/%s.html" % post["slug"], html_doc))
     return files
@@ -2386,8 +2385,6 @@ def build_sitemap(posts, pages):
     for cat in CATEGORIES:
         urls.append(("category/%s.html" % cat["key"], today, "0.7"))
     for p in posts:
-        if is_index_quiet(p):
-            continue
         urls.append(("posts/%s.html" % p["slug"], p["updated"] or p["date"], "0.8"))
     for p in pages:
         if p["slug"] in ("about", "privacy"):
